@@ -44,6 +44,7 @@ export const emptySaved = () => ({
   helper: 'muse', // the AI app they chose
   step: 'list', // where they are on "My list"
   asked: false, // have they answered the usual questions?
+  copied: null, // { day, mark } of the last copy they saved to a file; see copy.js
 });
 
 /** A saved copy, brought up to date. Copies from before the builder changed don't have `schools`. */
@@ -106,6 +107,10 @@ export const app = {
   resultFor: null, // the line someone is adding a result to
   ideas: {}, // past job: the kind of work whose ideas they chose to see
   canShare: !!globalThis.navigator?.canShare?.({ files: [new File([''], 'x.pdf', { type: 'application/pdf' })] }),
+  // Phones pass along text files, but not .json.
+  canShareCopy: !!globalThis.navigator?.canShare?.({ files: [new File(['{}'], 'x.txt', { type: 'text/plain' })] }),
+  copyMessage: null, // says what happened when they loaded a saved copy
+  beforeCopy: null, // what was here before that, for Undo
   contacts: null, // a LinkedIn list they opened, never saved
   confirmErase: 0,
 };

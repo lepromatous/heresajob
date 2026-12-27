@@ -1,6 +1,7 @@
 // My list opens postings directly. The optional assistant is a separate route under Help applying.
 import { BATCH, batches, order, packet, worth } from '../apply.js';
 import { deadline, picked, placeOf } from '../cards.js';
+import { copyBox, copyLine } from '../copy.js';
 import { byId, chosenHelper, esc, fold, langIndex, number, section, slug, t, webLink } from '../format.js';
 import { HELPERS } from '../helpers.js';
 import { cityState } from '../places.js';
@@ -8,7 +9,6 @@ import { showFromTop } from '../router.js';
 import { builtResumeText, hasBuiltResume, hasResume, myResumeText, resumeFileName, usesBuilt } from './resume.js';
 import { otherHospitals } from './search.js';
 import { app, save } from '../state.js';
-import { backupControls } from './progress.js';
 
 export const listBar = v => {
   const k = picked().length;
@@ -17,7 +17,10 @@ export const listBar = v => {
   b.innerHTML = b.hidden
     ? ''
     : /* HTML */ `<div class="wrap">
-        <p><b>${esc(k === 1 ? t('ap_bar1') : t('ap_bar', { n: number(k) }))}</b><br />${esc(t(app.saveFailed ? 'tabOnly' : 'ap_bar2'))}</p>
+        <p>
+          <b>${esc(k === 1 ? t('ap_bar1') : t('ap_bar', { n: number(k) }))}</b
+          ><br />${esc(t(app.saveFailed ? 'tabOnly' : 'ap_bar2'))}
+        </p>
         <a class="btn gold" href="#apply">${esc(t('ap_go'))}</a>
       </div>`;
 };
@@ -104,10 +107,6 @@ export function listScreen(assisted = false) {
         ${esc(saved === 1 ? t('ap_all1') : t('ap_all', { n: number(saved) }))}
       </button>`
     : '';
-  const saving = assisted ? '' : /* HTML */ `
-    ${app.saveFailed ? '' : `<p>${esc(t('data2'))}</p>`}
-    ${fold('saving', t('saveDetails'), backupControls())}
-  `;
   const prog = Object.keys(app.saved.jobs).length
     ? section(/* HTML */ `<p><a href="#climb">${esc(t('pr_go'))}</a></p>`)
     : '';
@@ -117,10 +116,11 @@ export function listScreen(assisted = false) {
         /* HTML */ `<h2>${esc(t(assisted ? 'optForms' : 'n_apply'))}</h2>
           ${app.listMessage}
           <p class="lead">${esc(t(assisted && !app.listMessage ? 'chooseJobs' : 'ap_none'))}</p>
-          ${saving}
           <div class="row"><a class="btn" href="#home">${esc(t('find'))}</a>${addAll}</div>
           <p class="lead"><a href="#applying">${esc(t('n_applying'))}</a></p>`,
-      ) + prog
+      ) +
+      (assisted ? '' : section(copyBox())) +
+      prog
     );
   const flags = j => {
     const x = app.saved.jobs[j.id];
@@ -146,16 +146,17 @@ export function listScreen(assisted = false) {
               <p class="emp">${esc(j.emp)}, ${esc(placeOf(j))}${j.closes ? '. ' + esc(deadline(j)) : ''}</p>
               ${flags(j)}
             </div>
-            ${assisted ? '' : /* HTML */ `<div class="list-actions">
-              <a class="btn" href="${webLink(j.url)}" target="_blank" rel="noopener">${esc(t('listLink'))}</a>
-              <button class="star" data-a="step" data-id="${esc(j.id)}" data-s="applied">${esc(t('st_apply'))}</button>
-            </div>`}
-            <button
-              class="star"
-              data-a="pick"
-              data-id="${esc(j.id)}"
-              aria-label="${esc(t('remove'))}: ${esc(j.title)}"
-            >
+            ${
+              assisted
+                ? ''
+                : /* HTML */ `<div class="list-actions">
+                    <a class="btn" href="${webLink(j.url)}" target="_blank" rel="noopener">${esc(t('listLink'))}</a>
+                    <button class="star" data-a="step" data-id="${esc(j.id)}" data-s="applied">
+                      ${esc(t('st_apply'))}
+                    </button>
+                  </div>`
+            }
+            <button class="star" data-a="pick" data-id="${esc(j.id)}" aria-label="${esc(t('remove'))}: ${esc(j.title)}">
               ${esc(t('remove'))}
             </button>
           </li>`,
@@ -166,7 +167,7 @@ export function listScreen(assisted = false) {
     return section(/* HTML */ `
       <h2>${esc(t('n_apply'))}</h2>
       <p class="lead">${esc(t('listIntro'))}</p>
-      ${saving}
+      ${copyLine()}
       <p class="links"><a href="#climb">${esc(t('pr_go'))}</a><a href="#applying">${esc(t('n_applying'))}</a></p>
       ${items}
       <div class="row"><a class="btn line" href="#home">${esc(t('find'))}</a>${addAll}</div>
@@ -203,8 +204,7 @@ export function listScreen(assisted = false) {
     list: () =>
       /* HTML */ `${head('ap_1T')}
         <p class="lead">${esc(t('ap_1'))}</p>
-        ${many.map(([e, k]) => /* HTML */ `<p class="note">${esc(t('w_same', { x: k, e }))}</p>`).join('')}
-        ${items}
+        ${many.map(([e, k]) => /* HTML */ `<p class="note">${esc(t('w_same', { x: k, e }))}</p>`).join('')} ${items}
         ${addAll ? /* HTML */ `<div class="row">${addAll}</div>` : ''}
         ${
           lookToo().length
@@ -371,13 +371,14 @@ export function listScreen(assisted = false) {
         </div>`,
   };
   return (
-    section(/* HTML */ `<div class="step">
-      <p><a href="#applying">← ${esc(t('n_applying'))}</a> · ${esc(t('aiOption'))}</p>
-      <p class="lead">${esc(t('aiIntro'))}</p>
-      <p class="lead"><a href="#apply">${esc(t('ow_T'))}</a> · ${esc(t('ow_1'))}</p>
-      ${one[app.saved.step]()}
-      ${aboutHelpers(false)}
-    </div>`) + prog
+    section(
+      /* HTML */ `<div class="step">
+        <p><a href="#applying">← ${esc(t('n_applying'))}</a> · ${esc(t('aiOption'))}</p>
+        <p class="lead">${esc(t('aiIntro'))}</p>
+        <p class="lead"><a href="#apply">${esc(t('ow_T'))}</a> · ${esc(t('ow_1'))}</p>
+        ${one[app.saved.step]()} ${aboutHelpers(false)}
+      </div>`,
+    ) + prog
   );
 }
 

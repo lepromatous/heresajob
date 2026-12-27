@@ -1,8 +1,9 @@
 // Starts the site: loads the job list and listens for taps, typing and files.
-import { fillAll } from './words.js';
+import { T, fillAll } from './words.js';
 import { actions } from './actions.js';
 import { batches } from './apply.js';
 import { picked } from './cards.js';
+import { copyActions, loadCopy } from './copy.js';
 import { dateJobs } from './filters.js';
 import { plain, wordsIn } from './find.js';
 import { byId, esc, openFolds, section, t, toast } from './format.js';
@@ -21,8 +22,7 @@ import settings from './community/settings.js';
 import { readContacts } from './screens/job.js';
 import { instructionsFor, nextQuestion } from './screens/my-list.js';
 import { hasResume, readUploadedResume } from './screens/resume.js';
-import { app, dayOf, emptyFilters, emptySaved, filtersHere, readOld, save, setFilters } from './state.js';
-import { T, WHEN } from './words.js';
+import { app, dayOf, emptyFilters, filtersHere, save, setFilters } from './state.js';
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
@@ -132,25 +132,9 @@ document.addEventListener('change', async e => {
     show();
     scrollTo(0, y);
   } else if (id === 'restore') {
-    try {
-      const x = JSON.parse(await e.target.files[0].text());
-      if (!x.me || !x.jobs || !Array.isArray(x.me.work)) throw 0;
-      const f = emptySaved();
-      app.saved = {
-        ...f,
-        ...x,
-        kinds: (x.kinds ?? []).filter(k => T['k_' + k]),
-        me: {
-          ...readOld(x.me, f.me),
-          when: (x.me.when ?? []).filter(k => WHEN[k]),
-        },
-      };
-      save();
-      show();
-      toast(t('dataOk'));
-    } catch {
-      toast(t('dataBad'));
-    }
+    const [file] = e.target.files;
+    if (file) await loadCopy(file);
+    e.target.value = '';
   }
 });
 
@@ -285,6 +269,6 @@ document.addEventListener('drop', e => {
 // ---- Start
 Object.assign(T, fillAll(PEOPLE_WORDS), fillAll(RESUME_WORDS), HELP_WORDS);
 if (!settings.law?.noAgeQuestions) T.rs_yearTip = T.rs_yearTip_ok;
-Object.assign(actions, peopleActions, resumeActions);
+Object.assign(actions, peopleActions, resumeActions, copyActions);
 if (!openPrivateLink()) loadPeople();
 loadJobs();

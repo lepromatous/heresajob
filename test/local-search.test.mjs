@@ -4,22 +4,33 @@ import { readFileSync } from 'node:fs';
 
 test('Search and saved jobs work without an assistant in either language', async t => {
   const elements = {};
-  const getElementById = id => elements[id] ??= {
-    classList: { toggle() {} }, setAttribute() {}, querySelector() { return null; },
-  };
+  const getElementById = id =>
+    (elements[id] ??= {
+      classList: { toggle() {} },
+      setAttribute() {},
+      querySelector() {
+        return null;
+      },
+    });
   globalThis.document = { getElementById, documentElement: {} };
   globalThis.location = { hash: '#home' };
-  t.after(() => { delete globalThis.document; delete globalThis.location; });
+  t.after(() => {
+    delete globalThis.document;
+    delete globalThis.location;
+  });
   const oldStore = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
   const data = new Map();
   let full = false;
-  Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: {
-    getItem: key => data.get(key) ?? null,
-    setItem(key, value) {
-      if (full) throw new Error('Storage full');
-      data.set(key, value);
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: {
+      getItem: key => data.get(key) ?? null,
+      setItem(key, value) {
+        if (full) throw new Error('Storage full');
+        data.set(key, value);
+      },
     },
-  } });
+  });
   t.after(() => {
     if (oldStore) Object.defineProperty(globalThis, 'localStorage', oldStore);
     else delete globalThis.localStorage;
@@ -45,9 +56,11 @@ test('Search and saved jobs work without an assistant in either language', async
     assert.doesNotMatch(home + view('apply'), /\b(AI|IA)\b|data-a="upload"|id="packet"/);
     assert.match(elements.fitlink.innerHTML, lang === 'en' ? /fit my resume/ : /mi currículum/);
     const emptyList = view('apply');
-    assert.match(emptyList, /id="restore"/);
-    const warning = lang === 'en' ? /incognito.*site’s data/ : /incógnito.*datos del sitio/;
-    assert.match(emptyList.split('<details')[0], warning);
+    // With nothing saved, the way back is on every page someone could land on with a new phone.
+    for (const page of [emptyList, view('climb'), elements.fitlink.innerHTML]) {
+      assert.match(page.split('<details')[0], /data-a="openCopy"/);
+      assert.doesNotMatch(page, /data-a="backup"/);
+    }
     view('home');
     addToList(job.id);
     full = true;
@@ -62,9 +75,16 @@ test('Search and saved jobs work without an assistant in either language', async
     assert.equal(fresh.app.saved.jobs[job.id].pick, 1);
     const list = view('apply');
     assert.ok(list.includes(job.url.replaceAll('&', '&amp;')));
-    assert.match(list.split('<details')[0], warning);
-    assert.match(list, /data-acc="saving"/);
-    assert.match(list, /id="restore"/);
+    const only = lang === 'en' ? /only in this browser/ : /solo en este navegador/;
+    const progress = view('climb');
+    for (const page of [list, progress]) {
+      const inView = page.split('<details')[0];
+      assert.match(inView, only);
+      assert.match(inView, /data-a="backup"/);
+      assert.match(inView, /data-a="openCopy"/);
+    }
+    assert.ok(progress.indexOf('id="copy"') < progress.indexOf('data-a="wipe"'));
+    assert.doesNotMatch(elements.fitlink.innerHTML, lang === 'en' ? /Been here before/ : /Ya usó/);
     assert.match(list, /data-s="applied"/);
     assert.doesNotMatch(list, /data-a="to"|id="packet"|data-a="upload"/);
     const help = view('applying');

@@ -567,7 +567,7 @@ function builder() {
             </div>`
           : ''
       }
-      <p class="small">${esc(t('rs_private'))}</p>
+      <p class="small">${esc(t('rs_private'))} <button type="button" class="star" data-a="backup">${esc(t('dataSave'))}</button></p>
     </div>
     ${step === 'finish' ? '' : /* HTML */ `<aside><div class="paper look-${me().look}" id="paper" lang="en">${resumePage() || `<p>${esc(t('outEmpty'))}</p>`}</div></aside>`}
   </div>`;
@@ -617,6 +617,7 @@ export function resumeScreen(uploading = false) {
       </button>
     </div>
     <p class="small">${esc(t('rs_private'))}</p>
+    <p><button type="button" class="star" data-a="openCopy">${esc(t('cpHome'))}</button></p>
     ${pasteFold()}
   </div>`;
 }

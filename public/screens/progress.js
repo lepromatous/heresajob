@@ -1,20 +1,11 @@
 // "My progress": a climb that counts what people do, not what employers decide.
 import { deadline } from '../cards.js';
 import settings from '../community/settings.js';
+import { copyBox } from '../copy.js';
 import { esc, formatDate, number, section, slug, t } from '../format.js';
 import { peopleOpen } from '../people/state.js';
 import { gap } from '../score.js';
 import { app } from '../state.js';
-
-export const backupControls = () => /* HTML */ `
-  <p>${esc(t('saveLimits'))}</p>
-  <p>${esc(t('saveTransfer'))}</p>
-  <div class="row">
-    <button class="btn line" data-a="backup">${esc(t('dataSave'))}</button>
-    <label class="btn line" for="restore">${esc(t('dataOpen'))}</label>
-    <input class="sr" type="file" id="restore" accept="application/json,.json" />
-  </div>
-`;
 
 export const plainClimb = () => ({
   start: 0,
@@ -125,6 +116,7 @@ export function progressScreen() {
           </svg>
         </div>`,
     ) +
+    section(copyBox()) +
     (dueNow.length
       ? section(
           /* HTML */ `<h2>${esc(t('dueT'))}</h2>
@@ -177,17 +169,10 @@ export function progressScreen() {
     ) +
     section(
       /* HTML */ `<h2>${esc(t('dataT'))}</h2>
-        ${app.saveFailed ? '' : `<p class="lead">${esc(t('data2'))}</p>`}
-        ${backupControls()}
         ${peopleOpen() ? /* HTML */ `<p class="lead">${esc(t('pp_data'))}</p>` : ''}
         <p class="lead">${esc(t('shared'))}</p>
         <div class="row">
-          <button
-            class="btn red"
-            data-a="wipe"
-          >
-            ${esc(t(app.confirmErase ? 'dataSure' : 'dataWipe'))}
-          </button>
+          <button class="btn red" data-a="wipe">${esc(t(app.confirmErase ? 'dataSure' : 'dataWipe'))}</button>
         </div>`,
     )
   );

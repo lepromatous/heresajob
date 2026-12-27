@@ -1,6 +1,7 @@
 // Decides which page to show from the part of the address after #, and draws the parts around it.
 import { picked } from './cards.js';
 import settings from './community/settings.js';
+import { isEmpty } from './copy.js';
 import { byId, esc, formatDate, grow, number, openFolds, t } from './format.js';
 import { isPeopleScreen, peopleScreen } from './people/pages.js';
 import { leavePeople, peopleOpen, waitingCount } from './people/state.js';
@@ -44,11 +45,17 @@ export function drawFrame(v) {
   byId('lang').textContent = t('lang');
   byId('lang').lang = app.saved.lang === 'es' ? 'en' : 'es';
   byId('nav').setAttribute('aria-label', t('n_main'));
-  byId('nav').innerHTML = [['home', 'n_jobs'], ['apply', 'n_apply'], ['applying', 'n_applying'], ...(peopleOpen() ? [['people', 'n_ppl']] : [])]
+  byId('nav').innerHTML = [
+    ['home', 'n_jobs'],
+    ['apply', 'n_apply'],
+    ['applying', 'n_applying'],
+    ...(peopleOpen() ? [['people', 'n_ppl']] : []),
+  ]
     .map(
       ([k, l]) =>
         /* HTML */ `<a
-          href="#${k}" ${k === 'applying' ? `aria-label="${esc(t(l))}"` : ''}
+          href="#${k}"
+          ${k === 'applying' ? `aria-label="${esc(t(l))}"` : ''}
           ${v === k || (k === 'home' && ['jobs', 'job'].includes(v)) || (k === 'apply' && v === 'climb') || (k === 'applying' && ['history', 'upload', 'help', 'assistant'].includes(v)) ? ' aria-current="page"' : ''}
           ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}" /></svg
           >${k === 'applying' ? `<span class="full-label">${esc(t(l))}</span><span class="short-label">${esc(t('n_short'))}</span>` : esc(t(l))}${k === 'apply' && picked().length ? /* HTML */ `<b class="num1">${number(picked().length)}</b>` : ''}${k === 'people' && waitingCount() ? /* HTML */ `<b class="num1">${number(waitingCount())}</b>` : ''}</a
@@ -68,7 +75,8 @@ export function drawFrame(v) {
   const speak = byId('qmic');
   if (speak) speak.innerHTML = mic('q');
   byId('fitlink').hidden = hasResume();
-  byId('fitlink').innerHTML = /* HTML */ `<a href="#upload">${esc(t('fitLink'))}</a>`;
+  byId('fitlink').innerHTML = /* HTML */ `<a href="#upload">${esc(t('fitLink'))}</a>
+    ${isEmpty(app.saved) ? /* HTML */ `<button type="button" data-a="openCopy">${esc(t('cpHome'))}</button>` : ''}`;
   byId('q').placeholder = t('search');
   byId('ql').textContent = byId('qgo').textContent = t('searchGo');
   byId('foot').innerHTML = /* HTML */ `<div class="wrap">
@@ -91,7 +99,10 @@ export function drawFrame(v) {
         ? /* HTML */ `<details>
             <summary>${esc(t('srcT'))}</summary>
             <p>${esc(t('srcSay'))}</p>
-            <p>${esc(t('srcOnet'))} <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+            <p>
+              ${esc(t('srcOnet'))}
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+            </p>
             <ul>
               ${(app.status.sources ?? [])
                 .filter(s => s.jobs)
@@ -126,6 +137,7 @@ export function show(top) {
     openFolds.clear();
     leavePeople(v);
     app.checkResult = app.listMessage = '';
+    app.copyMessage = null;
     app.resumeOpen = false;
     if (v === 'assistant') app.question = app.saved.asked ? QUESTIONS.length : 0;
   }

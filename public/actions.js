@@ -253,10 +253,6 @@ export const actions = {
     );
     return 1;
   },
-  backup() {
-    download('my-job-list.json', JSON.stringify(app.saved), 'application/json');
-    return 1;
-  },
   wipe() {
     if (!app.confirmErase) {
       app.confirmErase = 1;
@@ -272,7 +268,8 @@ export const actions = {
     const l = app.saved.lang;
     app.saved = emptySaved();
     app.saved.lang = l;
-    app.contacts = app.resumeFile = null;
+    app.contacts = app.resumeFile = app.beforeCopy = null;
+    app.copyMessage = null;
     app.filters = emptyFilters();
     app.fitFilters = emptyFilters();
     try {

@@ -359,10 +359,17 @@ nav svg {
   font-weight: 400;
   font-size: 16px;
 }
-.hero .tip a {
+.hero .tip a,
+.hero .tip button {
   display: inline-block;
   padding: 10px 0;
+  margin-inline-end: 22px;
+  border: 0;
+  background: none;
   color: #fff;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
 section.band {
   padding: 34px 0;
@@ -2481,4 +2488,47 @@ footer .links {
   #qmic .mic {
     width: 40px;
   }
+}
+.copy {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  background: var(--card);
+}
+.copy > p {
+  max-width: 62ch;
+}
+.copy > h2 + p {
+  margin-top: 10px;
+}
+.copy .row + .small {
+  margin-top: 12px;
+}
+.copy > .note {
+  margin-bottom: 18px;
+}
+.copy > .acc {
+  margin-top: 18px;
+}
+.copy .note .star {
+  margin-inline-start: 10px;
+}
+.copy.line {
+  padding: 16px 18px;
+  margin-top: 18px;
+}
+.copy.line .row {
+  margin-top: 12px;
+}
+.small .star {
+  margin-inline-start: 6px;
+}
+@media (max-width: 520px) {
+  .copy .row .btn {
+    flex: 1 1 40%;
+    padding-inline: 10px;
+  }
+}
+.cvpage .small + p {
+  margin-top: 12px;
 }
