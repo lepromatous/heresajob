@@ -1,0 +1,206 @@
+{
+ "https://srsdistribution.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://srsdistribution.wd1.myworkdayjobs.com/SRS/siteMap.xml\nSitemap: https://srsdistribution.wd1.myworkdayjobs.com/SRSEvergreenCareers/siteMap.xml\nSitemap: https://srsdistribution.wd1.myworkdayjobs.com/dnu_broadbean_external/siteMap.xml\nSitemap: https://srsdistribution.wd1.myworkdayjobs.com/Heritage/siteMap.xml\nSitemap: https://srsdistribution.wd1.myworkdayjobs.com/Heritage-Pool/siteMap.xml\nSitemap: https://srsdistribution.wd1.myworkdayjobs.com/GMS/siteMap.xml\nSitemap: https://srsdistribution.wd1.myworkdayjobs.com/HVAC/siteMap.xml\nSitemap: https://srsdistribution.wd1.myworkdayjobs.com/GMS_Canada/siteMap.xml\n\nUser-agent: *\nAllow: /SRS/\nAllow: /SRSEvergreenCareers/\nAllow: /dnu_broadbean_external/\nAllow: /Heritage/\nAllow: /Heritage-Pool/\nAllow: /GMS/\nAllow: /HVAC/\nAllow: /GMS_Canada/\nDisallow: /refreshFacet/"
+ },
+ "https://tysonfoods.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://tysonfoods.wd5.myworkdayjobs.com/TSN/siteMap.xml\n\nUser-agent: *\nAllow: /TSN/\nAllow: /TSN1/\nAllow: /CVT/\nAllow: /TEPI/\nDisallow: /Scout/\nDisallow: /TSFD/\nDisallow: /TYIT/\nDisallow: /TSN4/\nDisallow: /TSN5/\nDisallow: /refreshFacet/"
+ },
+ "https://ccsbts.wd12.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://ccsbts.wd12.myworkdayjobs.com/ccsbts/siteMap.xml\n\nUser-agent: *\nAllow: /ccsbts/\nDisallow: /refreshFacet/"
+ },
+ "https://target.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://target.wd5.myworkdayjobs.com/targetcareers/siteMap.xml\n\nUser-agent: *\nAllow: /targetcareers/\nDisallow: /refreshFacet/"
+ },
+ "https://prologis.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://prologis.wd5.myworkdayjobs.com/Prologis_External_Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Prologis_External_Careers/\nAllow: /Broadbean_CareerSite/\nDisallow: /Private_Careers_Direct_Link/\nDisallow: /refreshFacet/"
+ },
+ "https://nvidia.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/siteMap.xml\n\nUser-agent: *\nAllow: /NVIDIAExternalCareerSite/\nDisallow: /NVIDIAExternalCareerSiteResearch/\nDisallow: /talentcommunity/\nDisallow: /NVIDIARecruitAds/\nDisallow: /refreshFacet/"
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/siteMap.xml\nSitemap: https://salesforce.wd12.myworkdayjobs.com/Futureforce_NewGradRoles/siteMap.xml\nSitemap: https://salesforce.wd12.myworkdayjobs.com/Futureforce_Internships/siteMap.xml\n\nUser-agent: *\nAllow: /External_Career_Site/\nAllow: /Futureforce_NewGradRoles/\nAllow: /Mulesoft_Careersite/\nAllow: /Futureforce_Internships/\nAllow: /Salesforce_Research/\nAllow: /Tableau/\nAllow: /Datorama/\nAllow: /Heroku/\nAllow: /Slack/\nDisallow: /refreshFacet/"
+ },
+ "https://adventhealth.wd12.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://adventhealth.wd12.myworkdayjobs.com/AH_External_Career_Site/siteMap.xml\n\nUser-agent: *\nAllow: /AH_External_Career_Site/\nDisallow: /refreshFacet/"
+ },
+ "https://nordstrom.wd501.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://nordstrom.wd501.myworkdayjobs.com/nordstrom_careers/siteMap.xml\n\nUser-agent: *\nAllow: /nordstrom_careers/\nDisallow: /nordstrom_internship/\nDisallow: /refreshFacet/"
+ },
+ "https://imh.wd108.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://imh.wd108.myworkdayjobs.com/IntermountainCareers/siteMap.xml\n\nUser-agent: *\nAllow: /IntermountainCareers/\nDisallow: /refreshFacet/"
+ },
+ "https://cvshealth.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers/siteMap.xml\n\nUser-agent: *\nAllow: /CVS_Health_Careers/\nAllow: /Private_Postings_Intern_Conversion_ONLY/\nAllow: /Private_Postings_Mergers_and_Acquisitions_ONLY/\nDisallow: /refreshFacet/"
+ },
+ "https://ensign.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://ensign.wd1.myworkdayjobs.com/VillasatSunnyAcresCareerSite/siteMap.xml\nSitemap: https://ensign.wd1.myworkdayjobs.com/SloansLakeCareerSite/siteMap.xml\nSitemap: https://ensign.wd1.myworkdayjobs.com/ArvadaCareerSite/siteMap.xml\nSitemap: https://ensign.wd1.myworkdayjobs.com/EnglewoodCareerSite/siteMap.xml\nSitemap: https://ensign.wd1.myworkdayjobs.com/JuliaTempleCareerSite/siteMap.xml\nSitemap: https://ensign.wd1.myworkdayjobs.com/LittletonCareerSite/siteMap.xml\nSitemap: https://ensign.wd1.myworkdayjobs.com/IrondaleCareerSite/siteMap.xml\n\nUser-agent: *\nAllow: /Ensign/\nAllow: /CS_ParkManor/\nAllow: /WillowBendCareerSite/\nAllow: /LemonGroveCareerSite/\nAllow: /OremRehabCareerSite/\nAllow: /ProvoRehabCareerSite/\nAllow: /LegendEnnisCareerSite/\nAllow: /PointeMeadowsCareerSite/\nAllow: /LegendGarlandCareerSite/\nAllow: /SeaCliffHealthcareCenterCareerSite/\nAllow: /MonteVistaHillsCareerSite/\nAllow: /ParkeViewCareerSite/\nAllow: /VIstaknollCareersite/\nAllow: /GatewayTransitionalCareerSite/\nAllow: /WestBendCareerSite/\nAllow: /TheRehabCenterofDesmoinesCareersite/\nAllow: /FortDodgeHealthCareerSite/\nAllow: /ClarionWellnessCareerSite/\nAllow: /HillcrestHealthCareCareerSite/\nAllow: /CareageHillsCareerSite/\nAllow: /LaCanadaCareerSite/\nAllow: /MountainViewCareCareerSite/\nAllow: /CasasAdobesCareerSite/\nAllow: /HurricaneHealthandRehabCareerSite/\nAllow: /CoralDesertRehabCareerSite/\nAllow: /PinnacleNursingandRehabCareerSite/\nAllow: /StGeorgeRehabCareerSite/\nAllow: /CedarHealthandRehabCareerSite/\nAllow: /LakeRidgeSeniorLivingCareerSite/\nAllow: /CityCreekCareerSite/\nAllow: /HolladayHealthcareCareerSite/\nAllow: /ParamountHealthandRehabCareerSite/\nAllow: /DraperRehabCareerSite/\nAllow: /StJosephVillaCareerSite/\nAllow: /StJosephMarianCenterCareerSite/\nAllow: /StJosephSeniorLivingCareerSite/\nAllow: /HeritageParkRehabCareerSite/\nAllow: /MtOgdenHealthandRehabCareerSite/\nAllow: /RisingAdventureCareerSite/\nAllow: /HarrisonPointeHealthcareCareerSite/\nAllow: /CopperRidgeHealthCareerSite/\nAllow: /AtlanticMemorialCareerSite/\nAllow: /ShorelineHealthcareCareerSite/\nAllow: /SouthlandCareCenterCareerSite/\nAllow: /BrookfieldHealthcareCenterCareerSite/\nAllow: /RoseVillaHealthcareCenterCareerSite/\nAllow: /TheOrchardPostAcuteCareCareerSite/\nAllow: /WhittierHillsHealthcareCenterCareerCenter/\nAllow: /PalmTerraceHealthcareRehabCenterCareerSite/\nAllow: /VictoriaHealthcareCenterCareerSite/\nAllow: /TheHealthcareResortofPlanoCareerSite/\nAllow: /GoldenAcresCareerSite/\nAllow: /TheHealthcareResortofOlatheCareerSite/\nAllow: /TheHealthcareResortofKansasCityCareerSite/\nAllow: /TheHealthcareResortofLeawoodCareerSite/\nAllow: /ShawneePARCCareersite/\nAllow: /TheHealthcareResortofTopekaCareersite/\nAllow: /RiverbendPostAcuteCareerSite/\nAllow: /RockCreekofOttawaCareerSite/\nAllow: /ThePinesPostAcuteCareerSite/\nAllow: /GreentreeHealthandRehabCareerSite/\nAllow: /BeatriceHealthCareerSite/\nAllow: /WayneCountryViewCareCareerSite/\nAllow: /KeystoneRidgePostAcuteCareerSite/\nAllow: /OmahaNursingCareerSite/\nAllow: /ColonialManorCareerSite/\nAllow: /FallsCityNursingCareerSite/\nAllow: /LegendOaksWaxahachieCareerSite/\nAllow: /HeritageGardensRehabCareerSite/\nAllow: /CarrolltonHealthCareerSite/\nAllow: /LakeVillageNursingCareerSite/\nAllow: /LegendGreenvilleCareerSite/\nAllow: /StillhouseRehabCareerSite/\nAllow: /LegendParisCareerSite/\nAllow: /TheVillagesofDallasCareerSite/\nAllow: /OwyheeCareerSite/\nAllow: /RiversEdgeCareerSite/\nAllow: /RosewoodCareerSite/\nAllow: /MeadowViewCareerSite/\nAllow: /DiscoveryCareerSite/\nAllow: /McCallCareerSite/\nAllow: /CreeksideCareerSite/\nAllow: /BennettHillsCareerSite/\nAllow: /MountainViewRehabCareerSite/\nAllow: /BainbridgeCareerSite/\nAllow: /LynnwoodCareerSite/\nAllow: /RedmondCareerSite/\nAllow: /SummerfieldHealthcareCareerSite/\nAllow: /CloverdaleHealthcareCareerSite/\nAllow: /RainierCareerSite/\nAllow: /BroadwayVillaCareerSite/\nAllow: /UkiahPostAcuteCareerSite/\nAllow: /OlympiaCareerSite/\nAllow: /ParkViewPostAcuteCareerSite/\nAllow: /BeaconHillCareerSite/\nAllow: /NorthbrookHealthcareCareerSite/\nAllow: /PacificCareCareerSite/\nAllow: /ArborGlenCareCenterCareerSite/\nAllow: /BellaVistaTransitionalCareCenterCareerSite/\nAllow: /MissionCareCareerSite/\nAllow: /BrooksideHealthcareCareerSite/\nAllow: /PanoramaGardensCareerSite/\nAllow: /MillenniumCareerSite/\nAllow: /OpusCareerSite/\nAllow: /CompassCareerSite/\nAllow: /RockHillCareerSite/\nAllow: /VillasatSunnyAcresCareerSite/\nAllow: /SloansLakeCareerSite/\nAllow: /ArvadaCareerSite/\nAllow: /EnglewoodCareerSite/\nAllow: /JuliaTempleCareerSite/\nAllow: /LittletonCareerSite/\nAllow: /MedallionPostAcuteCareerSite/\nAllow: /HCRColoradoSpringsCareerSite/\nAllow: /SpencerPostAcuteCareerSite/\nAllow: /RockCanyonCareerSite/\nAllow: /VillasatRockCanyonCareerSite/\nAllow: /ChateauDesMonsCareerSite/\nAllow: /FrontierValleyCareerSite/\nAllow: /BellaVitaCareerSite/\nAllow: /CamelbackCareerSite/\nAllow: /CoronadoCareerSite/\nAllow: /DesertTerraceCareerSite/\nAllow: /GraniteCreekCareerSite/\nAllow: /HorizonCareerSite/\nAllow: /LakePleasantCareerSite/\nAllow: /NorthMountainCareerSite/\nAllow: /SunviewCareerSite/\nAllow: /PeoriaCareerSite/\nAllow: /GlenwoodCareCareerSite/\nAllow: /VictoriaCareCenterCareerSite/\nAllow: /SunwestCareerSite/\nAllow: /CamarilloHealthcareCareerSite/\nAllow: /SabinoCanyonCareerSite/\nAllow: /TheGroveCareandWellnessCareerSite/\nAllow: /PuebloSpringsCareerSite/\nAllow: /PremierCareCenterCareerSite/\nAllow: /ParkAvenueCareerSite/\nAllow: /ClaremontCareCareerSite/\nAllow: /CatalinaCareerSite/\nAllow: /UplandRehabandCareCareerSite/\nAllow: /DesertBlossomCareerSite/\nAllow: /MontecitoCareerSite/\nAllow: /CitadelCareerSite/\nAllow: /ChandlerCareerSite/\nAllow: /ArroyoVistaNursingCenterCareerSite/\nAllow: /CarmelMountainRehabilitationandHealthcareCenterCareerSite/\nAllow: /OsbornCareerSite/\nAllow: /HeritageCourtCareerSite/\nAllow: /MagnoliapostacuteCareerSite/\nAllow: /SheaPARCCareerSite/\nAllow: /MissionHillsPostAcuteCareerSite/\nAllow: /SouthMountainCareerSite/\nAllow: /PalomarVistaHealthcareCenterCareerSite/\nAllow: /VictoriaPostAcuteCareerSite/\nAllow: /TheSpringsLaJollaCareerSite/\nAllow: /SouthBayPostAcuteCareerSite/\nAllow: /ParksideHealthandWellnessCareerSite/\nAllow: /SomersetSubAcuteCareerSite/\nAllow: /VillageRehabCenterCareerSite/\nAllow: /TheCoveLaJollaCareerSite/\nAllow: /McAllenTransitionalCareCareerSite/\nAllow: /AltaVistaRehabCareerSite/\nAllow: /VerandaRehabCareerSite/\nAllow: /GrossmontPostAcuteCareerSite/\nAllow: /GrandTerraceHealthCareerSite/\nAllow: /LegendKyleCareerSite/\nAllow: /SanMarcosCareCareerSite/\nAllow: /LegendNewBraunfelsCareerSite/\nAllow: /WellingtonRehabCareerSite/\nAllow: /GraniteMesaCareerSite/\nAllow: /LegendSouthSanAntonioCareerSite/\nAllow: /LegendNorthAustinCareerSite/\nAllow: /LegendWestRehabCareerSite/\nAllow: /NortheastRehabCareerSite/\nAllow: /SonterraHealthCenterCareerSite/\nAllow: /ParklaneWestCareerSite/\nAllow: /MistyWillowCareerSite/\nAllow: /LegendGladewaterCareerSite/\nAllow: /SouthlandRehabCareerSite/\nAllow: /TimberwoodRehabCareerSite/\nAllow: /CopperfieldHealthcareandRehabilitationCareerSite/\nAllow: /EastViewHealthcareCareerSite/\nAllow: /MasonCreekTransitionalCareofKatyCareerSite/\nAllow: /LegendOaksNorthwestHoustonCareerSite/\nAllow: /ThePhoenixPostAcuteCareerSite/\nAllow: /CourtyardRehabCareerSite/\nAllow: /CambridgeHealthCenterCareerSite/\nAllow: /MesaSpringsCareerSite/\nAllow: /TheGarrisonCareerSite/\nAllow: /NorthernOaksLivingCareerSite/\nAllow: /WisteriaPlaceLivingCareerSite/\nAllow: /WestparkRehabandLivingCareerSite/\nAllow: /RichlandHillsRehabCareerSite/\nAllow: /LegacyRehabCareerSite/\nAllow: /LegendOaksFortWorthCareerSite/\nAllow: /DowneyPostAcuteCareerSite/\nAllow: /PhoenixMountainCareerSite/\nAllow: /RioVistaCareerSite/\nAllow: /GoldenPalmsRehabCareerSite/\nAllow: /AltaMesaCareerSite/\nAllow: /StElizabethRehabCareerSite/\nAllow: /TheHillsPostActeCareerSite/\nAllow: /MainplacePostAcuteCareerSite/\nAllow: /VillaMariaPostAcuteCareerSite/\nAllow: /ValleyOfTheMoonCareerSite/\nAllow: /BusyBeesPlayhouseCareerSite/\nAllow: /SurpriseCareerSite/\nAllow: /TheTerraceatMtOgdenCareerSite/\nAllow: /EstrellaCareerSite/\nAllow: /BridgewaterMCCareerSite/\nAllow: /SNPCareerSite/\nAllow: /DesertMountainCareerSite/\nAllow: /WatertonCareerSite/\nAllow: /TheEdenofLasColinasCareerSite/\nAllow: /MillbrookHealthcareandRehabCareerSite/\nAllow: /FountainHillsCareerSite/\nAllow: /HendersonCareerSite/\nAllow: /LakesideNursingandRehabCenterCareerSite/\nAllow: /MysticParkNursingandRehabCenterCareerSite/\nAllow: /WillowBrookeSLCareerSite/\nAllow: /StJosephsRehabCareerSite/\nAllow: /PelicanPointeCareerSite/\nAllow: /DurangoHealthandRehabCareerSite/\nAllow: /CityParkCareerSite/\nAllow: /FlagshipTherapyCareerSite/\nAllow: /FoothillsTransitionalCareCareerSite/\nAllow: /CreekviewHealthandRehabilitationCareerSite/\nAllow: /BelmontTerraceCareerSite/\nAllow: /WesternPeaksSpecialtyHospitalCareerSite/\nAllow: /OakHarborCareerSite/\nAllow: /RiverviewVillageSLCareerSite/\nAllow: /SouthDavisSpecialtyCareCareerSite/\nAllow: /AtchisonSeniorVillageCareerSite/\nAllow: /ParkerPostAcuteCareerSite/\nAllow: /WoodAvenHealthCareerSite/\nAllow: /RiversideNursingandRehabCenterCareerSite/\nAllow: /RiverbendHealthandRehabCareerSite/\nAllow: /DanvilleCareerSite/\nAllow: /GrandTerraceCareerSite/\nAllow: /FairmontCareerSite/\nAllow: /NewOrangeCareerSite/\nAllow: /ChatsworthCareerSite/\nAllow: /LilaDoylePostAcuteCareerSite/\nAllow: /VillaMariaRecoveryCareerSite/\nAllow: /AmarsiALCareerSite/\nAllow: /MapletonCareerSite/\nAllow: /HampdenHillsCareerSite/\nAllow: /CenteroftheRockiesCareerSite/\nAllow: /MeadowCreekSLCareerSite/\nAllow: /MesaSpringsILCareerSite/\nAllow: /DesertMarigoldCareerSite/\nAllow: /FoundersCareerSite/\nAllow: /MedstarSouthCareerSite/\nAllow: /TheReserveCareerSite/\nAllow: /AshleyRiverHealthcareCareerSite/\nAllow: /MaderaCareerSite/\nAllow: /KeystoneVillasSLCareerSite/\nAllow: /LomitaCareerSite/\nAllow: /BrightonCareerSite/\nAllow: /TempleViewCareerSite/\nAllow: /BrodieRanchNursingandRehabCenterCareerSite/\nAllow: /RiverPointeofTrinityCareerSite/\nAllow: /ArchesCareerSite/\nAllow: /TheSpringsatStAndrewsVillageCareerSite/\nAllow: /HillsideVillageCareerSite/\nAllow: /RiverParkPostAcuteCareerSite/\nAllow: /HearthstoneHealthandRehabCareerSite/\nAllow: /HealthliftCareerSite/\nAllow: /KinderHeartsCareerSite/\nAllow: /PalmTerraceCCCareerSite/\nAllow: /FairfieldCareerSite/\nAllow: /LakeBalboaCareerSite/\nAllow: /ArrowheadSpringsCareerSite/\nAllow: /PleasantValleyHealthcareandRehabCenterCareerSite/\nAllow: /WestOaksNursingandRehabCenterCareerSite/\nAllow: /MalleyCareerSite/\nAllow: /AlamitosBelmontCareerSite/\nAllow: /LoneStarCareerSite/\nAllow: /BroadwaybytheSeaCareerSite/\nAllow: /CoventryCourtCareerSite/\nAllow: /ParkManorBeeCaveCareerSite/\nAllow: /SkylineCareerSite/\nAllow: /ChampionsHealthcareatWillowbrookCareerSite/\nAllow: /ParkManorofMcKinneyCareerSite/\nAllow: /EnduraHEPCareerSite/\nAllow: /BeachsideCareerSite/\nAllow: /OnionCreekNursingandRehabCenterCareerSite/\nAllow: /MidlothianHealthcareCenterCareerSite/\nAllow: /HollyHeightsCareandRehabCareerSite/\nAllow: /QuorumCareerSite/\nAllow: /McKinneyHealthcareandRehabCareerSite/\nAllow: /GardenViewCareerSite/\nAllow: /WellspringsofGilbertCareerSite/\nAllow: /OakwoodCareandRehabCareerSite/\nAllow: /Tri-StateCareerSite/\nAllow: /GreaterSouthsideCareerSite/\nAllow: /AspenHealthandWellnessCareerSite/\nAllow: /ChannelIslandsCareerSite/\nAllow: /PMDCareerSite/\nAllow: /MissionPalmsCareerSite/\nAllow: /KellerOaksHealthcareCenterCareerSite/\nAllow: /HuntersPondRehabilitationandHealthcareCareerSite/\nAllow: /ParkVillageCareerSite/\nAllow: /WestoverHillsRehabilitationandHealthcareCenterCareerSite/\nAllow: /TreasureHillsCareerSite/\nAllow: /PecanValleyRehabCareerSite/\nAllow: /BeaconHarborCareerSite/\nAllow: /RowlettHealthandRehabilitationCareerSite/\nAllow: /CrestwoodHealthandRehabilitationCenterCareerSite/\nAllow: /TheHealthcareCenteratPatriotHeightsCareerSite/\nAllow: /PleasantManorHealthcareandRehabCareerSite/\nAllow: /KirkwoodManorCareerSite/\nAllow: /RidgeviewCareerSite/\nAllow: /IrondaleCareerSite/\nAllow: /PacificaCareerSite/\nAllow: /OakViewCareerSite/\nAllow: /TempePostAcuteCareerSite/\nAllow: /BroadviewHealthandRehabCareerSite/\nAllow: /ProvidencePlaceCareCareerSite/\nAllow: /EdgewaterCareerSite/\nAllow: /TheMedicalLodgeofAmarilloCareerSite/\nAllow: /HaysNursingandRehabCenterCareerCenter/\nAllow: /GoldenHillCareerSite/\nAllow: /CaminoHealthcareCareerPage/\nAllow: /StCatherineCareerPage/\nAllow: /SanPedroManorCareerSite/\nAllow: /ArrisHealthcareCareerSite/\nAllow: /BoulderCanyonCareerSite/\nAllow: /SouthValleyCareerSite/\nAllow: /BerthoudCareerSite/\nAllow: /WindsorRehabilitationandHealthcareCareerSite/\nAllow: /MiraVistaCareerSite/\nAllow: /OaksatLakewoodCareerSite/\nAllow: /OaksatTimberlineCareerSite/\nAllow: /ShorelineHealthandRehabCareerSite/\nAllow: /VictoryEMSCareerSite/\nAllow: /VictoryMTCCareerSite/\nAllow: /CedarPointeHealthandWellnessCenterCareerSite/\nAllow: /SedonaTraceHealthandWellnessCenterCareerSite/\nAllow: /LakeshorePostAcuteCareerSite/\nAllow: /McIntoshCareCareerSite/\nAllow: /WestlakeHealthCareerSite/\nAllow: /MeadowbrookHealthcareCareerSite/\nAllow: /LegacyParkHealthCareerSite/\nAllow: /UnionCityHealthCareerSite/\nAllow: /DecaturCountyHealthcareCareerSite/\nAllow: /SavannahNursingandRehabCareerSite/\nAllow: /WellparkHealthCareerSite/\nAllow: /VanAyerSeniorLivingCareerSite/\nAllow: /WestwoodNursingandRehabCareerSite/\nAllow: /TheHealthCenteratResearchParkCareerSite/\nAllow: /MesquitePostAcuteCareCareerSite/\nAllow: /CitrusHeightsCareerSite/\nAllow: /SpringdaleVillagePostAcuteCareerSite/\nAllow: /MtAngelOrchardHouseCareerSite/\nAllow: /PolarisExtendedCareCareerSite/\nAllow: /HorizonHouseCareerSite/\nAllow: /MtAngelHealthandRehabCareerSite/\nAllow: /PolarisTransitionalCareCareerSite/\nAllow: /SouthHillRehabCareerSite/\nAllow: /PacificHavenSubacuteCareerSite/\nAllow: /KatellaSeniorLivingCareerSite/\nAllow: /MarianwoodHealthandRehabCareerSite/\nAllow: /AlamitosWestHealthandRehabCareerSite/\nAllow: /SeacliffassistedlivingCareerSite/\nAllow: /IronwoodRehabilitationCareerSite/\nAllow: /TolukaLakeTransitionalCareCareerSite/\nAllow: /LakesideRehabilitationCareerSite/\nAllow: /TimberSpringsCareerSite/\nAllow: /ArborRehabilitationCareerSite/\nAllow: /ArborPlaceCareerSite/\nAllow: /MiramarCareerSite/\nAllow: /VintageFaireCareerSite/\nAllow: /SolimarCareerSite/\nAllow: /CourtyardCACareerSite/\nAllow: /TurlockCareerSite/\nAllow: /TurlockResCareerSite/\nAllow: /PineCrestCareerSite/\nAllow: /HuntingtonParkCareerSite/\nAllow: /VintageFairResCareerSite/\nAllow: /PacificGardensCareerSite/\nAllow: /CrystalHeightsCareerSite/\nAllow: /TheHealthCenterofEastviewCareerSite/\nAllow: /StonehengeofOremCareerSite/\nAllow: /StonehengeofCedarCityCareerSite/\nAllow: /StonehengeofSpringvilleCareerSite/\nAllow: /StonehengeofAmericanForkCareerSite/\nAllow: /StonehengeofSouthJordanCareerSite/\nAllow: /StonehengeofRichfieldCareerSite/\nAllow: /StonehengeofOgden/\nAllow: /WillowPointCareerSite/\nAllow: /TherehabcenteratSandalwoodCareerSite/\nAllow: /SantaRosaCareerSite/\nAllow: /EdgewaterHealthandRehabCareerSite/\nAllow: /TheChateauWacoCareerSite/\nAllow: /TimberRidgeCareerSite/\nAllow: /AgaveGrovePostAcuteCareerSite/\nAllow: /SunsetValleyCareerSite/\nAllow: /WylieOaksCareerSite/\nAllow: /CountryVillageCareCareerSite/\nAllow: /CountryVillageCareSeniorLivingCareerSite/\nAllow: /RiverHillsHealthCareerSite/\nAllow: /WillowCreekLodgeCareerSite/\nAllow: /EagleCrestRapidRecoveryCareerSite/\nAllow: /LaDoraNursingCareerSite/\nAllow: /RiverBendHealthcareCareerSite/\nAllow: /WillowParkRehabilitationCareerSite/\nAllow: /FalconPointPostAcuteCareerSite/\nAllow: /MallardCreekTherapyCareerSite/\nAllow: /TrucareLivingCentersColumbusCareerSite/\nAllow: /HarborValleyHealthCareerSite/\nAllow: /ParksHealthCenterCareerSite/\nAllow: /ParksAssistedLivingCenterCareerSite/\nAllow: /SouthernOaksTherapyCareerSite/\nAllow: /MustangParkTherapyCareerSite/\nAllow: /TrucareLivingCentersSelmaCareerSite/\nAllow: /HilltopVillageNursingCareerSite/\nAllow: /TrucareLivingCentersCareerSite/\nAllow: /WoodlandHealthandRehabilitationCareerSite/\nAllow: /LosArcosdelNorteCareCenterCareerSite/\nAllow: /LasVentanasdeSocorroCareerSite/\nAllow: /ChampionsHealthcareALCareerSite/\nAllow: /POSTWestoverHillsCareerSite/\nAllow: /KeystoneCareCareerSite/\nAllow: /ShoresPostAcuteandRehabCareerSite/\nAllow: /MonticelloPostAcuteandRehabCareerSite/\nAllow: /LakeHavenPostAcuteandRehabCareerSite/\nAllow: /EnglewoodHeightsNursingandRehabCareerSite/\nAllow: /LaVillaGrandeCareCenterCareerSite/\nAllow: /PendantHealthandRehabilitationCareerSite/\nAllow: /IssaquahNursingandRehabCareerSite/\nAllow: /CarrabellePostAcuteandRehabCareerSite/\nAllow: /DavenportPostAcuteandRehabCareerSite/\nAllow: /SkylineRidgeHealthandRehabCareerSite/\nAllow: /ParkWestNursingandRehabCareerSite/\nAllow: /GreenvillePostAcuteandRehabCareerSite/\nAllow: /BayParkPostAcuteandRehabCareerSite/\nAllow: /MonumentRidgeHealthandRehabCareerSite/\nAllow: /MilestoneHealthandRehabCareerSite/\nAllow: /SpringsVillageCareCenterCareerSite/\nAllow: /TheVillageatSkylineRidgeCareerSite/\nAllow: /DeltaPostAcuteandRehabilitationCareerSite/\nAllow: /BurienNursingandRehabCareerSite/\nAllow: /CedarHillPostAcuteandRehabCareerSite/\nAllow: /ParkRidgeNursingandRehabCareerSite/\nDisallow: /refreshFacet/"
+ },
+ "https://dsstpublicschools.wd503.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://dsstpublicschools.wd503.myworkdayjobs.com/DSST_Careers/siteMap.xml\nSitemap: https://dsstpublicschools.wd503.myworkdayjobs.com/Leaders/siteMap.xml\nSitemap: https://dsstpublicschools.wd503.myworkdayjobs.com/Tutors/siteMap.xml\n\nUser-agent: *\nAllow: /DSST_Careers/\nAllow: /Pipelines/\nAllow: /Leaders/\nAllow: /Tutors/\nDisallow: /refreshFacet/"
+ },
+ "https://workday.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://workday.wd5.myworkdayjobs.com/Workday/siteMap.xml\nSitemap: https://workday.wd5.myworkdayjobs.com/Workday_Early_Career/siteMap.xml\n\nUser-agent: *\nAllow: /Workday/\nAllow: /Workday_Early_Career/\nAllow: /Workday_Executive_Site/\nAllow: /Workday_Jobs/\nDisallow: /refreshFacet/"
+ },
+ "https://agilent.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://agilent.wd5.myworkdayjobs.com/Agilent_Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Agilent_Careers/\nAllow: /Agilent_Student_Careers/\nDisallow: /refreshFacet/"
+ },
+ "https://iqvia.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://iqvia.wd1.myworkdayjobs.com/IQVIA/siteMap.xml\n\nUser-agent: *\nAllow: /IQVIA/\nDisallow: /refreshFacet/"
+ },
+ "https://wf.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/siteMap.xml\n\nUser-agent: *\nAllow: /WellsFargoJobs/\nDisallow: /WellsFargoJobsTargeted/\nDisallow: /refreshFacet/"
+ },
+ "https://acehardware.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://acehardware.wd1.myworkdayjobs.com/External/siteMap.xml\nSitemap: https://acehardware.wd1.myworkdayjobs.com/Westlake_External/siteMap.xml\nSitemap: https://acehardware.wd1.myworkdayjobs.com/AHHS_External/siteMap.xml\n\nUser-agent: *\nAllow: /External/\nAllow: /EJDExternal/\nAllow: /GLA_External/\nAllow: /Westlake_External/\nAllow: /AHHS_External/\nAllow: /AIH_External/\nAllow: /ARG_External/\nDisallow: /refreshFacet/"
+ },
+ "https://denver.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://denver.wd1.myworkdayjobs.com/CCD-denver-denvergov-CSC_Jobs-Civil_service_jobs-Police_Jobs-Fire_Jobs/siteMap.xml\nSitemap: https://denver.wd1.myworkdayjobs.com/CCD-denver-department-of-safety/siteMap.xml\n\nUser-agent: *\nAllow: /CCD-denver-denvergov-CSC_Jobs-Civil_service_jobs-Police_Jobs-Fire_Jobs/\nAllow: /CCD-denver-department-of-safety/\nAllow: /Internal-Postings/\nDisallow: /refreshFacet/"
+ },
+ "https://denverhealth.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://denverhealth.wd1.myworkdayjobs.com/DHHA-Main/siteMap.xml\nSitemap: https://denverhealth.wd1.myworkdayjobs.com/DHHA-Nursing/siteMap.xml\n\nUser-agent: *\nAllow: /DHHA-Main/\nAllow: /DHHA-Nursing/\nDisallow: /DHHA-Residents-Students/\nDisallow: /refreshFacet/"
+ },
+ "https://ngc.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://ngc.wd1.myworkdayjobs.com/Northrop_Grumman_External_Site/siteMap.xml\n\nUser-agent: *\nAllow: /Northrop_Grumman_External_Site/\nDisallow: /refreshFacet/"
+ },
+ "https://republic.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://republic.wd5.myworkdayjobs.com/Republic/siteMap.xml\n\nUser-agent: *\nAllow: /Republic/\nAllow: /Sprint/\nAllow: /Stablex/\nAllow: /Acquisitions/\nAllow: /RSI_External_Quebec/\nDisallow: /refreshFacet/"
+ },
+ "https://dcsd.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://wd5.myworkdaysite.com/recruiting/dcsd/DCSD/siteMap.xml\n\nUser-agent: *\nAllow: /DCSD/\nAllow: /DCSD-RECRUITING/\nAllow: /DCSD-DirectHires/\nDisallow: /refreshFacet/"
+ },
+ "https://asmglobal.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-23",
+  "text": "Sitemap: https://asmglobal.wd1.myworkdayjobs.com/careers/siteMap.xml\n\nUser-agent: *\nAllow: /careers/\nDisallow: /refreshFacet/"
+ },
+ "https://jefferson.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://jefferson.wd5.myworkdayjobs.com/External/siteMap.xml\n\nUser-agent: *\nAllow: /External/\nDisallow: /refreshFacet/"
+ },
+ "https://rtddenver.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://rtddenver.wd5.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nDisallow: /refreshFacet/"
+ },
+ "https://usbank.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Elavon_Careers/\nAllow: /US_Bank_Careers/\nDisallow: /refreshFacet/"
+ },
+ "https://amgen.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://amgen.wd1.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nAllow: /agency/\nDisallow: /refreshFacet/"
+ },
+ "https://keybank.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://keybank.wd5.myworkdayjobs.com/External_Career_Site/siteMap.xml\n\nUser-agent: *\nAllow: /External_Career_Site/\nAllow: /Scout/\nDisallow: /Invite-Only_Career_Site/\nDisallow: /refreshFacet/"
+ },
+ "https://travelers.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://travelers.wd5.myworkdayjobs.com/External/siteMap.xml\n\nUser-agent: *\nAllow: /External/\nAllow: /SimplyBusinesssExternal/\nDisallow: /refreshFacet/"
+ },
+ "https://auroragov.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://auroragov.wd1.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nDisallow: /refreshFacet/"
+ },
+ "https://uhaul.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://uhaul.wd1.myworkdayjobs.com/UhaulJobs/siteMap.xml\n\nUser-agent: *\nAllow: /UhaulJobs/\nDisallow: /refreshFacet/"
+ },
+ "https://davita.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://davita.wd1.myworkdayjobs.com/DKC_External/siteMap.xml\n\nUser-agent: *\nAllow: /equest/\nAllow: /DKC_External/\nAllow: /Quantum_Work/\nAllow: /GE_External/\nAllow: /UK_international/\nAllow: /Poland_International/\nAllow: /Chile_International/\nAllow: /Colombia_International/\nAllow: /Ecuador_International/\nAllow: /DaVita_UK/\nAllow: /Malaysia/\nDisallow: /Redwood_and_SIP_Intern/\nDisallow: /refreshFacet/"
+ },
+ "https://pennant.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://pennant.wd1.myworkdayjobs.com/Namaste-HealthCareerSite/siteMap.xml\n\nUser-agent: *\nAllow: /AgapeHospiceAZCareerSite/\nAllow: /DesertSpringsSLCareerSite/\nAllow: /WisteriaALCareerSite/\nAllow: /WillowBrookeSLCareerSite/\nAllow: /WhittierGlenALCareerSite/\nAllow: /TheShoresofSheboyganALCareerSite/\nAllow: /TheGroveALCareerSite/\nAllow: /StoughtonMeadowsALCareerSite/\nAllow: /BrenwoodParkCareerSite/\nAllow: /SherwoodVillageALCareerSite/\nAllow: /ScandinavianCourtALCareerSite/\nAllow: /SantaMariaTerraceALCareerSite/\nAllow: /RoseCourtALCareerSite/\nAllow: /WindsorCourtSLCareerSite/\nAllow: /RiverviewVillageSLCareerSite/\nAllow: /RockbrookMCCareerSite/\nAllow: /PleasantPointSeniorLivingCareerSite/\nAllow: /BridgewaterMCCareerSite/\nAllow: /VillaCourtALCareerSite/\nAllow: /DesertViewSLCareerSite/\nAllow: /HarborViewALCareerSite/\nAllow: /KenoshaSLCareerSite/\nAllow: /LakePointeVillaALCareerSite/\nAllow: /LakeshoreALCareerSite/\nAllow: /LasFuentesRVCareerSite/\nAllow: /LexingtonALCareerSite/\nAllow: /Lo-HarSLCareerSite/\nAllow: /CMICareerSite/\nAllow: /MapleMeadowsALCareerSite/\nAllow: /McFarlandVillaALCareerSite/\nAllow: /MeadowViewALCareerSite/\nAllow: /MeadowCreekSLCareerSite/\nAllow: /MesaSpringsILCareerSite/\nAllow: /MountainTerraceSLCareerSite/\nAllow: /NorthPointSLCareerSite/\nAllow: /ParisChaletSLCareerSite/\nAllow: /ParkPlaceALCareerSite/\nAllow: /ParksideSLCareerSite/\nAllow: /CambridgeSquareCareerSite/\nAllow: /HeritageALCareerSite/\nAllow: /EliteHHHCareerSite/\nAllow: /AllCountyHHHCareerSite/\nAllow: /ZionsWayCareerSite/\nAllow: /SeaportScrippsHomeHealth/\nAllow: /RVHHHCareerSite/\nAllow: /FrontierHospice/\nAllow: /PugetSoundHHCareerSite/\nAllow: /CanyonCreekMCCareerSite/\nAllow: /PreceptorHCCareerSite/\nAllow: /Namaste-HealthCareerSite/\nAllow: /KinderHeartsCareerSite/\nAllow: /HorizonHHCareerSite/\nAllow: /HospiceoftheSouthPlainsCareerSite/\nAllow: /HospiceofthePinesCareerSite/\nAllow: /BuenaVistaHHHCareerSite/\nAllow: /ConnectedHHCareerSite/\nAllow: /CustomCareCareerSite/\nAllow: /EmblemHospiceCareerSite/\nAllow: /CedarHillsCareerSite/\nAllow: /EmblemHospiceTucsonCareerSite/\nAllow: /ExcellHomeCareandHospiceCareerSite/\nAllow: /ComfortHospiceCareCareerSite/\nAllow: /AGTHomeCareCareerSite/\nAllow: /PennantServicesCareerSite/\nAllow: /CornerstoneServiceCenterCareerSite/\nAllow: /AlphaCareerSite/\nAllow: /SafeHarborHCCareerSite/\nAllow: /StonebridgeCareCareerSite/\nAllow: /ColumbiaRiverHomeHealthCareerSite/\nAllow: /HorizonEastHHCareerSite/\nAllow: /SequoiaHHHCareerSite/\nAllow: /SymbiiHealthCareerSite/\nAllow: /StonebridgeHCCareerSite/\nAllow: /CitrusHillsALCareerSite/\nAllow: /BigSkyPalliativeandHospiceCareerSite/\nAllow: /ExcellPrivateCareServicesCareerSite/\nAllow: /MainPlaceSeniorLivingCareerSite/\nAllow: /BellaTerraHealthCareCareerSite/\nAllow: /HarmonyHospiceCareerSite/\nAllow: /GrandCourtSLCareerSite/\nAllow: /CottonwoodManorALCareerSite/\nAllow: /CranberryCourtALCareerSite/\nAllow: /DeerCreekSLCareerSite/\nAllow: /SacredHeartHomeHealthCareCareerSite/\nAllow: /MadisonPointeSeniorLiving/\nAllow: /PinnacleSeniorLivingCareCareerSite/\nAllow: /PASCOSWHomeHealthCareerSite/\nAllow: /FrontierHH/\nAllow: /FirstCallHospiceCareerSite/\nAllow: /BigSkyHHHCareerSite/\nAllow: /MountainViewRetirementVillageCareerSite/\nAllow: /RiversideHHCareerSite/\nAllow: /BarberStationCareerSite/\nAllow: /ArdentHospiceofFresnoCareerSite/\nAllow: /ArdentHospiceoftheDesertCareerSite/\nAllow: /ArdentHospiceSanDiegoCareerSite/\nAllow: /MyHospiceAustinCareerSite/\nAllow: /BenefitHomeHealthCareerSite/\nAllow: /MuirHomeHealthCareerSite/\nAllow: /ValorHospiceCareerSite/\nAllow: /CornerstoneHomeHealthAndHospiceCareerSite/\nAllow: /CapitolHillSeniorLivingCareerSite/\nAllow: /SouthgateSeniorLivingCareerSite/\nAllow: /TableRockSeniorLivingCareerSite/\nAllow: /LotusGardens/\nAllow: /BluebirdHealthCareerSite/\nAllow: /NursesOnWheels/\nAllow: /ManitoHomeHealth/\nAllow: /SignatureHCFederalWay/\nAllow: /SignatureHCBellingham/\nAllow: /SignatureHCEverett/\nAllow: /GuardianHospice/\nAllow: /SunriseMeadows/\nAllow: /SouthwesternPCH/\nAllow: /AAA/\nAllow: /AutumnEmbers/\nAllow: /BlueJaySprings/\nAllow: /SunsetWoods/\nAllow: /HoneyCreekHeights/\nAllow: /SignatureHCOregonCoast/\nAllow: /SignatureHCBend/\nAllow: /SignatureHCEugene/\nAllow: /SignatureHCMedford/\nAllow: /SignatureHCPortland/\nAllow: /TableRockSLParkPlace/\nAllow: /HarvestHomeInwoodCrossing/\nAllow: /VillagesRedMountain/\nAllow: /RiverPoint/\nAllow: /NovaHospice/\nAllow: /GrandCareHH/\nAllow: /HealingHeartsHH/\nAllow: /TwinRiversSL/\nAllow: /SynergySharedServices/\nAllow: /AccessHospice/\nAllow: /UniversityTN/\nAllow: /TennesseeHH/\nAllow: /CrescentHH/\nAllow: /HomeCareSolutions/\nAllow: /Beacon/\nAllow: /CopperCanyon/\nAllow: /LavenderLane/\nAllow: /CardinalLaneSeniorLiving/\nAllow: /HarborHavenSeniorLiving/\nAllow: /SaguaroSeniorLiving/\nAllow: /WisteriaPlaceIndependentliving/\nAllow: /AtEaseHomeCare/\nAllow: /MemoryCareofContraCosta/\nAllow: /AccessHomeHealth/\nAllow: /ForgePortfolio/\nAllow: /ForgedTogether/\nAllow: /GoldenPoppy/\nAllow: /DesertSerenityHomeCare/\nAllow: /RiverCentreAssistedLiving/\nAllow: /ArizonaValleyHomeCare/\nAllow: /SeaportHospice/\nAllow: /TraverseAdvancedWoundHealing/\nAllow: /SouthCoastHospice/\nAllow: /SymbiiHomeCare/\nDisallow: /refreshFacet/"
+ },
+ "https://sbcos.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://sbcos.wd1.myworkdayjobs.com/SBCOS2/siteMap.xml\n\nUser-agent: *\nAllow: /SBCOS2/\nDisallow: /refreshFacet/"
+ },
+ "https://snc.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://snc.wd1.myworkdayjobs.com/SNC_External_Career_Site/siteMap.xml\nSitemap: https://snc.wd1.myworkdayjobs.com/Sierra_Space_External_Career_Site/siteMap.xml\n\nUser-agent: *\nAllow: /SNC_External_Career_Site/\nAllow: /Sierra_Space_External_Career_Site/\nDisallow: /refreshFacet/"
+ },
+ "https://plantemoran.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/siteMap.xml\n\nUser-agent: *\nAllow: /pmexternalcareers/\nDisallow: /Opportunity/\nDisallow: /refreshFacet/"
+ },
+ "https://bah.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://bah.wd1.myworkdayjobs.com/BAH_Jobs/siteMap.xml\n\nUser-agent: *\nAllow: /BAH_Jobs/\nAllow: /Confidential/\nAllow: /BAH_Executive/\nDisallow: /refreshFacet/"
+ },
+ "https://odfl.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://odfl.wd1.myworkdayjobs.com/ODFL_Careers/siteMap.xml\n\nUser-agent: *\nAllow: /ODFL_Careers/\nDisallow: /ODFL_Secure/\nDisallow: /refreshFacet/"
+ },
+ "https://signetjewelers.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://signetjewelers.wd1.myworkdayjobs.com/signetjeweleryretailsales/siteMap.xml\n\nUser-agent: *\nAllow: /signetjeweleryretailsales/\nAllow: /Banter/\nAllow: /SignetCorporateCareers/\nAllow: /Diamonds_Direct/\nAllow: /BlueNile/\nAllow: /SJR/\nAllow: /Kay_Jewelers/\nAllow: /Jared_Jewelers/\nDisallow: /refreshFacet/"
+ },
+ "https://biotechne.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://biotechne.wd5.myworkdayjobs.com/Biotechne/siteMap.xml\n\nUser-agent: *\nAllow: /Biotechne/\nDisallow: /refreshFacet/"
+ },
+ "https://gfs.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/siteMap.xml\n\nUser-agent: *\nAllow: /usjobs-gen-gfs/\nAllow: /freshstartfoods/\nAllow: /intercitypackers/\nAllow: /jgrive-sud/\nAllow: /halperns/\nAllow: /usjobs-french/\nAllow: /NuProduce/\nAllow: /unitedtrimen/\nAllow: /salescareers/\nDisallow: /usprivate-gfs/\nDisallow: /private-halperns/\nDisallow: /hbcu-internship-program/\nDisallow: /refreshFacet/"
+ },
+ "https://reitmr.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-24",
+  "text": "Sitemap: https://reitmr.wd5.myworkdayjobs.com/Sonesta/siteMap.xml\n\nUser-agent: *\nAllow: /Sonesta/\nAllow: /EGREQ/\nDisallow: /refreshFacet/"
+ },
+ "https://pfizer.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-25",
+  "text": "Sitemap: https://pfizer.wd1.myworkdayjobs.com/PfizerCareers/siteMap.xml\n\nUser-agent: *\nAllow: /PfizerCareers/\nAllow: /ContractorConversions/\nAllow: /Canada_Only_External/\nAllow: /Costa_Rica_External/\nDisallow: /InternalJobs/\nDisallow: /refreshFacet/"
+ },
+ "https://guidehouse.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-25",
+  "text": "Sitemap: https://guidehouse.wd1.myworkdayjobs.com/External/siteMap.xml\n\nUser-agent: *\nAllow: /External/\nDisallow: /refreshFacet/"
+ },
+ "https://jsrglobal.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-25",
+  "text": "Sitemap: https://jsrglobal.wd1.myworkdayjobs.com/KBI_Biopharma/siteMap.xml\n\nUser-agent: *\nAllow: /CrownBio/\nAllow: /KBI_Biopharma/\nAllow: /MBLI/\nAllow: /NAHQ/\nAllow: /Selexis/\nDisallow: /refreshFacet/"
+ },
+ "https://medtronic.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-25",
+  "text": "Sitemap: https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers/siteMap.xml\n\nUser-agent: *\nAllow: /MedtronicCareers/\nDisallow: /RedeploymentMedtronicCareers/\nDisallow: /refreshFacet/"
+ },
+ "https://wholefoods.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-26",
+  "text": "Sitemap: https://wholefoods.wd5.myworkdayjobs.com/wholefoods/siteMap.xml\n\nUser-agent: *\nAllow: /365/\nAllow: /wholefoodscanada/\nAllow: /wholefoodsUK/\nAllow: /wholefoods/\nAllow: /wfmprivateposting/\nDisallow: /refreshFacet/"
+ },
+ "https://atd.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-26",
+  "text": "Sitemap: https://atd.wd1.myworkdayjobs.com/American_Tire_Distributors/siteMap.xml\n\nUser-agent: *\nAllow: /American_Tire_Distributors/\nAllow: /Tire_Buyer/\nAllow: /Tire_Pros/\nAllow: /broadbean_external/\nAllow: /Torqata_Data_and_Analytics/\nAllow: /Special_Talent_Projects/\nDisallow: /HR-/\nDisallow: /refreshFacet/"
+ },
+ "https://shakeshack.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-27",
+  "text": "Sitemap: https://shakeshack.wd5.myworkdayjobs.com/External/siteMap.xml\n\nUser-agent: *\nAllow: /External/\nDisallow: /refreshFacet/"
+ },
+ "https://lifestance.wd5.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-27",
+  "text": "Sitemap: https://lifestance.wd5.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nDisallow: /refreshFacet/"
+ }
+}

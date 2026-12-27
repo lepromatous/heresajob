@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- community head: written by "npm run page" from community/settings.js -->
+<title>Here’s a Job · Denver/Boulder Area Jobs</title>
+<meta name="description" content="Find work in the Denver/Boulder area. Search by job, employer or town in English or Spanish. Save jobs for free without an account or résumé.">
+<link rel="canonical" href="https://denver.heresajob.com/">
+<meta property="og:title" content="Here’s a Job · Denver/Boulder Area Jobs">
+<meta property="og:description" content="Find work near you. Browse local and remote jobs, save your favorites and apply on your own terms. Free to search, no account or résumé needed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://denver.heresajob.com/">
+<meta property="og:image" content="https://denver.heresajob.com/community/share.png?v=3">
+<meta property="og:image:alt" content="Here’s a Job · Find work near you. Denver/Boulder Area Jobs">
+<meta name="twitter:card" content="summary_large_image">
+<!-- end community head -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231449b8'/%3E%3Cpath d='M16 29.500S6.500 20.500 6.500 12.500a9.500 9.500 0 0 1 19 0c0 8-9.500 17-9.500 17zM11.800 12.600l3 3 5.400-5.800' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#1449b8">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="data/jobs.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p style="padding:20px">This site needs JavaScript. Este sitio necesita JavaScript.</p></noscript>
+<div class="site-head">
+<header class="top"><a class="logo" href="#home" id="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29.500S6.500 20.500 6.500 12.500a9.500 9.500 0 0 1 19 0c0 8-9.500 17-9.500 17zM11.800 12.600l3 3 5.400-5.800"/></svg><span>Here’s a Job</span></a>
+<nav id="nav" aria-label="Main"></nav><button id="lang" class="lang" data-a="lang">Español</button></header>
+<div id="save-warning" role="alert" hidden></div>
+</div>
+<section class="hero" id="hero">
+<!-- community picture: written by "npm run page" from community/picture.svg -->
+<svg class="scene" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle class="sun" cx="955" cy="92" r="44"/>
+<path class="m1" d="M0 356 130 300 250 344 400 282 520 330 610 262 700 306 850 176 960 268 1052 150 1200 300V460H0Z"/>
+<path class="snow" d="M850 176 800 219 826 214 846 232 868 212 898 216ZM1052 150 1002 214 1030 206 1050 228 1074 204 1108 207Z"/>
+<path class="m2" d="M0 412 160 366 300 400 470 348 560 372 676 236 800 366 900 330 1040 384 1200 350V460H0Z"/>
+<path class="m3" d="M0 460V436L260 420 520 438 760 416 1010 438 1200 424V460Z"/>
+<g class="pin" transform="translate(470 350) scale(0.8)"><path d="M0 0S-21-24-21-39a21 21 0 1 1 42 0C21-24 0 0 0 0Z"/><circle cy="-39" r="8"/></g>
+<g class="pin" transform="translate(900 332) scale(0.7)"><path d="M0 0S-21-24-21-39a21 21 0 1 1 42 0C21-24 0 0 0 0Z"/><circle cy="-39" r="8"/></g>
+<g class="pin" transform="translate(676 240) scale(0.72)"><path d="M0 0S-21-24-21-39a21 21 0 1 1 42 0C21-24 0 0 0 0Z"/><circle cy="-39" r="8"/></g>
+<g class="pin" transform="translate(560 428) scale(1.2)"><path d="M0 0S-21-24-21-39a21 21 0 1 1 42 0C21-24 0 0 0 0Z"/><circle cy="-39" r="8"/></g>
+<g class="pin" transform="translate(806 418) scale(1)"><path d="M0 0S-21-24-21-39a21 21 0 1 1 42 0C21-24 0 0 0 0Z"/><circle cy="-39" r="8"/></g>
+</svg>
+<!-- end community picture -->
+<div class="wrap herotext"><h1 id="h1">Find work near you.</h1><p id="h2"></p><p class="tip" id="trust">Free. No account. We don’t save your searches, list or resume. They stay in your browser only.</p>
+<form id="find" role="search"><label class="sr" for="q" id="ql">Search</label><input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search"><span id="qmic"></span><button id="qgo">Search</button></form>
+<p class="tip" id="fitlink"><a href="#upload">See jobs that fit my resume</a></p></div>
+</section>
+<main id="main" tabindex="-1"><div class="wrap"><p class="loading">Loading jobs… Cargando trabajos…</p></div></main>
+<div id="bar" role="status" hidden></div>
+<footer id="foot"></footer>
+<!-- Lives outside the part that gets redrawn, so a file someone is choosing is never lost. -->
+<input type="file" id="cv" hidden accept=".pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

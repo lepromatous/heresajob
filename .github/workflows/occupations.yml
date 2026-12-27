@@ -1,0 +1,52 @@
+# Fetches the U.S. Department of Labor's free list of occupations (O*NET, CC BY 4.0), which the resume builder uses for
+# job titles and wording. It changes a few times a year. To update it, change VERSION below, run this by hand from the Actions tab, then run `npm run occupations`.
+name: Update the occupation list
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: occupations
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERSION: '31_1'
+      FROM: https://www.onetcenter.org/dl_files
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          mkdir -p /tmp/o
+          get() { curl -fsSL --retry 3 --retry-delay 20 -A 'Here is a Job, community job site (github.com/lepromatous/heresajob)' -o "/tmp/o/$2" "$FROM/$1"; sleep 2; }
+          for f in occupation_data job_titles sample_of_reported_titles task_statements task_ratings software_skills job_zones; do
+            get "database/db_${VERSION}_csv/$f.csv" "$f.csv"
+          done
+          get 2019/spanish_taxonomy.zip taxonomy.zip
+          get 2010/spanish_laytitles.zip laytitles.zip
+          cd /tmp/o
+          unzip -oqj taxonomy.zip -d es1; unzip -oqj laytitles.zip -d es2
+          for f in *.csv; do echo "== $f"; wc -c "$f"; head -3 "$f"; done
+          ls -la es1 es2
+      - name: Keep what's used
+        run: |
+          out="$PWD/occupations/source"
+          mkdir -p "$out"
+          cd /tmp/o
+          (head -1 task_ratings.csv; grep -E ',"?IM"?,' task_ratings.csv) > importance.csv
+          for f in occupation_data job_titles sample_of_reported_titles task_statements importance software_skills job_zones; do gzip -9nc "$f.csv" > "$out/$f.csv.gz"; done
+          for f in es1/*.txt es2/*.txt; do gzip -9nc "$f" > "$out/spanish_$(basename "$f" .txt | tr 'A-Z ' 'a-z_').txt.gz"; done
+          echo "$VERSION" > "$out/version.txt"
+          ls -la "$out"
+      - name: Save
+        run: |
+          git config user.name 'job collector'
+          git config user.email 'actions@users.noreply.github.com'
+          git add occupations/source
+          git diff --cached --quiet && exit 0
+          git commit -m 'Occupation list from the U.S. Department of Labor'
+          git pull --rebase -q && git push

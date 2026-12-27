@@ -1,0 +1,23 @@
+// Tells Cloudflare how to run the Denver site. A push to main puts it online in about a minute.
+// `npm run setup` replaces this file with a plain one for your own city.
+{
+  "name": "heresajob",                       // must match the name in the Cloudflare dashboard
+  "main": "./server/worker.js",              // runs only for the addresses under run_worker_first. Every other page is a plain file, with no limit.
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [                                // Cloudflare sets these up by itself. The last two go to the first.
+    { "pattern": "denver.heresajob.com", "custom_domain": true },
+    { "pattern": "heresajob.com", "custom_domain": true },
+    { "pattern": "www.heresajob.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "PEOPLE", "database_name": "switchback-people", "database_id": "c80fbaaa-a30e-4a2a-a1e0-68ac27ef5748" }
+  ],
+  "services": [{ "binding": "FIRST_HOME", "service": "proud-hill-a52b" }],   // see server/worker.js; goes away once RESEND_KEY is here
+  "triggers": { "crons": ["11 9 * * *"] }    // once a day, deletes notes older than 30 days
+}
