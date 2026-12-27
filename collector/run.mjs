@@ -80,7 +80,12 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
     const day = was?.day ?? null;
     if (backup) {
       const feeds = await backup;
-      const { jobs, confirmed } = supplement(oldBy(src), day, today, feeds.map(f => f.jobs));
+      const { jobs, confirmed } = supplement(
+        oldBy(src),
+        day,
+        today,
+        feeds.map(f => f.jobs),
+      );
       if (confirmed) {
         const via = feeds.map(f => f.name).join(' + ');
         collected.push(...jobs);
@@ -115,7 +120,12 @@ async function each(list, prefix, read, options = () => ({}), pause = 1100) {
 
 const named = { keepName: true };
 const alternates = new Map();
-const hospitals = each(employers.waypoint, 'wp', e => hospitalJobs(e, { stop }), () => ({ once: true }));
+const hospitals = each(
+  employers.waypoint,
+  'wp',
+  e => hospitalJobs(e, { stop }),
+  () => ({ once: true }),
+);
 const workday = (employers.workday ?? []).filter(e => {
   const was = last(e.id);
   if (!was?.backup || was.day !== today) return true;
@@ -123,8 +133,7 @@ const workday = (employers.workday ?? []).filter(e => {
   report.push(was);
   return false;
 });
-for (const [id, result] of alternateFeeds(workday, { hospitals, last, oldBy, today, stop }))
-  alternates.set(id, result);
+for (const [id, result] of alternateFeeds(workday, { hospitals, last, oldBy, today, stop })) alternates.set(id, result);
 const daily = [
   each(employers.governmentjobs, 'gov', governmentjobs, e => ({ quiet: !e.confirmed }), 0),
   each(employers.greenhouse, 'gh', greenhouse),
@@ -160,11 +169,22 @@ const daily = [
 ];
 if (employers.federalCourts) {
   const was = last('courts');
-  if (employers.federalCourts.colorado && (was?.problem || was?.backup) && was?.day !== today && was?.attempted !== today)
-    alternates.set('courts', coloradoCourts(oldBy('courts')).then(
-      jobs => [{ name: 'Colorado courts', jobs }],
-      error => { console.warn('Colorado courts', error.message); return []; },
-    ));
+  if (
+    employers.federalCourts.colorado &&
+    (was?.problem || was?.backup) &&
+    was?.day !== today &&
+    was?.attempted !== today
+  )
+    alternates.set(
+      'courts',
+      coloradoCourts(oldBy('courts')).then(
+        jobs => [{ name: 'Colorado courts', jobs }],
+        error => {
+          console.warn('Colorado courts', error.message);
+          return [];
+        },
+      ),
+    );
   daily.push(step('courts', 'Federal courts', () => courts(oldBy('courts'), { stop }), named));
 }
 if (env.REMOTE !== 'off')
