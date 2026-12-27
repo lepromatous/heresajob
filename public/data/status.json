@@ -1,6 +1,6 @@
 {
  "day": "2026-12-27",
- "jobs": 6539,
+ "jobs": 6884,
  "sources": [
   {
    "src": "ace",
@@ -17,7 +17,7 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 215,
+   "jobs": 214,
    "day": "2026-12-27"
   },
   {
@@ -346,8 +346,14 @@
   {
    "src": "dsst",
    "name": "DSST Public Schools",
-   "jobs": 41,
-   "day": "2026-12-27"
+   "jobs": 40,
+   "day": "2026-12-27",
+   "problem": "asks for a person",
+   "careers": [
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/DSST_Careers",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Tutors",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Leaders"
+   ]
   },
   {
    "src": "gh-edgewisetherapeutics",
@@ -402,6 +408,12 @@
    "day": "2026-12-27",
    "backup": "Colorado courts",
    "confirmed": 6
+  },
+  {
+   "src": "usajobs",
+   "name": "Federal jobs, from USAJOBS",
+   "jobs": 346,
+   "day": "2026-12-27"
   },
   {
    "src": "lv-fetchpackage",

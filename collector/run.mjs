@@ -179,8 +179,14 @@ for (const e of employers.workday ?? []) {
   const entry = report.find(s => s.src === e.id);
   if (entry?.problem || entry?.backup) entry.careers = e.sites.map(site => 'https://' + e.host + '/' + site);
 }
-if (employers.usajobs && env.USAJOBS_KEY && env.USAJOBS_EMAIL)
-  await step('usajobs', 'Federal jobs, from USAJOBS', () => usajobs(employers.usajobs, env), { ...named, again: true });
+// Without a key this is skipped. If it worked before and the key is gone, that counts as a failure, so its jobs stay up for a while.
+const federal = env.USAJOBS_KEY && env.USAJOBS_EMAIL;
+const readFederal = async () => {
+  if (!federal) throw new Error('USAJOBS_KEY or USAJOBS_EMAIL is missing');
+  return usajobs(employers.usajobs, env);
+};
+if (employers.usajobs && (federal || oldBy('usajobs').length))
+  await step('usajobs', 'Federal jobs, from USAJOBS', readFederal, { ...named, again: true });
 if (local.length)
   await step('local', 'Neighborhood employers', () => local.map(job => shape({ ...job, src: 'local' })), {
     again: true,
