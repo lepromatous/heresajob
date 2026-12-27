@@ -7,6 +7,7 @@ import { HELP_WORDS } from '../help-words.js';
 import { mic } from '../speak.js';
 import { app } from '../state.js';
 import { hasResume } from './resume.js';
+import { scamLine } from './scams.js';
 
 const words = k => HELP_WORDS[k][langIndex()];
 const pairs = k => /* HTML */ `<dl class="tips">${words(k).map(([a, b]) => /* HTML */ `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`; // prettier-ignore
@@ -74,6 +75,7 @@ export function applyingScreen() {
   return section(/* HTML */ `
     <h2>${esc(t('hp_T'))}</h2>
     <p class="lead">${esc(t('hp_lead'))}</p>
+    ${scamLine()}
     <div class="helps">
       ${fold(
         'hres',

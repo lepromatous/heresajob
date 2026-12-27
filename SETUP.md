@@ -101,9 +101,10 @@ Federal court jobs and jobs done from home are already on. Twenty employers make
 
 ## 4. Add local help and links
 
-Open `public/community/help.js`. It has four lists:
+Open `public/community/help.js`. It has five parts:
 
 - **`RIGHTS`**: what employers in your state can't ask, for the Help page. Leave it empty until you've checked with your state's labor department.
+- **`SCAMS`**: where people report a job scam in your state, usually the attorney general. The national places are already on the site.
 - **`CENTERS`**: places that help people find work in person, for free. Every state has them. [Find yours here](https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx), and call to check the hours.
 - **`SITES`**: big employers and job boards the site can't read. They appear when a search needs to go further. Start with your state's job board, the hospitals and the state courts. The National Labor Exchange is already there: it covers the whole country, and `exchange('NAME')` links straight to one employer's jobs, already searched.
 - **`MORE`**: anything else worth a link.

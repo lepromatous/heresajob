@@ -168,7 +168,10 @@ export function listScreen(assisted = false) {
       <h2>${esc(t('n_apply'))}</h2>
       <p class="lead">${esc(t('listIntro'))}</p>
       ${copyLine()}
-      <p class="links"><a href="#climb">${esc(t('pr_go'))}</a><a href="#applying">${esc(t('n_applying'))}</a></p>
+      <p class="links">
+        <a href="#climb">${esc(t('pr_go'))}</a><a href="#applying">${esc(t('n_applying'))}</a
+        ><a href="#scams">${esc(t('sc_T'))}</a>
+      </p>
       ${items}
       <div class="row"><a class="btn line" href="#home">${esc(t('find'))}</a>${addAll}</div>
     `);

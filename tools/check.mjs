@@ -90,12 +90,28 @@ if (help) {
   }
   for (const s of [...help.CENTERS, ...help.SITES, ...help.MORE])
     say(isLink(s.url), wrong, `help.js: "${s.name}" needs an address that starts with https://`);
+  if (help.SCAMS)
+    say(
+      isLink(help.SCAMS.url) && help.SCAMS.says?.length === 2,
+      wrong,
+      'help.js: SCAMS needs an address that starts with https://, and its line in English and Spanish.',
+    );
   for (const s of help.MORE)
     say(s.says?.length === 2, wrong, `help.js: "${s.name}" needs its line twice, in English and Spanish.`);
 }
 
 if (employers) {
-  const systems = ['governmentjobs', 'workday', 'oracle', 'bamboohr', 'greenhouse', 'lever', 'ashby', 'published', 'waypoint'];
+  const systems = [
+    'governmentjobs',
+    'workday',
+    'oracle',
+    'bamboohr',
+    'greenhouse',
+    'lever',
+    'ashby',
+    'published',
+    'waypoint',
+  ];
   const all = systems.flatMap(system => employers[system] ?? []);
   for (const name of Object.keys(employers))
     say(

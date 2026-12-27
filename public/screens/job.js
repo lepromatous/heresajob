@@ -21,6 +21,7 @@ import { TOWNS as PLACES } from '../places.js';
 import { gap, miles, real } from '../score.js';
 import { matches } from './home.js';
 import { bestPastJob, myHistory, tasksDone } from './resume.js';
+import { scamLine } from './scams.js';
 import { app } from '../state.js';
 import { peopleSearch, ties } from '../ties.js';
 import { WHEN } from '../words.js';
@@ -63,7 +64,11 @@ export const contactsAt = j => {
 
 // Searches for someone they already have something in common with, for the person to open in their own LinkedIn.
 export const linkedinSection = j => {
-  const x = ties({ resume: app.saved.me.resume, work: app.saved.me.work, school: app.saved.me.schools.map(x => x.where || x.what).join('\n') });
+  const x = ties({
+    resume: app.saved.me.resume,
+    work: app.saved.me.work,
+    school: app.saved.me.schools.map(x => x.where || x.what).join('\n'),
+  });
   const e = j.emp.replace(/\s*\(.*\)/, '');
   const go = (u, w) => /* HTML */ `<a class="btn line" href="${esc(u)}" target="_blank" rel="noopener">${esc(w)}</a>`;
   const warm = [
@@ -204,14 +209,16 @@ export function jobScreen(id) {
   const write = /* HTML */ `<h3>${esc(t(k.applied ? 'followT' : 'noteT'))}</h3>
     ${copyBox('note', k.applied ? followUpNote(j) : applicationNote(j))}${
       DESK_KINDS.includes(j.cat)
-        ? /* HTML */ `<details class="see"><summary>${esc(t('packT'))}</summary>
+        ? /* HTML */ `<details class="see">
+            <summary>${esc(t('packT'))}</summary>
             <p>${esc(t('pack2'))}</p>
             <div class="row">
               <button class="btn line" data-a="pack" data-id="${esc(j.id)}">${esc(t('packCopy'))}</button>
             </div>
             <label for="draft" style="margin-top:16px">${esc(t('packPaste'))}</label><textarea id="draft"></textarea>
             <div class="row"><button class="btn line" data-a="check">${esc(t('packCheck'))}</button></div>
-            <div id="checked">${app.checkResult}</div></details>`
+            <div id="checked">${app.checkResult}</div>
+          </details>`
         : ''
     }`;
   const center = w
@@ -244,9 +251,11 @@ export function jobScreen(id) {
     ${k.applied ? /* HTML */ `<p class="note"><b>${esc(t('ta_done', { d: formatDate(k.applied) }))}</b></p>` : ''}
     <div class="go2">
       <a class="btn gold" href="${webLink(j.url)}" target="_blank" rel="noopener"
-        >${esc(j.via ? t('goVia', { x: j.via }) : t('apply'))}</a>
+        >${esc(j.via ? t('goVia', { x: j.via }) : t('apply'))}</a
+      >
       ${k.applied ? '' : pickButton(j, true)}
     </div>
+    ${scamLine()}
     ${oldNews(j)}${j.via ? /* HTML */ `<p class="small" style="margin-top:12px">${esc(t(j.via === 'Himalayas' ? 'viaH' : 'viaJ'))}</p>` : ''}${c.phone || c.email ? /* HTML */ `<p class="ques">${esc(t('quest'))} ${[c.phone && /* HTML */ `<a href="tel:${esc(c.phone.replace(/\D/g, ''))}">${esc(c.phone)}</a>`, c.email && /* HTML */ `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`].filter(Boolean).join(', ')}</p>` : ''}
     ${helpersForJob(j)}${r.level === 'ask' ? /* HTML */ `<p class="note"><b>${esc(t('r_ask'))}.</b> ${esc(r.ask.map(x => t('a_' + x).replace(/\.$/, '')).join('. '))}.</p>` : ''}
     <section>

@@ -10,7 +10,8 @@ This repository runs that site, and it's also the copy to start from for your ow
 - helps with each stage after that: online forms, interviews, following up and pay
 - writes the instructions an AI app needs to fill out ten applications at once
 - lets neighbors offer ten minutes to someone applying where they work
-- warns about postings that look stale, repeated or like a scam
+- warns about job scams on every job, with a page on how to spot one, what to do and where to report it
+- leaves out postings shaped like common scams, and points out ones that look stale or repeated
 
 There are no ads, no accounts and no tracking. Tim Wiemken built it.
 

@@ -182,6 +182,15 @@ export const MORE = [
   { name: 'City of Arvada', url: 'https://www.arvadaco.gov/690/Jobs', says: ['City jobs', 'Trabajos de la ciudad'] },
 ];
 
+// Where to report a job scam in this state, besides the national places the site already lists. null if there isn't one.
+export const SCAMS = {
+  url: 'https://coag.gov/file-complaint/',
+  says: [
+    'Report it to the Colorado Attorney General, or call 800-222-4444',
+    'Reportarla al Fiscal General de Colorado, o llame al 800-222-4444',
+  ],
+};
+
 // What employers here can't ask, for the Help page. Leave the list empty if you haven't checked your state's rules.
 // Colorado: https://cdle.colorado.gov/sites/cdle/files/info_%239_hiring_%26_screening_laws_summary_12.08.23.pdf (checked December 27, 2026)
 export const RIGHTS = {
@@ -191,17 +200,11 @@ export const RIGHTS = {
       'Colorado employers can’t ask your age, birth date or the years you went to school on a first application.',
       'En Colorado no pueden preguntar su edad, fecha de nacimiento ni los años en que estudió en la primera solicitud.',
     ],
-    [
-      'They can’t ask what you were paid before.',
-      'No pueden preguntar cuánto ganaba antes.',
-    ],
+    ['They can’t ask what you were paid before.', 'No pueden preguntar cuánto ganaba antes.'],
     [
       'They can’t ask about a criminal record on the first application, or say people with one can’t apply. They can ask or check later. Some jobs have exceptions.',
       'No pueden preguntar sobre antecedentes penales en la primera solicitud ni decir que quienes los tienen no pueden postularse. Sí pueden preguntar o revisar después. Algunos trabajos tienen excepciones.',
     ],
-    [
-      'Most can’t ask for your credit history.',
-      'La mayoría no puede pedir su historial de crédito.',
-    ],
+    ['Most can’t ask for your credit history.', 'La mayoría no puede pedir su historial de crédito.'],
   ],
 };

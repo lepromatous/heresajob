@@ -13,6 +13,7 @@ import { jobScreen } from './screens/job.js';
 import { QUESTIONS, listBar, listScreen } from './screens/my-list.js';
 import { progressScreen } from './screens/progress.js';
 import { hasResume, resumeScreen } from './screens/resume.js';
+import { scamScreen } from './screens/scams.js';
 import { searchScreen } from './screens/search.js';
 import { app, storageStatus } from './state.js';
 
@@ -56,7 +57,7 @@ export function drawFrame(v) {
         /* HTML */ `<a
           href="#${k}"
           ${k === 'applying' ? `aria-label="${esc(t(l))}"` : ''}
-          ${v === k || (k === 'home' && ['jobs', 'job'].includes(v)) || (k === 'apply' && v === 'climb') || (k === 'applying' && ['history', 'upload', 'help', 'assistant'].includes(v)) ? ' aria-current="page"' : ''}
+          ${v === k || (k === 'home' && ['jobs', 'job'].includes(v)) || (k === 'apply' && v === 'climb') || (k === 'applying' && ['history', 'upload', 'help', 'assistant', 'scams'].includes(v)) ? ' aria-current="page"' : ''}
           ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}" /></svg
           >${k === 'applying' ? `<span class="full-label">${esc(t(l))}</span><span class="short-label">${esc(t('n_short'))}</span>` : esc(t(l))}${k === 'apply' && picked().length ? /* HTML */ `<b class="num1">${number(picked().length)}</b>` : ''}${k === 'people' && waitingCount() ? /* HTML */ `<b class="num1">${number(waitingCount())}</b>` : ''}</a
         >`,
@@ -88,6 +89,7 @@ export function drawFrame(v) {
         ['history', 'n_hist'],
         ['climb', 'pr_T'],
         ['help', 'helpT'],
+        ['scams', 'sc_T'],
         ['privacy', 'pv_T'],
         ['tell', 'tl_T'],
       ]
@@ -129,7 +131,7 @@ export function show(top) {
       : 'people'
     : v.startsWith('job-')
       ? 'job'
-      : ['jobs', 'climb', 'history', 'upload', 'help', 'apply', 'applying', 'assistant', 'privacy'].includes(v)
+      : ['jobs', 'climb', 'history', 'upload', 'help', 'apply', 'applying', 'assistant', 'privacy', 'scams'].includes(v)
         ? v
         : 'home';
   if (v !== app.screen) {
@@ -159,6 +161,7 @@ export function show(top) {
             applying: applyingScreen,
             assistant: () => listScreen(true),
             privacy: privacyScreen,
+            scams: scamScreen,
           }[view]();
   mainArea.querySelectorAll?.('.did textarea, #r-sum').forEach(grow);
   const head = v === 'home' ? '' : mainArea.querySelector('h1, h2')?.textContent;

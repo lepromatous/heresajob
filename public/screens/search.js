@@ -28,8 +28,7 @@ function hospitalQuery(q, site) {
   const place = town(words);
   const at = place ? words.toLowerCase().indexOf(place.toLowerCase()) : -1;
   // A landmark can imply a town without naming it. Keep that term for normal keyword matching.
-  if (at < 0 || (place === 'Ward' && /\bward (?:clerk|secretary|manager|nurse)\b/i.test(words)))
-    return { words };
+  if (at < 0 || (place === 'Ward' && /\bward (?:clerk|secretary|manager|nurse)\b/i.test(words))) return { words };
   return { place, words: (words.slice(0, at) + words.slice(at + place.length)).trim() };
 }
 
@@ -100,9 +99,7 @@ export const hospitalSearch = said => {
   const group = a.terms.find(x => x.group)?.group.id;
   return (
     HOSPITAL_WORDS[group] ??
-    (words.trim() && app.screen === 'jobs'
-      ? (a.fixed ?? words.trim())
-      : (HOSPITAL_KINDS[app.filters.kind] ?? ''))
+    (words.trim() && app.screen === 'jobs' ? (a.fixed ?? words.trim()) : (HOSPITAL_KINDS[app.filters.kind] ?? ''))
   );
 };
 
@@ -157,7 +154,11 @@ export const otherSites = open => {
   const about = kindsInMind();
   const sites = SITES.filter(x => {
     if (x.local) return x.local === (place || town(app.filters.q) || app.filters.town);
-    return isHealthSearch() ? !x.kinds && !x.health : x.kinds ? x.kinds.some(k => about.has(k)) : !x.health || !about.size;
+    return isHealthSearch()
+      ? !x.kinds && !x.health
+      : x.kinds
+        ? x.kinds.some(k => about.has(k))
+        : !x.health || !about.size;
   });
   const l = [
     ['Google', `https://www.google.com/search?q=${e(`${what} jobs near ${where}`.trim())}`],
@@ -177,7 +178,11 @@ export const otherSites = open => {
 
 // An unavailable feed can have no jobs here at all, so match against the source list.
 export function employerLinks(query) {
-  const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const normalize = value =>
+    value
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
   const q = normalize(query);
   if (!q) return '';
   const links = [];
@@ -232,7 +237,7 @@ export function searchScreen() {
       ${(near && home) || where ? whereSwitch(where || 'all', all, near, home) : ''}
       ${searched().list.length || f.close.length || inUse(app.filters).length ? toolRow(app.filters) : ''}
       ${app.filters.open ? filterBox(app.filters, f, shown) : ''}
-      ${where === 'home' ? /* HTML */ `<p class="small" style="margin-top:12px">${esc(t('re_warn'))} ${esc(t('re_state'))}</p>` : ''}
+      ${where === 'home' ? /* HTML */ `<p class="small" style="margin-top:12px">${esc(t('re_warn'))} <a href="#scams">${esc(t('sc_link'))}</a>. ${esc(t('re_state'))}</p>` : ''}
       <div id="results">${resultsList(f)}</div>`,
   );
 }

@@ -2532,3 +2532,16 @@ footer .links {
 .cvpage .small + p {
   margin-top: 12px;
 }
+.scamline {
+  margin-top: 14px;
+}
+.warn a {
+  color: inherit;
+}
+.job .go2 + .scamline a {
+  display: inline-block;
+  padding: 6px 0;
+}
+h2 + .warn {
+  margin-top: 16px;
+}

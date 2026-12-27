@@ -2,6 +2,7 @@
 import { CENTERS, MORE } from '../community/help.js';
 import { esc, langIndex, section, t, webLink } from '../format.js';
 import { stateOf } from '../places.js';
+import { scamBox } from './scams.js';
 
 export function helpScreen() {
   return (
@@ -30,12 +31,7 @@ export function helpScreen() {
             </div>`,
         )
       : '') +
-    section(
-      /* HTML */ `<div class="warn">
-        <h2>${esc(t('scamT'))}</h2>
-        <p>${esc(t('scam'))}</p>
-      </div>`,
-    ) +
+    section(scamBox()) +
     section(
       /* HTML */ `<h2>${esc(t('otherT'))}</h2>
         <p class="lead">${esc(t('other2'))}</p>

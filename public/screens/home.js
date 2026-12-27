@@ -9,6 +9,7 @@ import { gap } from '../score.js';
 import { filterBox, howMany, sortNow, toolRow } from './filter-tools.js';
 import { hasResume, resumeCard } from './resume.js';
 import { HEALTH_KINDS, hospitalLine } from './search.js';
+import { scamBox } from './scams.js';
 import { app } from '../state.js';
 
 export const matches = () => {
@@ -81,7 +82,8 @@ export const browseSection = () => {
     .filter(x => x[1]);
   const towns = (settings.townShortcuts ?? []).map(name => [name, app.jobs.filter(j => j.town === name).length]);
   const top = app.allKinds ? c : c.slice(0, 10);
-  const a = (go, w, x) => /* HTML */ `<a href="#jobs" data-a="go" data-go="${esc(go)}">${esc(w)} <i>${number(x)}</i></a>`;
+  const a = (go, w, x) =>
+    /* HTML */ `<a href="#jobs" data-a="go" data-go="${esc(go)}">${esc(w)} <i>${number(x)}</i></a>`;
   return section(
     /* HTML */ `<h2>${esc(t('kinds'))}</h2>
       <div class="kinds">
@@ -102,7 +104,8 @@ export function homeScreen() {
   return (
     (old ? section(/* HTML */ `<p class="note">${esc(t('stale', { d: formatDate(app.status.day) }))}</p>`) : '') +
     own +
-    browseSection()
+    browseSection() +
+    section(scamBox())
   );
 }
 

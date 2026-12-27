@@ -142,7 +142,10 @@ export const HELP_WORDS = {
   ],
   hp_q: ['Question {n} of {a}', 'Pregunta {n} de {a}'],
   hp_mine: ['Your answer', 'Su respuesta'],
-  hp_mineTip: ['We don’t save your answers. They stay in your browser only.', 'No guardamos sus respuestas. Se quedan solo en su navegador.'],
+  hp_mineTip: [
+    'We don’t save your answers. They stay in your browser only.',
+    'No guardamos sus respuestas. Se quedan solo en su navegador.',
+  ],
   hp_nextQ: ['Next question', 'Siguiente pregunta'],
   hp_qs: [
     [
@@ -357,6 +360,144 @@ export const HELP_WORDS = {
         'Puede pedir un cambio en la solicitud o la entrevista: más tiempo, una llamada en vez de un formulario o un intérprete. Solo tiene que decir qué le ayudaría.',
       ],
     ],
+  ],
+
+  // Spotting scams. From the Federal Trade Commission: https://consumer.ftc.gov/articles/job-scams and
+  // https://consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam (checked December 27, 2026)
+  sc_T: ['Spot a job scam', 'Cómo reconocer una estafa'],
+  sc_link: ['How to spot a job scam', 'Cómo reconocer una estafa'],
+  sc_rule: [
+    'If you have to pay to get the job, it’s a scam. Stop answering.',
+    'Si tiene que pagar para que le den el trabajo, es una estafa. Deje de contestar.',
+  ],
+  sc_rule2: [
+    'Scammers copy real company names, logos and job ads. They look professional, and anyone can be fooled.',
+    'Los estafadores copian nombres, logotipos y anuncios de empresas reales. Se ven profesionales y cualquiera puede caer.',
+  ],
+  sc_signsT: ['Warning signs', 'Señales de alerta'],
+  sc_signs: [
+    [
+      [
+        'They ask you to pay',
+        'For training, a background check, equipment or a “guaranteed” job. Gift cards, Zelle, Cash App and cryptocurrency are favorites.',
+      ],
+      [
+        'They send you a check',
+        'They tell you to deposit it, then send some back or buy equipment. The check is fake. The bank takes the money back days later, and you owe it.',
+      ],
+      [
+        'A job you never applied for',
+        'A text, WhatsApp or Telegram message offers work out of the blue. Don’t reply, even to say no.',
+      ],
+      [
+        'Hired without a real conversation',
+        'No call and no meeting, or an interview only by text. Great pay for little work and no experience.',
+      ],
+      [
+        'They want your private numbers right away',
+        'Social Security number, bank details or a photo of your ID before you’ve met anyone or have a written offer.',
+      ],
+      [
+        'Easy tasks online',
+        'You like videos or rate products and watch your earnings grow. Then you have to put in your own money to get paid. You won’t get it back.',
+      ],
+      [
+        'Packages or money sent to your home',
+        'You’re asked to mail boxes on, or move money through your account. It’s often stolen, and you could be in trouble.',
+      ],
+    ],
+    [
+      [
+        'Le piden que pague',
+        'Por capacitación, verificación de antecedentes, equipo o un trabajo “garantizado”. Suelen pedir tarjetas de regalo, Zelle, Cash App o criptomonedas.',
+      ],
+      [
+        'Le mandan un cheque',
+        'Le dicen que lo deposite y que devuelva una parte o compre equipo. El cheque es falso. Días después el banco retira el dinero y usted lo debe.',
+      ],
+      [
+        'Un trabajo que nunca solicitó',
+        'Le ofrecen trabajo de la nada por mensaje de texto, WhatsApp o Telegram. No conteste, ni para decir que no.',
+      ],
+      [
+        'Lo contratan sin hablar con usted',
+        'Sin llamada ni reunión, o con entrevista solo por mensajes. Mucho dinero por poco trabajo y sin experiencia.',
+      ],
+      [
+        'Quieren sus números privados de inmediato',
+        'Seguro Social, datos del banco o foto de su identificación antes de conocer a alguien o de tener una oferta por escrito.',
+      ],
+      [
+        'Tareas fáciles en línea',
+        'Da “me gusta” a videos o califica productos y ve crecer sus ganancias. Luego tiene que poner su propio dinero para cobrar. No lo recupera.',
+      ],
+      [
+        'Paquetes o dinero que llegan a su casa',
+        'Le piden reenviar cajas o mover dinero por su cuenta. Muchas veces es robado y usted podría tener problemas.',
+      ],
+    ],
+  ],
+  sc_checkT: ['Check before you answer', 'Verifique antes de contestar'],
+  sc_check: [
+    [
+      [
+        'Go to the employer yourself',
+        'Type their website in, or look up their number. Don’t use the link or phone number in the message. Is the job there?',
+      ],
+      ['Search the name', 'Look up the company or recruiter with the word “scam” or “complaint”.'],
+      [
+        'Look closely at the email address',
+        'A big company doesn’t hire from Gmail, or from an address with an extra word or letter in it.',
+      ],
+      ['Ask someone', 'Show it to a friend, or to a workforce center. It’s free, and they see these all the time.'],
+    ],
+    [
+      [
+        'Busque usted al empleador',
+        'Escriba su sitio web o busque su número. No use el enlace ni el teléfono del mensaje. ¿Está ahí el trabajo?',
+      ],
+      ['Busque el nombre', 'Busque la empresa o el reclutador junto con la palabra “estafa” o “scam”.'],
+      [
+        'Mire bien el correo',
+        'Una empresa grande no contrata desde Gmail ni desde una dirección con una palabra o letra de más.',
+      ],
+      ['Pregunte a alguien', 'Muéstreselo a un amigo o a un centro de empleo. Es gratis y ven estos casos a menudo.'],
+    ],
+  ],
+  sc_didT: ['If it already happened', 'Si ya le pasó'],
+  sc_did: [
+    [
+      [
+        'Stop talking to them',
+        'Don’t send more to get your money back. Anyone who offers to recover it for a fee is a scam too.',
+      ],
+      [
+        'Call your bank, card or payment app today',
+        'Say it was fraud and ask them to reverse it. The sooner you call, the better the chance.',
+      ],
+      ['Report it', 'It helps stop them, even if you didn’t lose money. You did nothing wrong.'],
+    ],
+    [
+      [
+        'Deje de hablar con ellos',
+        'No mande más para recuperar su dinero. Quien ofrezca recuperarlo por una cuota también es un estafador.',
+      ],
+      [
+        'Llame hoy a su banco, tarjeta o aplicación de pago',
+        'Diga que fue un fraude y pida que lo reviertan. Entre más pronto llame, mejor.',
+      ],
+      ['Repórtelo', 'Ayuda a detenerlos, aunque no haya perdido dinero. Usted no hizo nada malo.'],
+    ],
+  ],
+  sc_ftc: ['Report a scam to the Federal Trade Commission', 'Reportar una estafa a la Comisión Federal de Comercio'],
+  sc_id: [
+    'Gave out your Social Security number or ID? Get a recovery plan',
+    '¿Dio su Seguro Social o identificación? Obtenga un plan de recuperación',
+  ],
+  sc_hereT: ['On {site}', 'En {site}'],
+  sc_here: [
+    'Our jobs come from employers’ own hiring pages and a few job boards. Nobody can post one here directly. We leave out job-board postings that look like common scams, but we can’t check every one. We’ll never charge you, offer you a job or text you. If something looks wrong, tell us.',
+    'Nuestros trabajos vienen de las páginas de los empleadores y de algunas bolsas de trabajo. Nadie puede publicar uno aquí directamente. Quitamos los de esas bolsas que parecen estafas comunes, pero no podemos revisar todos. Nunca le cobraremos, le ofreceremos trabajo ni le mandaremos mensajes de texto. Si algo le parece mal, avísenos.',
   ],
 
   hp_lawT: ['What employers can’t ask', 'Lo que no pueden preguntarle'],

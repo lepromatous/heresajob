@@ -42,6 +42,11 @@ export const MORE = [
   },
 ];
 
+// Where to report a job scam in your state, besides the national places the site already lists. Usually the attorney
+// general: https://www.naag.org/find-my-ag/
+// export const SCAMS = { url: 'https://...', says: ['Report it to ...', 'Reportarla a ...'] };
+export const SCAMS = null;
+
 // What employers in your state can't ask, for the Help page: [English, Spanish] pairs. Leave it empty until you've
 // checked with your state's labor department. `url` is where people can read the rules or report a problem.
 export const RIGHTS = { url: '', list: [] };

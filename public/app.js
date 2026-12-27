@@ -267,7 +267,7 @@ document.addEventListener('drop', e => {
 });
 
 // ---- Start
-Object.assign(T, fillAll(PEOPLE_WORDS), fillAll(RESUME_WORDS), HELP_WORDS);
+Object.assign(T, fillAll(PEOPLE_WORDS), fillAll(RESUME_WORDS), fillAll(HELP_WORDS));
 if (!settings.law?.noAgeQuestions) T.rs_yearTip = T.rs_yearTip_ok;
 Object.assign(actions, peopleActions, resumeActions, copyActions);
 if (!openPrivateLink()) loadPeople();
