@@ -19,7 +19,7 @@ test('other addresses go to the city’s own, and nothing else does', () => {
 });
 
 test('People is answered here once the email key is, and by the first home until then', async () => {
-  const from = name => ({ fetch: () => new Response(name) });
+  const from = name => ({ fetch: async () => new Response(name) });
   const ask = (url, env) =>
     worker.fetch(new Request(url, { method: 'POST' }), { ASSETS: from('file'), ...env }).then(r => r.text());
   const FIRST_HOME = from('first home');
