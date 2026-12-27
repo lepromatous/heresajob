@@ -346,8 +346,14 @@
   {
    "src": "dsst",
    "name": "DSST Public Schools",
-   "jobs": 41,
-   "day": "2026-12-27"
+   "jobs": 40,
+   "day": "2026-12-27",
+   "problem": "asks for a person",
+   "careers": [
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/DSST_Careers",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Tutors",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Leaders"
+   ]
   },
   {
    "src": "gh-edgewisetherapeutics",
