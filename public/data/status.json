@@ -1,6 +1,6 @@
 {
  "day": "2026-12-27",
- "jobs": 6884,
+ "jobs": 6885,
  "sources": [
   {
    "src": "ace",
@@ -17,7 +17,7 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 214,
+   "jobs": 215,
    "day": "2026-12-27"
   },
   {
@@ -346,14 +346,8 @@
   {
    "src": "dsst",
    "name": "DSST Public Schools",
-   "jobs": 40,
-   "day": "2026-12-27",
-   "problem": "asks for a person",
-   "careers": [
-    "https://dsstpublicschools.wd503.myworkdayjobs.com/DSST_Careers",
-    "https://dsstpublicschools.wd503.myworkdayjobs.com/Tutors",
-    "https://dsstpublicschools.wd503.myworkdayjobs.com/Leaders"
-   ]
+   "jobs": 41,
+   "day": "2026-12-27"
   },
   {
    "src": "gh-edgewisetherapeutics",
@@ -413,7 +407,8 @@
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
    "jobs": 346,
-   "day": "2026-12-27"
+   "day": "2026-12-27",
+   "problem": "USAJOBS_KEY or USAJOBS_EMAIL is missing"
   },
   {
    "src": "lv-fetchpackage",
