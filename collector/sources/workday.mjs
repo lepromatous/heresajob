@@ -15,13 +15,21 @@ export function applicationLink(raw, employer, id) {
     u.pathname = u.pathname.slice(('/recruiting/' + tenant).length);
   }
   if (!u || u.origin !== 'https://' + employer.host || u.username || u.password ||
-      typeof id !== 'string' || !/^[A-Z0-9-]{3,28}$/.test(id)) return;
+      typeof id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9_-]{2,35}$/.test(id)) return;
   u.pathname = u.pathname.replace(/\/apply\/?$/, '').replace(/^\/[a-z]{2}-[A-Z]{2}\//, '/');
   if (!employer.sites.some(s => u.pathname.startsWith('/' + s + '/job/'))) return;
-  const req = u.pathname.split('/').pop().split('_').pop();
-  if (req !== id && !(req.startsWith(id + '-') && /^\d+$/.test(req.slice(id.length + 1)))) return;
+  const last = u.pathname.split('/').pop();
+  const matches = value => value === id || value.endsWith('_' + id);
+  if (!matches(last) && !matches(last.replace(/-\d+$/, ''))) return;
   u.search = u.hash = '';
   return u.href;
+}
+
+// A school name is not an address (for example, Golden Ridge is in Highlands Ranch).
+// Campus towns come from the school directories at https://www.dcsdk12.org/schools-academics/schools
+export function boardTown(emp, loc) {
+  if (!emp.campuses) return town(loc, emp.town);
+  return Object.keys(emp.campuses).find(city => emp.campuses[city].includes(loc)) ?? emp.area;
 }
 
 // "1000 Main St, Denver, CO 80202" ends at the city.
@@ -52,7 +60,8 @@ export function fromWorkday(info, emp, url) {
     title: tidy(info.title),
     url: info.externalUrl || url,
     loc: (emp.many && !city ? spot : loc).replace(ZIP, `, ${settings.city}`),
-    town: emp.many ? at : (town(loc, null) ?? town(info.jobRequisitionLocation?.descriptor, emp.town)),
+    town: emp.many ? at : emp.campuses ? boardTown(emp, loc)
+      : town(loc, null) ?? boardTown(emp, info.jobRequisitionLocation?.descriptor),
     field: emp.field ?? null,
     posted: info.startDate || null,
     closes,
@@ -184,7 +193,7 @@ export async function planWorkday(emp, old, { fetchText = get, places = {}, ask 
       const hit = said.get(url);
       const spot = spotOf(url);
       const one = hit && !/^\d+ locations$/i.test(hit.where) && hit.where ? hit.where : spot;
-      const says = emp.many ? (one ? nearby(one, emp) || nearby(spot, emp) : null) : town(spot, emp.town);
+      const says = emp.many ? (one ? nearby(one, emp) || nearby(spot, emp) : null) : boardTown(emp, spot);
       // The address names one city. Some companies open the same job in several, so theirs are each looked up once.
       const also =
         emp.many && says === false && !abroad(spot) && (hit ? /^\d+ locations$/i.test(hit.where) : emp.multi && !hits);

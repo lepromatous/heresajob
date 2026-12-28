@@ -26,9 +26,11 @@ jobs:
       - run: npm run check
       - name: Install the optional public dataset reader
         run: |
-          if node --input-type=module -e 'import { localDay } from "./collector/lib.mjs"; import fs from "node:fs";
+          if node --input-type=module -e 'import { localDay, boardDay } from "./collector/lib.mjs"; import fs from "node:fs";
             const file = "public/data/status.json";
-            if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file)).archiveAttempt === localDay()) process.exit(1)'; then
+            const status = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : {};
+            const archiveDue = status.archiveAttempt !== localDay() && status.sources?.some(s => s.problem);
+            if (!archiveDue && status.boardDay === boardDay()) process.exit(1)'; then
             timeout 20s npm ci --ignore-scripts --no-audit --no-fund || echo "::warning::Optional dataset reader unavailable"
           fi
       - run: set -o pipefail && npm run collect 2>&1 | tee -a /tmp/run.txt

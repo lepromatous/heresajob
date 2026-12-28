@@ -1,7 +1,8 @@
 // The collector: read every employer's list, remove repeats, remember when each posting was first seen, write plain files.
 // `npm run collect` runs it by hand. GitHub runs it every three hours (.github/workflows/jobs.yml).
 import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
-import { localDay, sleep } from './lib.mjs';
+import { stapply, mergeBoard } from './sources/stapply.mjs';
+import { boardDay, daysBetween, localDay, sleep } from './lib.mjs';
 import { kind } from './rules.mjs';
 import { shape } from './job.mjs';
 import { merge, remember } from './history.mjs';
@@ -65,7 +66,7 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
   try {
     const jobs = await read();
     if (jobs === null) return; // there's no list at that address
-    if (!jobs.length && (backup || oldBy(src).length > 5)) throw new Error('came back empty');
+    if (!jobs.length && (backup || boardIds.has(src) || oldBy(src).length > 5)) throw new Error('came back empty');
     // A full direct listing supersedes any temporary last-seen markers.
     for (const j of jobs) {
       delete j.lastConfirmed;
@@ -95,6 +96,24 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
         collected.push(...jobs);
         report.push({ src, name, jobs: jobs.length, day: today, backup: via, confirmed });
         console.log(`${name} via ${via}: ${confirmed} confirmed, ${jobs.length - confirmed} retained`);
+        return;
+      }
+    }
+    if (boardIds.has(src)) {
+      const board = (await boards)?.get(src);
+      if (board) {
+        const { jobs, confirmed } = mergeBoard(board, oldBy(src), day, today);
+        collected.push(...jobs);
+        report.push({ src, name, jobs: jobs.length, day: board.day, backup: 'Stapply', confirmed, screened: board.screened });
+        console.log(`${name} via Stapply: ${confirmed} local, ${jobs.length - confirmed} retained, ${board.screened} screened`);
+        return;
+      }
+      // Runs between daily snapshots still try the employer. Reusing the last result must
+      // never advance a confirmation date, even if the daily download failed.
+      if (was?.backup === 'Stapply' && daysBetween(day, today) <= 2) {
+        const jobs = retained(oldBy(src), day, today);
+        collected.push(...jobs);
+        report.push({ ...was, jobs: jobs.length, confirmed: Math.min(was.confirmed, jobs.length) });
         return;
       }
     }
@@ -128,6 +147,16 @@ async function each(list, prefix, read, options = () => ({}), pause = 1100) {
 
 const named = { keepName: true };
 const alternates = new Map();
+// One shared read for blocked employers. A failure here leaves the other sources independent.
+const boardDate = boardDay();
+const candidates = (employers.workday ?? []).filter(e => {
+  const was = last(e.id);
+  return was?.problem || was?.backup === 'Stapply';
+});
+const boardIds = new Set(candidates.map(e => e.id));
+const boards = candidates.length && status.boardDay !== boardDate ? stapply(candidates, today, stop).catch(e => {
+  console.warn('Stapply skipped:', e.message);
+}) : null;
 const tryArchive = (employers.workday ?? []).filter(e => last(e.id)?.problem && !e.waypoint);
 const archiveDue = tryArchive.length && status.archiveAttempt !== today;
 const archive = archiveDue ? snapshot(tryArchive, today, stop).catch(e => {
@@ -141,7 +170,7 @@ const hospitals = each(
 );
 const workday = (employers.workday ?? []).filter(e => {
   const was = last(e.id);
-  if (!was?.backup || was.day !== today) return true;
+  if (!was?.backup || was.backup === 'Stapply' || was.day !== today) return true;
   collected.push(...oldBy(e.id));
   report.push(was);
   return false;
@@ -172,7 +201,7 @@ const daily = [
   ),
   allWorkday({
     employers: workday,
-    lastRead: src => (last(src)?.problem ? '' : (last(src)?.day ?? '')),
+    lastRead: src => (boardIds.has(src) ? '' : (last(src)?.day ?? '')),
     step: (src, name, read) => step(src, name, read, { again: true }),
     oldBy,
     places,
@@ -206,7 +235,7 @@ if (env.REMOTE !== 'off')
     step('rb-jobicy', 'Jobicy (remote jobs)', () => jobicy(oldBy('rb-jobicy'), today, { stop }), named),
   );
 // Different hiring systems side by side; within one, a request at a time.
-await Promise.all([...daily, ...alternates.values(), archive]);
+await Promise.all([...daily, ...alternates.values(), archive, boards]);
 // When a direct import is down or partial, give visitors the original employer board as well.
 for (const e of employers.workday ?? []) {
   const entry = report.find(s => s.src === e.id);
@@ -252,7 +281,9 @@ await writeFile(
   ),
 );
 await writeFile('public/data/status.json', JSON.stringify({
-  day: today, jobs: jobs.length, sources: report, archiveAttempt: archiveDue ? today : status.archiveAttempt,
+  day: today, jobs: jobs.length, sources: report,
+  boardDay: (!candidates.length || await boards) ? boardDate : status.boardDay,
+  archiveAttempt: archiveDue ? today : status.archiveAttempt,
 }, null, 1));
 await writeFile('history/seen.json', lines('{', pairs(seen), '}'));
 await writeFile('history/places.json', lines('{', pairs(places), '}'));

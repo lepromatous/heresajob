@@ -137,6 +137,8 @@ export function manners({
 
 // Today's date where the community is, not where the computer is.
 export const localDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: settings.timeZone }).format(d);
+// Read the daily Stapply file on the first scheduled pass after 19:00 UTC.
+export const boardDay = (ms = Date.now()) => new Date(ms - 19 * 3600000).toISOString().slice(0, 10);
 export const addDays = (day, n) => {
   const d = new Date(day + 'T12:00:00Z');
   d.setUTCDate(d.getUTCDate() + n);

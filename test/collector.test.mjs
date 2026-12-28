@@ -389,7 +389,7 @@ test('biotech plant, arena kitchen, clinic, school district', () => {
   a.equal(m.closes, '2027-01-12');
   const d = B('dcsd-custodian');
   a.equal(d.cat, 'cleaning');
-  a.equal(d.town, 'Castle Rock');
+  a.equal(d.town, 'Highlands Ranch'); // Ranch View Middle School, per the district directory.
   a.equal(d.pay.min, 18.46);
   a.equal(
     workdayApi(
