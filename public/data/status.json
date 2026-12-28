@@ -1,12 +1,12 @@
 {
- "day": "2026-12-27",
- "jobs": 7704,
+ "day": "2026-12-28",
+ "jobs": 7673,
  "sources": [
   {
    "src": "ace",
    "name": "Ace Hardware",
    "jobs": 32,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 32,
    "careers": [
@@ -18,8 +18,8 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 215,
-   "day": "2026-12-27"
+   "jobs": 216,
+   "day": "2026-12-28"
   },
   {
    "src": "agilent",
@@ -37,13 +37,13 @@
    "src": "gh-altaresourcetechnologiesinc",
    "name": "Alta Resource Technologies",
    "jobs": 11,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ab-americansupercritical",
    "name": "American Supercritical",
    "jobs": 4,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "atd",
@@ -61,7 +61,7 @@
    "src": "amgen",
    "name": "Amgen",
    "jobs": 5,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 5,
    "careers": [
@@ -72,49 +72,49 @@
    "src": "gh-anthropic",
    "name": "Anthropic",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lv-arcteryx.com",
    "name": "Arc’teryx",
    "jobs": 2,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gov-arvada",
    "name": "arvada",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lv-atomcomputing",
    "name": "Atom Computing",
    "jobs": 52,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ab-atomos",
    "name": "Atomos Systems",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gov-aurora",
    "name": "aurora",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "or-aps",
    "name": "Aurora Public Schools",
    "jobs": 120,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-ball",
    "name": "Ball",
-   "jobs": 11,
-   "day": "2026-12-27"
+   "jobs": 12,
+   "day": "2026-12-28"
   },
   {
    "src": "biotechne",
@@ -132,13 +132,13 @@
    "src": "ab-blissway",
    "name": "Blissway",
    "jobs": 9,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "booz",
    "name": "Booz Allen Hamilton",
    "jobs": 19,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 19,
    "careers": [
@@ -148,58 +148,58 @@
   {
    "src": "gov-boulder",
    "name": "Boulder County",
-   "jobs": 13,
-   "day": "2026-12-27"
+   "jobs": 10,
+   "day": "2026-12-28"
   },
   {
    "src": "ab-branchlab",
    "name": "BranchLab",
    "jobs": 6,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
    "jobs": 56,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ccs",
    "name": "CCS Facility Services",
-   "jobs": 119,
-   "day": "2026-12-27"
+   "jobs": 126,
+   "day": "2026-12-28"
   },
   {
    "src": "gov-centennial",
    "name": "centennial",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-schwab",
    "name": "Charles Schwab",
    "jobs": 28,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-checkr",
    "name": "Checkr",
    "jobs": 15,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gov-broomfield",
    "name": "City and County of Broomfield",
    "jobs": 3,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "denver",
    "name": "City and County of Denver",
-   "jobs": 79,
+   "jobs": 72,
    "day": "2026-12-27",
    "backup": "Stapply",
-   "confirmed": 78,
+   "confirmed": 72,
    "screened": 82,
    "careers": [
     "https://denver.wd1.myworkdayjobs.com/CCD-denver-denvergov-CSC_Jobs-Civil_service_jobs-Police_Jobs-Fire_Jobs",
@@ -209,8 +209,12 @@
   {
    "src": "aurora",
    "name": "City of Aurora",
-   "jobs": 41,
-   "day": "2026-12-27"
+   "jobs": 40,
+   "day": "2026-12-27",
+   "problem": "asks for a person",
+   "careers": [
+    "https://auroragov.wd1.myworkdayjobs.com/Careers"
+   ]
   },
   {
    "src": "bouldercity",
@@ -228,67 +232,67 @@
    "src": "gov-brightonco",
    "name": "City of Brighton",
    "jobs": 11,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gov-northglenn",
    "name": "City of Northglenn",
-   "jobs": 4,
-   "day": "2026-12-27"
+   "jobs": 3,
+   "day": "2026-12-28"
   },
   {
    "src": "gov-thornton",
    "name": "City of Thornton",
    "jobs": 14,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gov-westminsterco",
    "name": "City of Westminster, CO",
    "jobs": 9,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-cogentbiosciences",
    "name": "Cogent Biosciences",
    "jobs": 2,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lv-coloradocoalition",
    "name": "Colorado Coalition for the Homeless",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "bb-coloradolegalservices",
    "name": "Colorado Legal Services",
    "jobs": 11,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-comcast",
    "name": "Comcast",
-   "jobs": 27,
-   "day": "2026-12-27"
+   "jobs": 26,
+   "day": "2026-12-28"
   },
   {
    "src": "ab-Crusoe",
    "name": "Crusoe",
    "jobs": 73,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lv-cscgeneration-2",
    "name": "CSC Generation (Sur La Table, Backcountry)",
    "jobs": 18,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "cvs",
    "name": "CVS Health",
    "jobs": 143,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers + Waypoint",
    "confirmed": 136,
    "careers": [
@@ -299,21 +303,21 @@
    "src": "gh-databricks",
    "name": "Databricks",
    "jobs": 13,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-datadog",
    "name": "Datadog",
    "jobs": 31,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "davita",
    "name": "DaVita",
    "jobs": 114,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers + Waypoint",
-   "confirmed": 111,
+   "confirmed": 106,
    "careers": [
     "https://davita.wd1.myworkdayjobs.com/DKC_External"
    ]
@@ -322,15 +326,15 @@
    "src": "pl-deloitte",
    "name": "Deloitte",
    "jobs": 16,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "dhealth",
    "name": "Denver Health",
    "jobs": 356,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "Waypoint",
-   "confirmed": 355,
+   "confirmed": 354,
    "careers": [
     "https://denverhealth.wd1.myworkdayjobs.com/DHHA-Main",
     "https://denverhealth.wd1.myworkdayjobs.com/DHHA-Nursing"
@@ -339,16 +343,16 @@
   {
    "src": "or-dps",
    "name": "Denver Public Schools",
-   "jobs": 438,
-   "day": "2026-12-27"
+   "jobs": 439,
+   "day": "2026-12-28"
   },
   {
    "src": "dcsd",
    "name": "Douglas County School District",
-   "jobs": 213,
+   "jobs": 212,
    "day": "2026-12-27",
    "backup": "Stapply",
-   "confirmed": 213,
+   "confirmed": 212,
    "screened": 216,
    "careers": [
     "https://dcsd.wd5.myworkdayjobs.com/DCSD"
@@ -358,25 +362,25 @@
    "src": "dsst",
    "name": "DSST Public Schools",
    "jobs": 41,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-edgewisetherapeutics",
    "name": "Edgewise Therapeutics",
    "jobs": 7,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-electrasteel",
    "name": "Electra",
    "jobs": 4,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "elevance",
    "name": "Elevance Health (Anthem)",
    "jobs": 1,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "Waypoint",
    "confirmed": 1,
    "careers": [
@@ -387,7 +391,7 @@
    "src": "ensign",
    "name": "Ensign nursing and rehabilitation centers",
    "jobs": 24,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "Waypoint",
    "confirmed": 23,
    "careers": [
@@ -404,39 +408,39 @@
    "src": "lv-enveda",
    "name": "Enveda",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "courts",
    "name": "Federal courts",
    "jobs": 10,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "Colorado courts",
    "confirmed": 6
   },
   {
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
-   "jobs": 346,
-   "day": "2026-12-27"
+   "jobs": 361,
+   "day": "2026-12-28"
   },
   {
    "src": "lv-fetchpackage",
    "name": "Fetch Package",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-gates",
    "name": "Gates",
    "jobs": 29,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-google",
    "name": "Google",
-   "jobs": 112,
-   "day": "2026-12-27"
+   "jobs": 104,
+   "day": "2026-12-28"
   },
   {
    "src": "gordon",
@@ -466,61 +470,61 @@
    "src": "gh-guidepostmontessori",
    "name": "Guidepost Montessori",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-guild",
    "name": "Guild",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-gusto",
    "name": "Gusto",
    "jobs": 65,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ab-halter",
    "name": "Halter",
    "jobs": 12,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "wp-hca",
    "name": "HCA Healthcare (HealthONE)",
    "jobs": 847,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "rb-himalayas",
    "name": "Himalayas (remote jobs)",
    "jobs": 700,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ab-ibotta",
    "name": "Ibotta",
    "jobs": 32,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ab-industrious",
    "name": "Industrious",
    "jobs": 3,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "imh",
    "name": "Intermountain Health",
-   "jobs": 157,
-   "day": "2026-12-27"
+   "jobs": 154,
+   "day": "2026-12-28"
   },
   {
    "src": "iqvia",
    "name": "IQVIA",
    "jobs": 11,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 11,
    "careers": [
@@ -543,13 +547,13 @@
    "src": "rb-jobicy",
    "name": "Jobicy (remote jobs)",
    "jobs": 400,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lv-jumpcloud",
    "name": "JumpCloud",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "kbi",
@@ -579,7 +583,7 @@
    "src": "legends",
    "name": "Legends Global (Ball Arena, Convention Center)",
    "jobs": 29,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 1,
    "careers": [
@@ -590,13 +594,13 @@
    "src": "lv-lifeforce",
    "name": "Lifeforce",
    "jobs": 2,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lifestance",
    "name": "LifeStance Health",
    "jobs": 2,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "Waypoint",
    "confirmed": 2,
    "careers": [
@@ -607,21 +611,21 @@
    "src": "gh-lush",
    "name": "Lush Handmade Cosmetics",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lv-matillion",
    "name": "Matillion",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "medtronic",
    "name": "Medtronic",
-   "jobs": 22,
+   "jobs": 21,
    "day": "2026-12-27",
    "backup": "Stapply",
-   "confirmed": 22,
+   "confirmed": 21,
    "screened": 644,
    "careers": [
     "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers"
@@ -631,25 +635,25 @@
    "src": "or-mortenson",
    "name": "Mortenson",
    "jobs": 37,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-muonspace",
    "name": "Muon Space",
    "jobs": 3,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ab-nabihealth",
    "name": "Nabi",
    "jobs": 6,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "namaste",
    "name": "Namaste Home Health and Hospice",
    "jobs": 17,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "Waypoint",
    "confirmed": 14,
    "careers": [
@@ -660,19 +664,19 @@
    "src": "ab-navflex",
    "name": "Navflex",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-newmont",
    "name": "Newmont",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "nordstrom",
    "name": "Nordstrom",
    "jobs": 17,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 17,
    "careers": [
@@ -683,7 +687,7 @@
    "src": "northrop",
    "name": "Northrop Grumman",
    "jobs": 95,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 93,
    "careers": [
@@ -694,9 +698,9 @@
    "src": "nvidia",
    "name": "NVIDIA",
    "jobs": 19,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
-   "confirmed": 12,
+   "confirmed": 11,
    "careers": [
     "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"
    ]
@@ -717,19 +721,19 @@
    "src": "gh-oraurpt",
    "name": "Orthopedic Rehabilitation Associates",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-outsideanalytics",
    "name": "Outside Analytics",
-   "jobs": 13,
-   "day": "2026-12-27"
+   "jobs": 10,
+   "day": "2026-12-28"
   },
   {
    "src": "lv-palantir",
    "name": "Palantir",
    "jobs": 9,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pfizer",
@@ -758,10 +762,10 @@
   {
    "src": "prologis",
    "name": "Prologis",
-   "jobs": 27,
+   "jobs": 26,
    "day": "2026-12-27",
    "backup": "Stapply",
-   "confirmed": 27,
+   "confirmed": 26,
    "screened": 90,
    "careers": [
     "https://prologis.wd5.myworkdayjobs.com/Prologis_External_Careers"
@@ -771,7 +775,7 @@
    "src": "pwc",
    "name": "PwC",
    "jobs": 1,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 1,
    "careers": [
@@ -794,10 +798,10 @@
   {
    "src": "republic",
    "name": "Republic Services",
-   "jobs": 8,
-   "day": "2026-12-27",
+   "jobs": 3,
+   "day": "2026-12-28",
    "backup": "careers",
-   "confirmed": 8,
+   "confirmed": 1,
    "careers": [
     "https://republic.wd5.myworkdayjobs.com/Republic"
    ]
@@ -806,45 +810,45 @@
    "src": "gh-revolutionmedicines",
    "name": "Revolution Medicines",
    "jobs": 131,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "lv-Ridwell",
    "name": "Ridwell",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-robinhood",
    "name": "Robinhood",
    "jobs": 30,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "salesforce",
    "name": "Salesforce",
-   "jobs": 46,
-   "day": "2026-12-27"
+   "jobs": 45,
+   "day": "2026-12-28"
   },
   {
    "src": "gh-sandstonecare",
    "name": "Sandstone Care",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-scaleai",
    "name": "Scale AI",
    "jobs": 3,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "shakeshack",
    "name": "Shake Shack",
-   "jobs": 12,
-   "day": "2026-12-27",
+   "jobs": 13,
+   "day": "2026-12-28",
    "backup": "careers",
-   "confirmed": 12,
+   "confirmed": 13,
    "careers": [
     "https://shakeshack.wd5.myworkdayjobs.com/external"
    ]
@@ -880,13 +884,13 @@
    "src": "lv-solidcore",
    "name": "Solidcore",
    "jobs": 7,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "sonesta",
    "name": "Sonesta Hotels",
    "jobs": 5,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 5,
    "careers": [
@@ -897,19 +901,19 @@
    "src": "gh-sovrn",
    "name": "Sovrn",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-spectrum",
    "name": "Spectrum",
    "jobs": 3,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-spyretherapeutics",
    "name": "Spyre Therapeutics",
    "jobs": 3,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "srs",
@@ -929,8 +933,8 @@
   {
    "src": "gov-colorado",
    "name": "State of Colorado",
-   "jobs": 205,
-   "day": "2026-12-27"
+   "jobs": 197,
+   "day": "2026-12-28"
   },
   {
    "src": "stonebridge",
@@ -948,19 +952,19 @@
    "src": "gh-stripe",
    "name": "Stripe",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-sysco",
    "name": "Sysco",
    "jobs": 32,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "target",
    "name": "Target",
    "jobs": 178,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 178,
    "careers": [
@@ -971,25 +975,25 @@
    "src": "pl-terumo",
    "name": "Terumo Blood and Cell Technologies",
    "jobs": 14,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-cigna",
    "name": "The Cigna Group",
    "jobs": 3,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "ab-thinkorbital",
    "name": "ThinkOrbital",
    "jobs": 6,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "tjx",
    "name": "TJX (T.J. Maxx, Marshalls, HomeGoods)",
-   "jobs": 54,
-   "day": "2026-12-27",
+   "jobs": 55,
+   "day": "2026-12-28",
    "backup": "careers",
    "confirmed": 54,
    "careers": [
@@ -1000,7 +1004,7 @@
    "src": "pl-trane",
    "name": "Trane Technologies",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "travelers",
@@ -1018,25 +1022,25 @@
    "src": "lv-travertine",
    "name": "Travertine",
    "jobs": 4,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-tpcengineeringholdingsllc",
    "name": "Trexon",
    "jobs": 11,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-trueanomalyinc",
    "name": "True Anomaly",
    "jobs": 150,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-twilio",
    "name": "Twilio",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "tyson",
@@ -1066,9 +1070,9 @@
    "src": "usbank",
    "name": "U.S. Bank",
    "jobs": 54,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
-   "confirmed": 54,
+   "confirmed": 50,
    "careers": [
     "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers"
    ]
@@ -1077,27 +1081,27 @@
    "src": "wp-uchealth",
    "name": "UCHealth",
    "jobs": 648,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-umojabiopharma",
    "name": "Umoja Biopharma",
    "jobs": 1,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "pl-cuboulder",
    "name": "University of Colorado Boulder",
    "jobs": 92,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "wells",
    "name": "Wells Fargo",
-   "jobs": 17,
+   "jobs": 16,
    "day": "2026-12-27",
    "backup": "Stapply",
-   "confirmed": 17,
+   "confirmed": 16,
    "screened": 1330,
    "careers": [
     "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs"
@@ -1107,21 +1111,21 @@
    "src": "gh-wellthy-care-network",
    "name": "Wellthy Care Network",
    "jobs": 0,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "gh-westernveterinarypartnersllc",
    "name": "Western Veterinary Partners",
    "jobs": 16,
-   "day": "2026-12-27"
+   "day": "2026-12-28"
   },
   {
    "src": "wholefoods",
    "name": "Whole Foods Market",
    "jobs": 39,
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "backup": "careers",
-   "confirmed": 39,
+   "confirmed": 35,
    "careers": [
     "https://wholefoods.wd5.myworkdayjobs.com/wholefoods"
    ]
@@ -1129,7 +1133,7 @@
   {
    "src": "workday",
    "name": "Workday",
-   "jobs": 33,
+   "jobs": 32,
    "day": "2026-12-27",
    "backup": "Stapply",
    "confirmed": 32,
@@ -1142,8 +1146,8 @@
   {
    "src": "pl-xcel",
    "name": "Xcel Energy",
-   "jobs": 75,
-   "day": "2026-12-27"
+   "jobs": 63,
+   "day": "2026-12-28"
   }
  ],
  "boardDay": "2026-12-27",
