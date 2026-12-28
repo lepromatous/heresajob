@@ -5,6 +5,7 @@ import { localDay, sleep } from './lib.mjs';
 import { kind } from './rules.mjs';
 import { shape } from './job.mjs';
 import { merge, remember } from './history.mjs';
+import { snapshot, addSnapshot } from './sources/open-apply.mjs';
 import { allWorkday } from './workday-run.mjs';
 import { governmentjobs } from './sources/governmentjobs.mjs';
 import { greenhouse } from './sources/greenhouse.mjs';
@@ -66,7 +67,10 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
     if (jobs === null) return; // there's no list at that address
     if (!jobs.length && (backup || oldBy(src).length > 5)) throw new Error('came back empty');
     // A full direct listing supersedes any temporary last-seen markers.
-    for (const j of jobs) delete j.lastConfirmed;
+    for (const j of jobs) {
+      delete j.lastConfirmed;
+      delete j.snapshot;
+    }
     collected.push(...jobs);
     good.add(src);
     report.push({
@@ -95,12 +99,16 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
       }
     }
     const keep = retained(oldBy(src), day, today, error.later || was?.backup ? 14 : 3);
-    collected.push(...keep);
-    if (!quiet || keep.length)
+    // Do not count an archive match as a working employer feed or delay direct retries.
+    const rows = (await archive)?.get(src);
+    const { jobs, updated } = addSnapshot(keep, oldBy(src), day, rows, today);
+    if (updated) console.log(name + ': ' + updated + ' dated listings from Open-Apply');
+    collected.push(...jobs);
+    if (!quiet || jobs.length)
       report.push({
         src,
         name,
-        jobs: keep.length,
+        jobs: jobs.length,
         day,
         attempted: once || backup ? today : undefined,
         problem: String(error.message ?? error),
@@ -120,6 +128,11 @@ async function each(list, prefix, read, options = () => ({}), pause = 1100) {
 
 const named = { keepName: true };
 const alternates = new Map();
+const tryArchive = (employers.workday ?? []).filter(e => last(e.id)?.problem && !e.waypoint);
+const archiveDue = tryArchive.length && status.archiveAttempt !== today;
+const archive = archiveDue ? snapshot(tryArchive, today, stop).catch(e => {
+  console.warn('Open-Apply snapshot skipped:', e.message);
+}) : null;
 const hospitals = each(
   employers.waypoint,
   'wp',
@@ -193,7 +206,7 @@ if (env.REMOTE !== 'off')
     step('rb-jobicy', 'Jobicy (remote jobs)', () => jobicy(oldBy('rb-jobicy'), today, { stop }), named),
   );
 // Different hiring systems side by side; within one, a request at a time.
-await Promise.all([...daily, ...alternates.values()]);
+await Promise.all([...daily, ...alternates.values(), archive]);
 // When a direct import is down or partial, give visitors the original employer board as well.
 for (const e of employers.workday ?? []) {
   const entry = report.find(s => s.src === e.id);
@@ -238,7 +251,9 @@ await writeFile(
     ']',
   ),
 );
-await writeFile('public/data/status.json', JSON.stringify({ day: today, jobs: jobs.length, sources: report }, null, 1));
+await writeFile('public/data/status.json', JSON.stringify({
+  day: today, jobs: jobs.length, sources: report, archiveAttempt: archiveDue ? today : status.archiveAttempt,
+}, null, 1));
 await writeFile('history/seen.json', lines('{', pairs(seen), '}'));
 await writeFile('history/places.json', lines('{', pairs(places), '}'));
 if (closed.length)

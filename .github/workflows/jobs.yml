@@ -24,6 +24,13 @@ jobs:
         with: { node-version: 22 }
       - run: set -o pipefail && npm test 2>&1 | tee /tmp/run.txt
       - run: npm run check
+      - name: Install the optional public dataset reader
+        run: |
+          if node --input-type=module -e 'import { localDay } from "./collector/lib.mjs"; import fs from "node:fs";
+            const file = "public/data/status.json";
+            if (fs.existsSync(file) && JSON.parse(fs.readFileSync(file)).archiveAttempt === localDay()) process.exit(1)'; then
+            timeout 20s npm ci --ignore-scripts --no-audit --no-fund || echo "::warning::Optional dataset reader unavailable"
+          fi
       - run: set -o pipefail && npm run collect 2>&1 | tee -a /tmp/run.txt
         env:
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}

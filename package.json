@@ -14,5 +14,8 @@
     "occupations": "node --preserve-symlinks tools/occupations.mjs",
     "start": "node tools/serve.mjs",
     "test": "node --import ./test/use-denver.mjs --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "hyparquet": "1.35.3"
   }
 }

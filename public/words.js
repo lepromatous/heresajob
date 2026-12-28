@@ -161,6 +161,10 @@ export const T = {
     'We may be missing openings. Check the employer’s job board too.',
     'Es posible que falten vacantes. Consulte también la bolsa de empleo de la empresa.',
   ],
+  snapshotNote: [
+    'Open-Apply listed this job on {d}. Its data can be up to five days older. Check the employer’s page before applying.',
+    'Open-Apply incluyó este puesto en su lista del {d}. Los datos pueden ser de hasta cinco días antes. Consulte la página del empleador antes de postularse.',
+  ],
   lastSeen: [
     'We last confirmed this job on {d}. It may be filled, so check it’s still open first.',
     'Confirmamos este trabajo por última vez el {d}. Puede que ya esté cubierto: revise primero si sigue abierto.',

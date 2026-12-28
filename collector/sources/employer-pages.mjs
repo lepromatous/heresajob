@@ -35,7 +35,10 @@ async function reader(root, ask, stop, wait) {
 function searchRows(html) {
   const m = /"totalHits":(\d+),"data":\{"jobs":\[/.exec(html);
   if (!m) throw new Error('no employer search results');
-  const start = m.index + m[0].length - 1;
+  return { total: +m[1], rows: arrayAt(html, m.index + m[0].length - 1) };
+}
+
+function arrayAt(html, start) {
   let quoted = false, depth = 0;
   for (let i = start; i < html.length; i++) {
     const c = html[i];
@@ -43,7 +46,7 @@ function searchRows(html) {
     else if (c === '"') quoted = !quoted;
     else if (!quoted && c === '[') depth++;
     else if (!quoted && c === ']' && --depth === 0)
-      return { total: +m[1], rows: JSON.parse(html.slice(start, i + 1)) };
+      return JSON.parse(html.slice(start, i + 1));
   }
   throw new Error('incomplete employer results');
 }
@@ -56,6 +59,8 @@ function localJob(row, employer) {
   for (const spot of row.multi_location_array ?? []) {
     if (town) break;
     const parts = (spot.location ?? '').split(/,\s*/);
+    const prefixed = parts[0].match(/^([A-Z]{2})-(.+)$/);
+    if (prefixed) town = localTown(prefixed[2], prefixed[1]);
     for (let i = 1; i < parts.length && !town; i++)
       town = localTown(parts[i - 1], parts[i].replace(/\s+\d{5}.*$/, ''));
   }
@@ -182,4 +187,150 @@ export async function featuredJobs(employer, { ask = get, stop = Infinity } = {}
       title, url, town, loc: place, full: false }));
   }
   return jobs;
+}
+
+// State pages on TalentBrew link to employer-hosted postings. Match each to its public requisition.
+export async function stateJobs(employer, { ask = get, stop = Infinity, wait = 1100 } = {}) {
+  const root = new URL(employer.statePage).origin;
+  const load = await reader(root, ask, stop, wait);
+  const html = await load(employer.statePage);
+  const links = new Set([...html.matchAll(/href="(\/en\/job\/[\w/-]+)"/g)].map(m => root + m[1]));
+  const jobs = new Map();
+  for (const url of [...links].slice(0, 30)) {
+    let page;
+    try { page = await load(url); }
+    catch (e) {
+      if ([404, 410].includes(e.status)) continue;
+      if (jobs.size) break;
+      throw e;
+    }
+    const apply = page.match(/href="(https:\/\/[^"]+?\.myworkdayjobs\.com\/[^"]+?\/apply)"/)?.[1];
+    const id = apply?.match(/_(R-?\d+)(?:-\d+)?\/apply$/)?.[1];
+    const job = id && applicationLink(apply, employer, id) && fromPage(page, url, employer);
+    if (job) jobs.set(id, { ...job, src: employer.id, id: employer.id + '-' + id });
+  }
+  return [...jobs.values()];
+}
+
+// Paradox embeds the same list that store applicants see. Keep the state filter on every page.
+// Link to the posting on the employer's own site, never a chatbot or an application form.
+export async function storeJobs(employer, { ask = get, stop = Infinity, wait = 1100 } = {}) {
+  const root = new URL(employer.stores).origin;
+  const load = await reader(root, ask, stop, wait);
+  const query = new URLSearchParams({ 'filter[state][0]': settings.states[0].name });
+  const jobs = new Map(), seen = new Set();
+  let count = 0;
+  for (let page = 1; page <= 30; page++) {
+    const html = await load(root + '/jobs' + (page === 1 ? '' : '/page/' + page) + '?' + query);
+    const m = /"totalJob":(\d+),[^{}]{0,120}"jobs":\[/.exec(html);
+    if (!m || +m[1] > 300) throw new Error('missing or unfiltered store results');
+    const rows = arrayAt(html, m.index + m[0].length - 1);
+    const n = seen.size;
+    for (const row of rows) {
+      const { requisitionID: req, originalURL: path, locations, uniqueID } = row;
+      seen.add(uniqueID);
+      if (!/^[\w-]{3,50}$/.test(req ?? '') || !/^[\w-]+\/job\/[\w-]+$/.test(path ?? '') ||
+          ![uniqueID, row.reference, req].includes(path.split('/').pop()) ||
+          String(row.isInternal) === 'true' || !row.title?.trim()) continue;
+      const place = locations?.find(p => localTown(p.city, p.stateAbbr));
+      if (!place) continue;
+      const town = localTown(place.city, place.stateAbbr);
+      const title = tidy(row.title);
+      const { plain, ...facts } = read({ title, given: row.employmentType?.[0], html: '' });
+      jobs.set(req, shape({ ...facts, id: employer.id + '-' + req, src: employer.id, emp: employer.name,
+        title, url: root + '/' + path, town, loc: place.locationText || town + ', ' + stateOf(town), full: false }));
+    }
+    count += rows.length;
+    if (count >= +m[1]) return [...jobs.values()];
+    if (seen.size === n) throw new Error('repeated store results');
+  }
+  throw new Error('store result page limit');
+}
+
+// IQVIA's public directory contains a row for each location of a requisition. Check the
+// posting against the current sitemap before linking, and count the requisition only once.
+export async function iqviaJobs(employer, { ask = get, stop = Infinity, wait = 1100 } = {}) {
+  const root = 'https://jobs.iqvia.com';
+  const load = await reader(root, ask, stop, wait);
+  const html = await load(root + '/en/jobs');
+  const sitemap = await load(root + '/sitemap.xml');
+  const links = new Set([...sitemap.matchAll(/<loc>(https:\/\/jobs\.iqvia\.com\/en\/jobs\/R[\d-]+)<\/loc>/g)].map(m => m[1]));
+  const jobs = new Map();
+  // Parse quoted JSON chunks as data, without running any script from the site.
+  for (const [, quoted] of html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)) {
+    const chunk = JSON.parse(quoted);
+    for (const [, raw] of chunk.matchAll(/(\{"instance_id":"R[\d-]+",[^{}]*"job_location":\{"address":\{[^{}]*\}\},"hiring_organization":\{[^{}]*\},[^{}]*\})/g)) {
+      const row = JSON.parse(raw);
+      const { city, region } = row.job_location.address;
+      const town = localTown(city, region);
+      const req = row.job_req_id;
+      const url = root + '/en/jobs/' + row.instance_id;
+      if (!town || !/^R\d+$/.test(req) || !row.instance_id.startsWith(req + '-') || !links.has(url) || !row.job_title) continue;
+      const title = tidy(row.job_title);
+      const { plain, ...facts } = read({ title, given: row.employment_type, html: '' });
+      jobs.set(req, shape({ ...facts, id: employer.id + '-' + req, src: employer.id, emp: employer.name,
+        title, url, town, loc: town + ', ' + stateOf(town), field: employer.field, posted: row.date_posted, full: false }));
+    }
+  }
+  return [...jobs.values()];
+}
+
+// Ace includes independently owned stores, many with their own public posting IDs.
+export async function aceJobs(employer, { ask = get, stop = Infinity, wait = 1100 } = {}) {
+  const root = 'https://careers.acehardware.com';
+  const load = await reader(root, ask, stop, wait);
+  const html = await load(root + '/job-search?state=' + encodeURIComponent(settings.states[0].name));
+  const jobs = new Map();
+  for (const block of html.split(/(?=<a\b[^>]*href="\/posting\/)/i)) {
+    const link = block.match(/^<a href="(\/posting\/[\w-]+\/([\w-]+))">([^<]+)<\/a>/);
+    const loc = text(block).match(/Location\s+([^,\n]+),\s*([^\n]+)/);
+    const town = loc && localTown(loc[1], loc[2]);
+    if (!link || !town) continue;
+    const title = tidy(decode(link[3]));
+    const { plain, ...facts } = read({ title, html: '' });
+    jobs.set(link[2], shape({ ...facts, id: employer.id + '-' + link[2], src: employer.id, emp: employer.name,
+      title, url: root + link[1], town, loc: town + ', ' + stateOf(town), full: false }));
+  }
+  return [...jobs.values()];
+}
+
+// Booz Allen publishes local results in Avature, with the Workday requisition on each detail page.
+export async function boozJobs(employer, old, { ask = get, stop = Infinity, wait = 1100 } = {}) {
+  const root = 'https://careers.boozallen.com';
+  const load = await reader(root, ask, stop, wait);
+  const known = new Map(old.map(j => [j.url, j.id]));
+  const pending = new Map(), jobs = new Map(), seen = new Set();
+  for (let offset = 0; offset < 200; offset += 20) {
+    const url = root + '/jobs/search/' + encodeURIComponent(settings.states[0].name) + '/?jobRecordsPerPage=20&jobOffset=' + offset;
+    const html = await load(url);
+    const size = seen.size;
+    for (const block of html.split(/(?=<a\b[^>]*href="[^"]*JobDetail)/i)) {
+      const href = block.match(/^<a\b[^>]*href="(https:\/\/careers\.boozallen\.com\/jobs\/JobDetail\?jobId=\d+)"/)?.[1];
+      if (!href) continue;
+      seen.add(href);
+      const [title, loc] = text(block).split('\n');
+      const [city, region] = (loc ?? '').split(', ');
+      const town = localTown(city, region) || (city === 'Buckley AFB' && localTown('Aurora', region));
+      if (town && title) pending.set(href, { title: tidy(title), loc, town });
+    }
+    if (seen.size === size || !html.includes('jobOffset=' + (offset + 20) + '"')) break;
+  }
+  for (const [url, fields] of pending) {
+    let id = known.get(url);
+    if (!id) {
+      let html;
+      try { html = await load(url); }
+      catch (e) {
+        if ([404, 410].includes(e.status)) continue;
+        if (jobs.size) break;
+        throw e;
+      }
+      const req = text(html).match(/\bR0\d{6}\b/)?.[0];
+      if (!req) continue;
+      id = employer.id + '-' + req;
+    }
+    const { plain, ...facts } = read({ title: fields.title, html: '' });
+    jobs.set(id, shape({ ...facts, ...fields, id, src: employer.id, emp: employer.name, url, full: false }));
+  }
+  return [...jobs.values()];
 }

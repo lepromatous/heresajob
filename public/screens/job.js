@@ -115,6 +115,7 @@ export function tailorPrompt(j) {
 
 // When an employer's list couldn't be reached for a few days, its jobs stay up with the day they were last seen.
 const oldNews = j => {
+  if (j.snapshot) return /* HTML */ `<p class="note">${esc(t('snapshotNote', { d: formatDate(j.snapshot) }))}</p>`;
   const from = app.status.sources?.find(x => x.src === j.src);
   const day = j.lastConfirmed ?? (from?.problem && from.day);
   return day && gap(day, app.today) > 1

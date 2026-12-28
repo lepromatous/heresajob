@@ -8,6 +8,12 @@ import { shape, tidy, nearby } from '../job.mjs';
 // Only use the matching job, employer and recruitment site. No employer form is opened.
 export function applicationLink(raw, employer, id) {
   const u = URL.parse(raw);
+  // Some employers publish Workday's alternate recruiting URL. Match both the tenant and data center.
+  const [tenant, center] = employer.host.split('.');
+  if (u?.origin === 'https://' + center + '.myworkdaysite.com' && u.pathname.startsWith('/recruiting/' + tenant + '/')) {
+    u.hostname = employer.host;
+    u.pathname = u.pathname.slice(('/recruiting/' + tenant).length);
+  }
   if (!u || u.origin !== 'https://' + employer.host || u.username || u.password ||
       typeof id !== 'string' || !/^[A-Z0-9-]{3,28}$/.test(id)) return;
   u.pathname = u.pathname.replace(/\/apply\/?$/, '').replace(/^\/[a-z]{2}-[A-Z]{2}\//, '/');

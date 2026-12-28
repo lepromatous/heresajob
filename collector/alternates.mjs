@@ -1,7 +1,7 @@
 // A public career page may cover only part of an employer's hiring. It can confirm individual
 // postings, but it cannot tell us when the other postings closed.
 import { daysBetween, sleep } from './lib.mjs';
-import { boardJobs, careerJobs, featuredJobs, targetJobs } from './sources/employer-pages.mjs';
+import { boardJobs, careerJobs, featuredJobs, targetJobs, storeJobs, stateJobs, iqviaJobs, aceJobs, boozJobs } from './sources/employer-pages.mjs';
 import { hospitalJobs } from './sources/hospitals.mjs';
 
 export function retained(old, day, today, days = 14) {
@@ -22,6 +22,7 @@ export function supplement(old, day, today, lists) {
       ? { ...prior, title: job.title, town: job.town, url: job.url, posted: job.posted ?? prior.posted }
       : { ...job };
     delete merged.lastConfirmed;
+    delete merged.snapshot;
     kept.set(job.id, merged);
     confirmed.add(job.id);
   }
@@ -45,6 +46,11 @@ export function alternateFeeds(employers, { hospitals, last, oldBy, today, stop 
         console.warn('Alternate feed', e.name, name, error.message);
       }
     };
+    if (e.stores) feeds.push(start('careers', () => storeJobs(e, { stop })));
+    if (e.statePage) feeds.push(start('careers', () => stateJobs(e, { stop })));
+    if (e.booz) feeds.push(start('careers', () => boozJobs(e, oldBy(e.id), { stop })));
+    if (e.ace) feeds.push(start('careers', () => aceJobs(e, { stop })));
+    if (e.iqvia) feeds.push(start('careers', () => iqviaJobs(e, { stop })));
     if (e.featured) feeds.push(start('careers', () => featuredJobs(e, { stop })));
     if (e.board) feeds.push(start('careers', () => boardJobs(e, { stop })));
     if (e.careers) feeds.push(start('careers', () => careerJobs(e, { stop })));
