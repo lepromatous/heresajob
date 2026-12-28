@@ -413,8 +413,7 @@
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
    "jobs": 346,
-   "day": "2026-12-27",
-   "problem": "USAJOBS_KEY or USAJOBS_EMAIL is missing"
+   "day": "2026-12-27"
   },
   {
    "src": "lv-fetchpackage",
