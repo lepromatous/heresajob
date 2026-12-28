@@ -1,13 +1,14 @@
 {
  "day": "2026-12-27",
- "jobs": 6885,
+ "jobs": 7084,
  "sources": [
   {
    "src": "ace",
    "name": "Ace Hardware",
-   "jobs": 0,
-   "day": null,
-   "problem": "asks for a person",
+   "jobs": 32,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 32,
    "careers": [
     "https://acehardware.wd1.myworkdayjobs.com/External",
     "https://acehardware.wd1.myworkdayjobs.com/Westlake_External",
@@ -23,7 +24,7 @@
   {
    "src": "agilent",
    "name": "Agilent",
-   "jobs": 8,
+   "jobs": 18,
    "day": "2026-12-24",
    "problem": "asks for a person",
    "careers": [
@@ -55,9 +56,10 @@
   {
    "src": "amgen",
    "name": "Amgen",
-   "jobs": 4,
-   "day": "2026-12-25",
-   "problem": "asks for a person",
+   "jobs": 5,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 5,
    "careers": [
     "https://amgen.wd1.myworkdayjobs.com/Careers"
    ]
@@ -129,9 +131,10 @@
   {
    "src": "booz",
    "name": "Booz Allen Hamilton",
-   "jobs": 0,
-   "day": "2026-12-23",
-   "problem": "asks for a person",
+   "jobs": 19,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 19,
    "careers": [
     "https://bah.wd1.myworkdayjobs.com/BAH_Jobs"
    ]
@@ -208,7 +211,7 @@
   {
    "src": "bouldercity",
    "name": "City of Boulder",
-   "jobs": 0,
+   "jobs": 8,
    "day": null,
    "problem": "asks for a person",
    "careers": [
@@ -346,7 +349,7 @@
   {
    "src": "dsst",
    "name": "DSST Public Schools",
-   "jobs": 40,
+   "jobs": 41,
    "day": "2026-12-27",
    "problem": "asks for a person",
    "careers": [
@@ -510,9 +513,10 @@
   {
    "src": "iqvia",
    "name": "IQVIA",
-   "jobs": 5,
-   "day": "2026-12-25",
-   "problem": "asks for a person",
+   "jobs": 11,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 11,
    "careers": [
     "https://iqvia.wd1.myworkdayjobs.com/IQVIA"
    ]
@@ -653,9 +657,10 @@
   {
    "src": "nordstrom",
    "name": "Nordstrom",
-   "jobs": 0,
-   "day": null,
-   "problem": "asks for a person",
+   "jobs": 17,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 17,
    "careers": [
     "https://nordstrom.wd501.myworkdayjobs.com/nordstrom_careers"
    ]
@@ -743,11 +748,13 @@
   {
    "src": "pwc",
    "name": "PwC",
-   "jobs": 0,
-   "day": null,
-   "problem": "asks for a person",
+   "jobs": 1,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 1,
    "careers": [
-    "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers"
+    "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers",
+    "https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers"
    ]
   },
   {
@@ -810,9 +817,10 @@
   {
    "src": "shakeshack",
    "name": "Shake Shack",
-   "jobs": 0,
-   "day": null,
-   "problem": "asks for a person",
+   "jobs": 12,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 12,
    "careers": [
     "https://shakeshack.wd5.myworkdayjobs.com/external"
    ]
@@ -848,8 +856,9 @@
    "src": "sonesta",
    "name": "Sonesta Hotels",
    "jobs": 5,
-   "day": "2026-12-26",
-   "problem": "asks for a person",
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 5,
    "careers": [
     "https://reitmr.wd5.myworkdayjobs.com/Sonesta"
    ]
@@ -942,9 +951,10 @@
   {
    "src": "tjx",
    "name": "TJX (T.J. Maxx, Marshalls, HomeGoods)",
-   "jobs": 0,
-   "day": null,
-   "problem": "asks for a person",
+   "jobs": 54,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 54,
    "careers": [
     "https://tjx.wd1.myworkdayjobs.com/TJX_EXTERNAL"
    ]
@@ -1063,9 +1073,10 @@
   {
    "src": "wholefoods",
    "name": "Whole Foods Market",
-   "jobs": 0,
-   "day": null,
-   "problem": "asks for a person",
+   "jobs": 39,
+   "day": "2026-12-27",
+   "backup": "careers",
+   "confirmed": 39,
    "careers": [
     "https://wholefoods.wd5.myworkdayjobs.com/wholefoods"
    ]
@@ -1087,5 +1098,6 @@
    "jobs": 75,
    "day": "2026-12-27"
   }
- ]
+ ],
+ "archiveAttempt": "2026-12-27"
 }
