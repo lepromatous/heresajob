@@ -1,7 +1,6 @@
 // Decides which page to show from the part of the address after #, and draws the parts around it.
 import { picked } from './cards.js';
 import settings from './community/settings.js';
-import { isEmpty } from './copy.js';
 import { byId, esc, formatDate, grow, number, openFolds, t } from './format.js';
 import { isPeopleScreen, peopleScreen } from './people/pages.js';
 import { leavePeople, peopleOpen, waitingCount } from './people/state.js';
@@ -76,8 +75,7 @@ export function drawFrame(v) {
   const speak = byId('qmic');
   if (speak) speak.innerHTML = mic('q');
   byId('fitlink').hidden = hasResume();
-  byId('fitlink').innerHTML = /* HTML */ `<a href="#upload">${esc(t('fitLink'))}</a>
-    ${isEmpty(app.saved) ? /* HTML */ `<button type="button" data-a="openCopy">${esc(t('cpHome'))}</button>` : ''}`;
+  byId('fitlink').innerHTML = /* HTML */ `<a href="#upload">${esc(t('fitLink'))}</a>`;
   byId('q').placeholder = t('search');
   byId('ql').textContent = byId('qgo').textContent = t('searchGo');
   byId('foot').innerHTML = /* HTML */ `<div class="wrap">

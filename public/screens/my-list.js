@@ -1,7 +1,7 @@
 // My list opens postings directly. The optional assistant is a separate route under Help applying.
 import { BATCH, batches, order, packet, worth } from '../apply.js';
 import { deadline, picked, placeOf } from '../cards.js';
-import { copyBox, copyLine } from '../copy.js';
+import { copyBox } from '../copy.js';
 import { byId, chosenHelper, esc, fold, langIndex, number, section, slug, t, webLink } from '../format.js';
 import { HELPERS } from '../helpers.js';
 import { cityState } from '../places.js';
@@ -19,7 +19,9 @@ export const listBar = v => {
     : /* HTML */ `<div class="wrap">
         <p>
           <b>${esc(k === 1 ? t('ap_bar1') : t('ap_bar', { n: number(k) }))}</b
-          ><br />${esc(t(app.saveFailed ? 'tabOnly' : 'ap_bar2'))}
+          ><br />${['jobs', 'job'].includes(v)
+            ? /* HTML */ `<button type="button" data-a="backup">${esc(t('dataSave'))}</button>`
+            : esc(t(app.saveFailed ? 'tabOnly' : 'ap_bar2'))}
         </p>
         <a class="btn gold" href="#apply">${esc(t('ap_go'))}</a>
       </div>`;
@@ -167,7 +169,7 @@ export function listScreen(assisted = false) {
     return section(/* HTML */ `
       <h2>${esc(t('n_apply'))}</h2>
       <p class="lead">${esc(t('listIntro'))}</p>
-      ${copyLine()}
+      ${copyBox(true)}
       <p class="links">
         <a href="#climb">${esc(t('pr_go'))}</a><a href="#applying">${esc(t('n_applying'))}</a
         ><a href="#scams">${esc(t('sc_T'))}</a>

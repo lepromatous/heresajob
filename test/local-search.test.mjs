@@ -57,10 +57,10 @@ test('Search and saved jobs work without an assistant in either language', async
     assert.doesNotMatch(home + view('apply'), /\b(AI|IA)\b|data-a="upload"|id="packet"/);
     assert.match(elements.fitlink.innerHTML, lang === 'en' ? /fit my resume/ : /mi currículum/);
     const emptyList = view('apply');
-    // With nothing saved, the way back is on every page someone could land on with a new phone.
-    for (const page of [emptyList, view('climb'), elements.fitlink.innerHTML]) {
+    // On a new phone, show both actions but never offer to download an empty file.
+    for (const page of [emptyList, view('climb'), home]) {
       assert.match(page.split('<details')[0], /data-a="openCopy"/);
-      assert.doesNotMatch(page, /data-a="backup"/);
+      assert.match(page.split('<details')[0], /data-a="backup" disabled/);
     }
     view('home');
     addToList(job.id);
@@ -81,11 +81,13 @@ test('Search and saved jobs work without an assistant in either language', async
     for (const page of [list, progress]) {
       const inView = page.split('<details')[0];
       assert.match(inView, only);
-      assert.match(inView, /data-a="backup"/);
+      assert.match(inView, /data-a="backup">/);
       assert.match(inView, /data-a="openCopy"/);
     }
     assert.ok(progress.indexOf('id="copy"') < progress.indexOf('data-a="wipe"'));
-    assert.doesNotMatch(elements.fitlink.innerHTML, lang === 'en' ? /Been here before/ : /Ya usó/);
+    assert.match(view('home'), /data-a="backup">/);
+    view('jobs');
+    assert.match(elements.bar.innerHTML, /data-a="backup">/);
     assert.match(list, /data-s="applied"/);
     assert.doesNotMatch(list, /data-a="to"|id="packet"|data-a="upload"/);
     const help = view('applying');

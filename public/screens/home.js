@@ -1,5 +1,6 @@
 // The front page, and the jobs that fit someone's resume.
 import { jobCards, kindNames, whereSwitch } from '../cards.js';
+import { copyStrip } from '../copy.js';
 import { inKind, inUse, narrow, order } from '../filters.js';
 import { fit, know } from '../fit.js';
 import { esc, formatDate, number, section, t } from '../format.js';
@@ -103,6 +104,7 @@ export function homeScreen() {
   const own = matchesSection();
   return (
     (old ? section(/* HTML */ `<p class="note">${esc(t('stale', { d: formatDate(app.status.day) }))}</p>`) : '') +
+    /* HTML */ `<div class="wrap">${copyStrip()}</div>` +
     own +
     browseSection() +
     section(scamBox())

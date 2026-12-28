@@ -3,7 +3,7 @@ import { T, fillAll } from './words.js';
 import { actions } from './actions.js';
 import { batches } from './apply.js';
 import { picked } from './cards.js';
-import { copyActions, loadCopy } from './copy.js';
+import { copyActions, loadCopy, updateCopyStrip } from './copy.js';
 import { dateJobs } from './filters.js';
 import { plain, wordsIn } from './find.js';
 import { byId, esc, openFolds, section, t, toast } from './format.js';
@@ -80,6 +80,10 @@ document.addEventListener('input', e => {
   if (qn && d.ans) qn.textContent = t(e.target.value.trim() ? 'ap_next' : 'ap_skipq');
   if (byId('packet') && hasResume())
     byId('packet').textContent = instructionsFor(batches(picked())[0], batches(picked()).length === 1);
+});
+
+document.addEventListener('input', () => {
+  if (['history', 'upload'].includes(app.screen)) updateCopyStrip();
 });
 
 document.addEventListener('change', async e => {

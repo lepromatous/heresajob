@@ -1,4 +1,5 @@
 // "My resume": reading one a person already has, or building one a step at a time by tapping, typing or talking.
+import { copyStrip } from '../copy.js';
 import { readResume } from '../apply.js';
 import { byId, esc, fold, langIndex, number, t, toast } from '../format.js';
 import { groupsOf } from '../fit.js';
@@ -567,7 +568,8 @@ function builder() {
             </div>`
           : ''
       }
-      <p class="small">${esc(t('rs_private'))} <button type="button" class="star" data-a="backup">${esc(t('dataSave'))}</button></p>
+      <p class="small">${esc(t('rs_private'))}</p>
+      ${copyStrip()}
     </div>
     ${step === 'finish' ? '' : /* HTML */ `<aside><div class="paper look-${me().look}" id="paper" lang="en">${resumePage() || `<p>${esc(t('outEmpty'))}</p>`}</div></aside>`}
   </div>`;
@@ -597,6 +599,7 @@ export function resumeScreen(uploading = false) {
   if (me().resume.trim())
     return /* HTML */ `<div class="wrap cvpage">
       ${resumeCard({ top: 1 })}
+      ${copyStrip()}
       <div class="fixit">
         <h2>${esc(t('rs_fixT'))}</h2>
         <p>${esc(t('rs_fix'))}</p>
@@ -617,8 +620,8 @@ export function resumeScreen(uploading = false) {
       </button>
     </div>
     <p class="small">${esc(t('rs_private'))}</p>
-    <p><button type="button" class="star" data-a="openCopy">${esc(t('cpHome'))}</button></p>
     ${pasteFold()}
+    ${copyStrip()}
   </div>`;
 }
 

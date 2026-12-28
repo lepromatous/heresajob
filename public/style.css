@@ -2526,11 +2526,15 @@ footer .links {
 @media (max-width: 520px) {
   .copy .row .btn {
     flex: 1 1 40%;
-    padding-inline: 10px;
+    padding-inline: 6px;
+    font-size: 16px;
   }
-}
-.cvpage .small + p {
-  margin-top: 12px;
+  .copy .row {
+    width: 100%;
+  }
+  .copy {
+    padding: 14px;
+  }
 }
 .scamline {
   margin-top: 14px;
@@ -2544,4 +2548,48 @@ footer .links {
 }
 h2 + .warn {
   margin-top: 16px;
+}
+
+/* Backups stay in sight, even before the first job is saved. */
+.copy.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 0;
+  background: var(--tint);
+}
+.copy.strip > div:first-child {
+  flex: 1 1 300px;
+}
+.copy.strip .row {
+  margin: 0;
+}
+.copy .btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-right: 7px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.copy .btn:disabled {
+  background: var(--line);
+  color: var(--soft);
+  cursor: default;
+}
+#bar button {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: underline;
+  padding: 4px 0;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
 }

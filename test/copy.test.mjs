@@ -10,8 +10,8 @@ globalThis.document ??= {
   documentElement: {},
 };
 globalThis.location ??= { hash: '', origin: '', pathname: '/' };
-const { combine, copyName, isEmpty, markOf, readCopy, writeCopy } = await import('../public/copy.js');
-const { emptySaved } = await import('../public/state.js');
+const { combine, copyBox, copyName, copyStrip, isEmpty, markOf, readCopy, writeCopy } = await import('../public/copy.js');
+const { app, emptySaved } = await import('../public/state.js');
 
 const person = (name, jobs = {}, more = {}) => {
   const x = { ...emptySaved(), lang: 'en', jobs, ...more };
@@ -77,4 +77,26 @@ test('a change is noticed, moving around the resume builder isn’t', () => {
   assert.equal(isEmpty(emptySaved()), true);
   assert.equal(isEmpty(x), false);
   assert.match(copyName('json'), /^[a-z0-9-]+-\d{4}-\d\d-\d\d\.json$/);
+});
+
+test('download is visible before restore, even on a first visit, in both languages', () => {
+  const before = app.saved;
+  try {
+    for (const lang of ['en', 'es']) {
+      app.saved = person('', {}, { lang });
+      for (const render of [copyStrip, copyBox, () => copyBox(true)]) {
+        const first = render();
+        assert.match(first, /data-a="backup" disabled/);
+        assert.match(first, /data-a="openCopy">/);
+        assert.match(first, lang === 'es' ? /Descargar copia.*Restaurar copia/s : /Download backup.*Restore backup/s);
+      }
+      app.saved.me.name = 'Ana';
+      assert.match(copyStrip(), /data-a="backup">/);
+      app.saved = person('', { a: job('Cook', { pick: 1 }) }, { lang });
+      assert.match(copyBox(true), /data-a="backup">/);
+      assert.match(copyBox(true), lang === 'es' ? /Descargas/ : /Downloads/);
+    }
+  } finally {
+    app.saved = before;
+  }
 });

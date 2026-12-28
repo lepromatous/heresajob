@@ -10,7 +10,7 @@ import { T, WHEN } from './words.js';
 
 /** Is there anything of a resume here? */
 export const hasWork = me =>
-  [me.name, me.email, me.phone, me.head, me.sum, me.resume].some(Boolean) ||
+  [me.name, me.email, me.phone, me.town, me.link, me.langs, me.head, me.sum, me.resume].some(Boolean) ||
   [me.work, me.schools, me.cards, me.skills, me.more].some(x => x?.length);
 
 export const isEmpty = ({ jobs, me }) =>
@@ -163,8 +163,11 @@ export async function loadCopy(file) {
   box?.scrollIntoView({ block: 'center' });
 }
 
-const button = (action, words, look = '') =>
-  /* HTML */ `<button type="button" class="btn ${look}" data-a="${action}">${esc(t(words))}</button>`;
+const button = (action, words, look, disabled = false) =>
+  /* HTML */ `<button type="button" class="btn ${look}" data-a="${action}"${disabled ? ' disabled' : ''}>
+    ${action === 'backup' ? '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>' : ''}
+    ${esc(t(words))}
+  </button>`;
 
 const message = () =>
   app.copyMessage
@@ -177,44 +180,64 @@ const message = () =>
 /** When the last copy was made, and whether it's time for another. */
 const lastCopy = () => {
   const { copied } = app.saved;
-  if (!copied) return { due: true, says: t('cpNone') };
+  if (!copied) return t('cpNone');
   const due = copied.mark !== markOf(app.saved);
-  return { due, says: t(due ? 'cpOld' : 'cpDay', { d: formatDate(copied.day) }) };
+  return t(due ? 'cpOld' : 'cpDay', { d: formatDate(copied.day) });
 };
 
-const buttons = due =>
+// A first-time visitor can see where to download, without creating a blank file.
+const nothingToSave = () =>
+  isEmpty(app.saved) &&
+  !app.saved.kinds.length &&
+  !app.saved.town &&
+  !app.saved.extra &&
+  !people.keys.mine &&
+  !people.keys.sent?.length;
+
+const buttons = (none, share = false) =>
   /* HTML */ `<div class="row">
-    ${button('backup', 'dataSave', due ? 'gold' : 'line')}
-    ${app.device !== 'pc' && app.canShareCopy ? button('sendCopy', 'cpSend', 'line') : ''}
+    ${button('backup', 'dataSave', 'gold', none)}
     ${button('openCopy', 'dataOpen', 'line')}
+    ${share && !none && app.device !== 'pc' && app.canShareCopy ? button('sendCopy', 'cpSend', 'line') : ''}
   </div>`;
 
-/** The box on My progress, and on My list while it's empty. */
-export function copyBox() {
-  const none = isEmpty(app.saved);
-  const { due, says } = lastCopy();
-  return /* HTML */ `<div class="copy" id="copy">
+/** Home and resume pages. Keep restoring a backup separate from uploading a resume. */
+export function copyStrip() {
+  const none = nothingToSave();
+  return /* HTML */ `<div class="copy strip">
+    <div>
+      <strong>${esc(t('cpT'))}</strong>
+      <p class="small">${esc(t(none ? 'cpFirst' : 'cpBrief'))}</p>
+    </div>
+    ${buttons(none)}
+  </div>`;
+}
+
+// Typing the first line of a resume doesn't redraw the page. Leave focus in the field.
+export function updateCopyStrip() {
+  const control = document.querySelector('.copy.strip [data-a="backup"]');
+  if (!control) return;
+  const none = nothingToSave();
+  if (control.disabled === none) return;
+  control.disabled = none;
+  control.closest('.strip').querySelector('.small').textContent = t(none ? 'cpFirst' : 'cpBrief');
+}
+
+/** My progress and My list, including the first visit on a new device. */
+export function copyBox(compact = false) {
+  const none = nothingToSave();
+  return /* HTML */ `<div class="copy${compact ? ' line' : ''}" id="copy">
     ${message()}
-    <h2>${esc(t(none ? 'cpBackT' : 'cpT'))}</h2>
-    <p>${esc(t(none ? 'cpBack' : 'cpWhy'))}</p>
-    ${none ? /* HTML */ `<div class="row">${button('openCopy', 'dataOpen')}</div>` : buttons(due)}
-    ${none ? '' : /* HTML */ `<p class="small">${esc(says)}</p>`}
+    ${compact ? '' : /* HTML */ `<h2>${esc(t('cpT'))}</h2>`}
+    <p>${esc(t(none ? 'cpFirst' : 'cpWhy'))}</p>
+    ${buttons(none, true)}
+    <p class="small">${none ? '' : `<b>${esc(lastCopy())}</b> `}${esc(t('cpFind'))}</p>
     ${fold(
       'copying',
       t('cpHow'),
       /* HTML */ `<ul class="list">
-        ${['cpIs', 'cpAt', 'cpTo', 'cpAdds', 'cpKeep'].map(k => /* HTML */ `<li>${esc(t(k, { f: NAME }))}</li>`).join('')}
+        ${['cpIs', 'cpTo', 'cpAdds', 'cpKeep'].map(k => /* HTML */ `<li>${esc(t(k))}</li>`).join('')}
       </ul>`,
     )}
-  </div>`;
-}
-
-/** The short one, above the jobs on My list. */
-export function copyLine() {
-  const { due, says } = lastCopy();
-  return /* HTML */ `<div class="copy line" id="copy">
-    ${message()}
-    <p>${app.saveFailed ? '' : /* HTML */ `<b>${esc(t('cpOnly'))}</b> `}${esc(says)}</p>
-    ${buttons(due)}
   </div>`;
 }
