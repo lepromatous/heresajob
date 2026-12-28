@@ -32,7 +32,7 @@ const practice = () => {
   const all = words('hp_qs');
   const i = (app.practice ?? 0) % all.length;
   const [ask, tip] = all[i];
-  return /* HTML */ `<div class="ask">
+  return /* HTML */ `<div class="askbox">
     <p class="small">${esc(t('hp_q', { n: i + 1, a: all.length }))}</p>
     <h3>${esc(ask)}</h3>
     <p>${esc(tip)}</p>

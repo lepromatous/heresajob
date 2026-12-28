@@ -2447,13 +2447,13 @@ footer .links {
 .tips dd {
   margin: 0;
 }
-.ask {
+.askbox {
   border: 2px solid var(--line);
   border-radius: 14px;
   padding: 14px 16px 16px;
   margin-top: 14px;
 }
-.ask h3 {
+.askbox h3 {
   margin: 2px 0 6px;
 }
 
