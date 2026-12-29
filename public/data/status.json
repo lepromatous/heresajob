@@ -1,6 +1,6 @@
 {
  "day": "2026-12-28",
- "jobs": 7703,
+ "jobs": 7712,
  "sources": [
   {
    "src": "ace",
@@ -18,7 +18,7 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 212,
+   "jobs": 213,
    "day": "2026-12-28"
   },
   {
@@ -160,13 +160,13 @@
   {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
-   "jobs": 55,
+   "jobs": 56,
    "day": "2026-12-28"
   },
   {
    "src": "ccs",
    "name": "CCS Facility Services",
-   "jobs": 135,
+   "jobs": 138,
    "day": "2026-12-28"
   },
   {
@@ -345,7 +345,7 @@
   {
    "src": "or-dps",
    "name": "Denver Public Schools",
-   "jobs": 434,
+   "jobs": 436,
    "day": "2026-12-28"
   },
   {
@@ -525,7 +525,7 @@
   {
    "src": "imh",
    "name": "Intermountain Health",
-   "jobs": 161,
+   "jobs": 163,
    "day": "2026-12-28"
   },
   {
