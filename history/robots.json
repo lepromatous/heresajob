@@ -202,5 +202,9 @@
  "https://lifestance.wd5.myworkdayjobs.com/robots.txt": {
   "day": "2026-12-27",
   "text": "Sitemap: https://lifestance.wd5.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nDisallow: /refreshFacet/"
+ },
+ "https://bouldercolorado.wd1.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-29",
+  "text": "Sitemap: https://bouldercolorado.wd1.myworkdayjobs.com/External/siteMap.xml\n\nUser-agent: *\nAllow: /External/\nDisallow: /refreshFacet/"
  }
 }
