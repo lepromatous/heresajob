@@ -64,7 +64,7 @@
   "text": "Sitemap: https://iqvia.wd1.myworkdayjobs.com/IQVIA/siteMap.xml\n\nUser-agent: *\nAllow: /IQVIA/\nDisallow: /refreshFacet/"
  },
  "https://wf.wd1.myworkdayjobs.com/robots.txt": {
-  "day": "2026-12-23",
+  "day": "2026-12-30",
   "text": "Sitemap: https://wd1.myworkdaysite.com/recruiting/wf/WellsFargoJobs/siteMap.xml\n\nUser-agent: *\nAllow: /WellsFargoJobs/\nDisallow: /WellsFargoJobsTargeted/\nDisallow: /refreshFacet/"
  },
  "https://acehardware.wd1.myworkdayjobs.com/robots.txt": {
@@ -88,7 +88,7 @@
   "text": "Sitemap: https://republic.wd5.myworkdayjobs.com/Republic/siteMap.xml\n\nUser-agent: *\nAllow: /Republic/\nAllow: /Sprint/\nAllow: /Stablex/\nAllow: /Acquisitions/\nAllow: /RSI_External_Quebec/\nDisallow: /refreshFacet/"
  },
  "https://dcsd.wd5.myworkdayjobs.com/robots.txt": {
-  "day": "2026-12-23",
+  "day": "2026-12-30",
   "text": "Sitemap: https://wd5.myworkdaysite.com/recruiting/dcsd/DCSD/siteMap.xml\n\nUser-agent: *\nAllow: /DCSD/\nAllow: /DCSD-RECRUITING/\nAllow: /DCSD-DirectHires/\nDisallow: /refreshFacet/"
  },
  "https://asmglobal.wd1.myworkdayjobs.com/robots.txt": {
