@@ -1,7 +1,13 @@
 {
  "day": "2026-12-31",
- "jobs": 7781,
+ "jobs": 9912,
  "sources": [
+  {
+   "src": "wp-accentcare",
+   "name": "AccentCare",
+   "jobs": 25,
+   "day": "2026-12-31"
+  },
   {
    "src": "ace",
    "name": "Ace Hardware",
@@ -18,7 +24,7 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 190,
+   "jobs": 201,
    "day": "2026-12-31"
   },
   {
@@ -34,9 +40,22 @@
    ]
   },
   {
+   "src": "pl-allied",
+   "name": "Allied Universal",
+   "jobs": 60,
+   "day": "2026-12-31",
+   "left": 19
+  },
+  {
    "src": "gh-altaresourcetechnologiesinc",
    "name": "Alta Resource Technologies",
    "jobs": 11,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "wp-afc",
+   "name": "American Family Care",
+   "jobs": 53,
    "day": "2026-12-31"
   },
   {
@@ -69,9 +88,21 @@
    ]
   },
   {
+   "src": "gh-andurilindustries",
+   "name": "Anduril",
+   "jobs": 85,
+   "day": "2026-12-31"
+  },
+  {
    "src": "gh-anthropic",
    "name": "Anthropic",
    "jobs": 0,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-arapahoeco",
+   "name": "Arapahoe County",
+   "jobs": 27,
    "day": "2026-12-31"
   },
   {
@@ -81,9 +112,20 @@
    "day": "2026-12-31"
   },
   {
-   "src": "gov-arvada",
-   "name": "arvada",
-   "jobs": 0,
+   "src": "arrow",
+   "name": "Arrow Electronics",
+   "jobs": 32,
+   "day": "2026-12-31",
+   "backup": "careers",
+   "confirmed": 32,
+   "careers": [
+    "https://arrow.wd1.myworkdayjobs.com/AC"
+   ]
+  },
+  {
+   "src": "ab-ashby",
+   "name": "Ashby",
+   "jobs": 9,
    "day": "2026-12-31"
   },
   {
@@ -99,15 +141,21 @@
    "day": "2026-12-31"
   },
   {
-   "src": "gov-aurora",
-   "name": "aurora",
-   "jobs": 0,
-   "day": "2026-12-31"
-  },
-  {
    "src": "or-aps",
    "name": "Aurora Public Schools",
    "jobs": 126,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "wp-aveanna",
+   "name": "Aveanna Healthcare",
+   "jobs": 28,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-baesystems",
+   "name": "BAE Systems",
+   "jobs": 243,
    "day": "2026-12-31"
   },
   {
@@ -135,6 +183,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "pl-boeing",
+   "name": "Boeing",
+   "jobs": 12,
+   "day": "2026-12-31"
+  },
+  {
    "src": "booz",
    "name": "Booz Allen Hamilton",
    "jobs": 19,
@@ -144,6 +198,12 @@
    "careers": [
     "https://bah.wd1.myworkdayjobs.com/BAH_Jobs"
    ]
+  },
+  {
+   "src": "wp-bch",
+   "name": "Boulder Community Health",
+   "jobs": 140,
+   "day": "2026-12-31"
   },
   {
    "src": "gov-boulder",
@@ -158,15 +218,33 @@
    "day": "2026-12-31"
   },
   {
+   "src": "gh-braze",
+   "name": "Braze",
+   "jobs": 5,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "wp-brightspring",
+   "name": "BrightSpring Health Services",
+   "jobs": 37,
+   "day": "2026-12-31"
+  },
+  {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
-   "jobs": 59,
+   "jobs": 58,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-carta",
+   "name": "Carta",
+   "jobs": 3,
    "day": "2026-12-31"
   },
   {
    "src": "ccs",
    "name": "CCS Facility Services",
-   "jobs": 144,
+   "jobs": 134,
    "day": "2026-12-31"
   },
   {
@@ -180,6 +258,19 @@
    "name": "Checkr",
    "jobs": 15,
    "day": "2026-12-31"
+  },
+  {
+   "src": "wp-childrens",
+   "name": "Children’s Hospital Colorado",
+   "jobs": 243,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-chipotle",
+   "name": "Chipotle",
+   "jobs": 71,
+   "day": "2026-12-31",
+   "left": 51
   },
   {
    "src": "gov-broomfield",
@@ -261,12 +352,6 @@
    "day": "2026-12-31"
   },
   {
-   "src": "lv-coloradocoalition",
-   "name": "Colorado Coalition for the Homeless",
-   "jobs": 0,
-   "day": "2026-12-31"
-  },
-  {
    "src": "bb-coloradolegalservices",
    "name": "Colorado Legal Services",
    "jobs": 11,
@@ -276,6 +361,19 @@
    "src": "pl-comcast",
    "name": "Comcast",
    "jobs": 26,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-commonspirit",
+   "name": "CommonSpirit Health",
+   "jobs": 112,
+   "day": "2026-12-31",
+   "left": 289
+  },
+  {
+   "src": "wp-concentra",
+   "name": "Concentra",
+   "jobs": 33,
    "day": "2026-12-31"
   },
   {
@@ -349,6 +447,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "gh-doordashusa",
+   "name": "DoorDash",
+   "jobs": 40,
+   "day": "2026-12-31"
+  },
+  {
    "src": "dcsd",
    "name": "Douglas County School District",
    "jobs": 214,
@@ -390,6 +494,12 @@
    ]
   },
   {
+   "src": "wp-enhabit",
+   "name": "Enhabit Home Health",
+   "jobs": 33,
+   "day": "2026-12-31"
+  },
+  {
    "src": "ensign",
    "name": "Ensign nursing and rehabilitation centers",
    "jobs": 24,
@@ -413,6 +523,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "ab-equip",
+   "name": "Equip",
+   "jobs": 3,
+   "day": "2026-12-31"
+  },
+  {
    "src": "courts",
    "name": "Federal courts",
    "jobs": 10,
@@ -423,13 +539,31 @@
   {
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
-   "jobs": 381,
+   "jobs": 395,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-fervoenergy",
+   "name": "Fervo Energy",
+   "jobs": 11,
    "day": "2026-12-31"
   },
   {
    "src": "lv-fetchpackage",
    "name": "Fetch Package",
    "jobs": 2,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-fivetran",
+   "name": "Fivetran",
+   "jobs": 35,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-flexport",
+   "name": "Flexport",
+   "jobs": 5,
    "day": "2026-12-31"
   },
   {
@@ -517,9 +651,21 @@
    "day": "2026-12-31"
   },
   {
+   "src": "wp-innovage",
+   "name": "InnovAge",
+   "jobs": 33,
+   "day": "2026-12-31"
+  },
+  {
    "src": "imh",
    "name": "Intermountain Health",
-   "jobs": 161,
+   "jobs": 163,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-ionq",
+   "name": "IonQ",
+   "jobs": 27,
    "day": "2026-12-31"
   },
   {
@@ -556,6 +702,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "pl-kaiser",
+   "name": "Kaiser Permanente",
+   "jobs": 104,
+   "day": "2026-12-31"
+  },
+  {
    "src": "kbi",
    "name": "KBI Biopharma",
    "jobs": 20,
@@ -580,6 +732,18 @@
    ]
   },
   {
+   "src": "pl-kiewit",
+   "name": "Kiewit",
+   "jobs": 30,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-l3harris",
+   "name": "L3Harris",
+   "jobs": 1,
+   "day": "2026-12-31"
+  },
+  {
    "src": "legends",
    "name": "Legends Global (Ball Arena, Convention Center)",
    "jobs": 29,
@@ -589,6 +753,12 @@
    "careers": [
     "https://asmglobal.wd1.myworkdayjobs.com/careers"
    ]
+  },
+  {
+   "src": "wp-lifecare",
+   "name": "Life Care Centers of America",
+   "jobs": 141,
+   "day": "2026-12-31"
   },
   {
    "src": "lv-lifeforce",
@@ -608,6 +778,12 @@
    ]
   },
   {
+   "src": "gh-lucidmotors",
+   "name": "Lucid Motors",
+   "jobs": 4,
+   "day": "2026-12-31"
+  },
+  {
    "src": "gh-lush",
    "name": "Lush Handmade Cosmetics",
    "jobs": 0,
@@ -617,6 +793,12 @@
    "src": "lv-matillion",
    "name": "Matillion",
    "jobs": 1,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-mckesson",
+   "name": "McKesson",
+   "jobs": 9,
    "day": "2026-12-31"
   },
   {
@@ -632,9 +814,15 @@
    ]
   },
   {
+   "src": "gh-mongodb",
+   "name": "MongoDB",
+   "jobs": 11,
+   "day": "2026-12-31"
+  },
+  {
    "src": "or-mortenson",
    "name": "Mortenson",
-   "jobs": 36,
+   "jobs": 35,
    "day": "2026-12-31"
   },
   {
@@ -659,6 +847,12 @@
    "careers": [
     "https://pennant.wd1.myworkdayjobs.com/Namaste-HealthCareerSite"
    ]
+  },
+  {
+   "src": "wp-nationaljewish",
+   "name": "National Jewish Health",
+   "jobs": 78,
+   "day": "2026-12-31"
   },
   {
    "src": "ab-navflex",
@@ -718,9 +912,9 @@
    ]
   },
   {
-   "src": "gh-oraurpt",
-   "name": "Orthopedic Rehabilitation Associates",
-   "jobs": 0,
+   "src": "gh-onemedical",
+   "name": "One Medical",
+   "jobs": 5,
    "day": "2026-12-31"
   },
   {
@@ -730,9 +924,21 @@
    "day": "2026-12-31"
   },
   {
+   "src": "pacs",
+   "name": "PACS Group",
+   "jobs": 20,
+   "day": "2026-12-31"
+  },
+  {
    "src": "lv-palantir",
    "name": "Palantir",
    "jobs": 9,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "wp-pamhealth",
+   "name": "PAM Health",
+   "jobs": 73,
    "day": "2026-12-31"
   },
   {
@@ -746,6 +952,12 @@
    "careers": [
     "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers"
    ]
+  },
+  {
+   "src": "gh-pingidentity",
+   "name": "Ping Identity",
+   "jobs": 1,
+   "day": "2026-12-31"
   },
   {
    "src": "plante",
@@ -782,6 +994,18 @@
     "https://pwc.wd3.myworkdayjobs.com/Global_Experienced_Careers",
     "https://pwc.wd3.myworkdayjobs.com/US_Experienced_Careers"
    ]
+  },
+  {
+   "src": "pl-quest",
+   "name": "Quest Diagnostics",
+   "jobs": 29,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "ab-ramp",
+   "name": "Ramp",
+   "jobs": 5,
+   "day": "2026-12-31"
   },
   {
    "src": "rtd",
@@ -823,9 +1047,21 @@
    "day": "2026-12-31"
   },
   {
+   "src": "gh-rocketlab",
+   "name": "Rocket Lab",
+   "jobs": 32,
+   "day": "2026-12-31"
+  },
+  {
    "src": "salesforce",
    "name": "Salesforce",
    "jobs": 39,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-samsara",
+   "name": "Samsara",
+   "jobs": 8,
    "day": "2026-12-31"
   },
   {
@@ -879,9 +1115,27 @@
    ]
   },
   {
+   "src": "ab-snowflake",
+   "name": "Snowflake",
+   "jobs": 15,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-solidpower",
+   "name": "Solid Power",
+   "jobs": 9,
+   "day": "2026-12-31"
+  },
+  {
    "src": "lv-solidcore",
    "name": "Solidcore",
    "jobs": 7,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "ab-sondermind",
+   "name": "SonderMind",
+   "jobs": 1,
    "day": "2026-12-31"
   },
   {
@@ -893,6 +1147,17 @@
    "confirmed": 4,
    "careers": [
     "https://reitmr.wd5.myworkdayjobs.com/Sonesta"
+   ]
+  },
+  {
+   "src": "swa",
+   "name": "Southwest Airlines",
+   "jobs": 3,
+   "day": "2026-12-31",
+   "backup": "careers",
+   "confirmed": 3,
+   "careers": [
+    "https://swa.wd1.myworkdayjobs.com/external"
    ]
   },
   {
@@ -953,9 +1218,33 @@
    "day": "2026-12-31"
   },
   {
+   "src": "gh-strivehealth",
+   "name": "Strive Health",
+   "jobs": 10,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "sunrise",
+   "name": "Sunrise Senior Living",
+   "jobs": 49,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-sweetgreen",
+   "name": "Sweetgreen",
+   "jobs": 2,
+   "day": "2026-12-31"
+  },
+  {
    "src": "pl-sysco",
    "name": "Sysco",
    "jobs": 31,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "ab-talkiatry",
+   "name": "Talkiatry",
+   "jobs": 4,
    "day": "2026-12-31"
   },
   {
@@ -991,11 +1280,18 @@
    "src": "tjx",
    "name": "TJX (T.J. Maxx, Marshalls, HomeGoods)",
    "jobs": 64,
-   "day": "2026-12-30",
-   "problem": "asks for a person",
+   "day": "2026-12-31",
+   "backup": "careers",
+   "confirmed": 54,
    "careers": [
     "https://tjx.wd1.myworkdayjobs.com/TJX_EXTERNAL"
    ]
+  },
+  {
+   "src": "gh-toast",
+   "name": "Toast",
+   "jobs": 1,
+   "day": "2026-12-31"
   },
   {
    "src": "pl-trane",
@@ -1087,9 +1383,39 @@
    "day": "2026-12-31"
   },
   {
+   "src": "pl-united",
+   "name": "United Airlines",
+   "jobs": 8,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-uhg",
+   "name": "UnitedHealth Group and Optum",
+   "jobs": 51,
+   "day": "2026-12-31"
+  },
+  {
    "src": "pl-cuboulder",
    "name": "University of Colorado Boulder",
    "jobs": 91,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-du",
+   "name": "University of Denver",
+   "jobs": 6,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-verkada",
+   "name": "Verkada",
+   "jobs": 2,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "ab-watershed",
+   "name": "Watershed",
+   "jobs": 1,
    "day": "2026-12-31"
   },
   {
@@ -1141,9 +1467,21 @@
    ]
   },
   {
+   "src": "ab-writer",
+   "name": "Writer",
+   "jobs": 3,
+   "day": "2026-12-31"
+  },
+  {
    "src": "pl-xcel",
    "name": "Xcel Energy",
    "jobs": 59,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "ab-xero",
+   "name": "Xero",
+   "jobs": 1,
    "day": "2026-12-31"
   }
  ],

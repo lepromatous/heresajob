@@ -210,5 +210,13 @@
  "https://tjx.wd1.myworkdayjobs.com/robots.txt": {
   "day": "2026-12-30",
   "text": "Sitemap: https://wd1.myworkdaysite.com/recruiting/tjx/TJX_EXTERNAL/siteMap.xml\n\nUser-agent: *\nAllow: /TJX_EXTERNAL/\nAllow: /TJX_PRIVATE_POSTINGS/\nDisallow: /refreshFacet/"
+ },
+ "https://sunriseseniorliving.wd12.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-31",
+  "text": "Sitemap: https://sunriseseniorliving.wd12.myworkdayjobs.com/SUNRISE_EXT_CAREERS/siteMap.xml\n\nUser-agent: *\nAllow: /SUNRISE_EXT_CAREERS/\nAllow: /DIGNITY_EXT_CAREERS/\nDisallow: /refreshFacet/"
+ },
+ "https://pacs.wd108.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-31",
+  "text": "Sitemap: https://pacs.wd108.myworkdayjobs.com/pacs/siteMap.xml\n\nUser-agent: *\nAllow: /pacs/\nDisallow: /refreshFacet/"
  }
 }
