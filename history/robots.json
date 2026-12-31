@@ -104,7 +104,7 @@
   "text": "Sitemap: https://rtddenver.wd5.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nDisallow: /refreshFacet/"
  },
  "https://usbank.wd1.myworkdayjobs.com/robots.txt": {
-  "day": "2026-12-24",
+  "day": "2026-12-31",
   "text": "Sitemap: https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Elavon_Careers/\nAllow: /US_Bank_Careers/\nDisallow: /refreshFacet/"
  },
  "https://amgen.wd1.myworkdayjobs.com/robots.txt": {
