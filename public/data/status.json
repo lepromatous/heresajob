@@ -1,6 +1,6 @@
 {
  "day": "2026-12-30",
- "jobs": 7761,
+ "jobs": 7769,
  "sources": [
   {
    "src": "ace",
@@ -18,7 +18,7 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 212,
+   "jobs": 210,
    "day": "2026-12-30"
   },
   {
@@ -160,13 +160,13 @@
   {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
-   "jobs": 57,
+   "jobs": 59,
    "day": "2026-12-30"
   },
   {
    "src": "ccs",
    "name": "CCS Facility Services",
-   "jobs": 142,
+   "jobs": 144,
    "day": "2026-12-30"
   },
   {
@@ -363,8 +363,14 @@
   {
    "src": "dsst",
    "name": "DSST Public Schools",
-   "jobs": 41,
-   "day": "2026-12-30"
+   "jobs": 40,
+   "day": "2026-12-30",
+   "problem": "asks for a person",
+   "careers": [
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/DSST_Careers",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Tutors",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Leaders"
+   ]
   },
   {
    "src": "gh-edgewisetherapeutics",
@@ -423,7 +429,7 @@
   {
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
-   "jobs": 333,
+   "jobs": 334,
    "day": "2026-12-30"
   },
   {
@@ -519,7 +525,7 @@
   {
    "src": "imh",
    "name": "Intermountain Health",
-   "jobs": 164,
+   "jobs": 167,
    "day": "2026-12-30"
   },
   {
@@ -537,7 +543,11 @@
    "src": "jeffco",
    "name": "Jefferson County",
    "jobs": 19,
-   "day": "2026-12-30"
+   "day": "2026-12-30",
+   "problem": "asks for a person",
+   "careers": [
+    "https://jefferson.wd5.myworkdayjobs.com/External"
+   ]
   },
   {
    "src": "rb-jobicy",
@@ -783,7 +793,11 @@
    "src": "rtd",
    "name": "Regional Transportation District",
    "jobs": 3,
-   "day": "2026-12-30"
+   "day": "2026-12-30",
+   "problem": "asks for a person",
+   "careers": [
+    "https://rtddenver.wd5.myworkdayjobs.com/Careers"
+   ]
   },
   {
    "src": "republic",
@@ -817,7 +831,7 @@
   {
    "src": "salesforce",
    "name": "Salesforce",
-   "jobs": 46,
+   "jobs": 47,
    "day": "2026-12-30"
   },
   {
@@ -982,12 +996,8 @@
   {
    "src": "tjx",
    "name": "TJX (T.J. Maxx, Marshalls, HomeGoods)",
-   "jobs": 63,
-   "day": "2026-12-30",
-   "problem": "asks for a person",
-   "careers": [
-    "https://tjx.wd1.myworkdayjobs.com/TJX_EXTERNAL"
-   ]
+   "jobs": 64,
+   "day": "2026-12-30"
   },
   {
    "src": "pl-trane",
