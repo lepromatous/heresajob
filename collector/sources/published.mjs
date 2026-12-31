@@ -9,6 +9,7 @@ import settings from '../../public/community/settings.js';
 import { read, pay } from '../rules.mjs';
 import { shape, tidy } from '../job.mjs';
 import { localSearch } from './local-search.mjs';
+import { careerJobs } from './employer-pages.mjs';
 
 const MOST = 150; // pages to open for one employer in one run; the rest wait for the next
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -178,6 +179,8 @@ export async function published(
   if (!may(start)) throw new Error('its robots.txt says to stay out');
   if (employer.format === 'campus' || employer.format === 'google')
     return localSearch(employer, { ask, stop, wait });
+  if (employer.format === 'phenom')
+    return careerJobs({ ...employer, careers: employer.search }, { ask, stop, wait });
   const towns = employer.list ? new Map() : await searched(employer, ask, { stop, wait });
   const all = (employer.list ? await addresses(employer.list, ask) : [...towns.keys()]).filter(may);
 

@@ -91,7 +91,13 @@ export function metro(place) {
     const withoutTown = at ? part.replace(word(at), ' ') : part;
     if (!ours && (ELSEWHERE.test(withoutTown) || ELSEWHERE_CODE.test(withoutTown))) continue;
     if (at && (ours || !SHARED.includes(at))) return at;
-    if (/^\W*(remote|anywhere|nationwide|field[- ]based|location flexible)?\W*$/i.test(part) && raw.trim()) home = true;
+    const balanced = !/\)/.test(raw) || /\(/.test(raw);
+    if (
+      balanced &&
+      /^\W*(remote([- ]friendly)?|anywhere|nationwide|field[- ]based|location flexible)?\W*$/i.test(part) &&
+      raw.trim()
+    )
+      home = true;
     else if (ours && /remote|statewide/i.test(part)) home = true;
     else if (!FAR_NAMES.test(part)) unclear = true;
   }

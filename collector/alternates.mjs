@@ -29,42 +29,63 @@ export function supplement(old, day, today, lists) {
   return { jobs: [...kept.values()], confirmed: confirmed.size };
 }
 
-// Start independent sources in parallel with Workday. Serialize all Waypoint queries behind
-// the daily HCA and UCHealth imports, which share the same 60 requests/minute allowance.
-export function alternateFeeds(employers, { hospitals, last, oldBy, today, stop }) {
-  const pending = new Map();
-  let queue = hospitals;
-  for (const e of employers) {
-    const was = last(e.id);
-    if ((!was?.problem && !was?.backup) || was.attempted === today || (was.backup && was.day === today)) continue;
-    const feeds = [];
-    const start = async (name, load) => {
-      try {
-        const jobs = await load();
-        if (jobs.length) return { name, jobs };
-      } catch (error) {
-        console.warn('Alternate feed', e.name, name, error.message);
-      }
-    };
-    if (e.stores) feeds.push(start('careers', () => storeJobs(e, { stop })));
-    if (e.statePage) feeds.push(start('careers', () => stateJobs(e, { stop })));
-    if (e.booz) feeds.push(start('careers', () => boozJobs(e, oldBy(e.id), { stop })));
-    if (e.ace) feeds.push(start('careers', () => aceJobs(e, { stop })));
-    if (e.iqvia) feeds.push(start('careers', () => iqviaJobs(e, { stop })));
-    if (e.featured) feeds.push(start('careers', () => featuredJobs(e, { stop })));
-    if (e.board) feeds.push(start('careers', () => boardJobs(e, { stop })));
-    if (e.careers) feeds.push(start('careers', () => careerJobs(e, { stop })));
-    if (e.targetState) feeds.push(start('careers', () => targetJobs(e, oldBy(e.id), { stop })));
-    if (e.waypoint) {
-      queue = queue.then(async () => {
+const ALTERNATE_KEYS = [
+  'stores',
+  'statePage',
+  'booz',
+  'ace',
+  'iqvia',
+  'featured',
+  'board',
+  'careers',
+  'targetState',
+  'waypoint',
+];
+export const hasAlternate = e => !!e && ALTERNATE_KEYS.some(k => e[k]);
+
+export function runAlternate(e, { oldBy, today, stop, queue = fn => fn() }) {
+  const feeds = [];
+  const start = async (name, load) => {
+    try {
+      const jobs = await load();
+      if (jobs.length) return { name, jobs };
+    } catch (error) {
+      console.warn('Alternate feed', e.name, name, error.message);
+    }
+  };
+  if (e.stores) feeds.push(start('careers', () => storeJobs(e, { stop })));
+  if (e.statePage) feeds.push(start('careers', () => stateJobs(e, { stop })));
+  if (e.booz) feeds.push(start('careers', () => boozJobs(e, oldBy(e.id), { stop })));
+  if (e.ace) feeds.push(start('careers', () => aceJobs(e, { stop })));
+  if (e.iqvia) feeds.push(start('careers', () => iqviaJobs(e, { stop })));
+  if (e.featured) feeds.push(start('careers', () => featuredJobs(e, { stop })));
+  if (e.board) feeds.push(start('careers', () => boardJobs(e, { stop })));
+  if (e.careers) feeds.push(start('careers', () => careerJobs(e, { stop })));
+  if (e.targetState) feeds.push(start('careers', () => targetJobs(e, oldBy(e.id), { stop })));
+  if (e.waypoint) {
+    feeds.push(
+      queue(async () => {
         if (Date.now() + 15000 >= stop) return;
         const result = await start('Waypoint', () => hospitalJobs(e, { stop, today }));
         await sleep(1100);
         return result;
-      });
-      feeds.push(queue);
-    }
-    if (feeds.length) pending.set(e.id, Promise.all(feeds).then(results => results.filter(Boolean)));
+      }),
+    );
+  }
+  return feeds.length ? Promise.all(feeds).then(results => results.filter(Boolean)) : null;
+}
+
+// Start independent sources in parallel with Workday. Serialize all Waypoint queries behind
+// the daily hospital imports, which share the same 60 requests/minute allowance.
+export function alternateFeeds(employers, { hospitals, last, oldBy, today, stop, queue }) {
+  const pending = new Map();
+  let chain = hospitals;
+  const enqueue = queue ?? (fn => (chain = chain.then(fn)));
+  for (const e of employers) {
+    const was = last(e.id);
+    if ((!was?.problem && !was?.backup) || was.attempted === today || (was.backup && was.day === today)) continue;
+    const loaded = runAlternate(e, { oldBy, today, stop, queue: enqueue });
+    if (loaded) pending.set(e.id, loaded);
   }
   return pending;
 }

@@ -102,3 +102,63 @@ test('a board rate limit stops further requests without discarding the earlier p
   assert.equal(n, 2);
   assert.equal(list[0].id, 'nv-JR123');
 });
+
+test('a Workday employer recovers on-demand in the same run when a previously direct host challenges', async t => {
+  const { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { addDays, localDay } = await import('../collector/lib.mjs');
+  const root = mkdtempSync(join(tmpdir(), 'fallback-lag-'));
+  const cwd = process.cwd();
+  const remote = process.env.REMOTE;
+  t.after(() => {
+    process.chdir(cwd);
+    rmSync(root, { recursive: true, force: true });
+    if (remote === undefined) delete process.env.REMOTE;
+    else process.env.REMOTE = remote;
+  });
+  process.chdir(root);
+  process.env.REMOTE = 'off';
+  mkdirSync('public/community', { recursive: true });
+  mkdirSync('public/data', { recursive: true });
+  const yesterday = addDays(localDay(), -1);
+  const tjx = {
+    id: 'tjx',
+    name: 'TJX',
+    host: 'tjx.wd1.myworkdayjobs.com',
+    sites: ['TJX_EXTERNAL'],
+    many: true,
+    careers: 'https://jobs.tjx.com/global/en/',
+  };
+  const applyUrl = 'https://tjx.wd1.myworkdayjobs.com/TJX_EXTERNAL/job/Denver-CO/Retail-Associate_R99999/apply';
+  writeFileSync('public/community/employers.json', JSON.stringify({ workday: [tjx] }));
+  writeFileSync(
+    'public/data/status.json',
+    JSON.stringify({ day: yesterday, jobs: 0, sources: [{ src: 'tjx', name: 'TJX', jobs: 1, day: yesterday }] }),
+  );
+  writeFileSync('public/data/jobs.json', '[]');
+  t.mock.method(globalThis, 'setTimeout', fn => queueMicrotask(fn));
+  t.mock.method(globalThis, 'fetch', async url => {
+    const u = new URL(url);
+    if (u.hostname === 'tjx.wd1.myworkdayjobs.com')
+      return new Response('challenge', { status: 429, headers: { 'cf-mitigated': 'challenge' } });
+    if (u.hostname === 'jobs.tjx.com' && u.pathname === '/robots.txt') return new Response('');
+    if (u.hostname === 'jobs.tjx.com')
+      return new Response(
+        JSON.stringify({
+          totalHits: 1,
+          data: { jobs: [{ jobId: 'R99999', title: 'Retail Associate', city: 'Denver', state: 'Colorado', applyUrl }] },
+        }),
+      );
+    return new Response('', { status: 404 });
+  });
+  await import('../collector/run.mjs?on-demand-fallback');
+  const status = JSON.parse(readFileSync('public/data/status.json', 'utf8'));
+  const jobs = JSON.parse(readFileSync('public/data/jobs.json', 'utf8'));
+  const entry = status.sources.find(s => s.src === 'tjx');
+  assert.equal(entry.problem, undefined);
+  assert.equal(entry.backup, 'careers');
+  assert.equal(entry.confirmed, 1);
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].id, 'tjx-R99999');
+});

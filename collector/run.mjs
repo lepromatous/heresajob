@@ -16,7 +16,7 @@ import { oracle } from './sources/oracle.mjs';
 import { bamboohr } from './sources/bamboohr.mjs';
 import { hospitalJobs } from './sources/hospitals.mjs';
 import { published } from './sources/published.mjs';
-import { alternateFeeds, retained, supplement } from './alternates.mjs';
+import { alternateFeeds, hasAlternate, retained, runAlternate, supplement } from './alternates.mjs';
 import { coloradoCourts, courts } from './sources/courts.mjs';
 import { usajobs } from './sources/usajobs.mjs';
 import { himalayas, jobicy, trim, onlyNew } from './sources/remote.mjs';
@@ -83,8 +83,13 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
     });
   } catch (error) {
     const day = was?.day ?? null;
-    if (backup) {
-      const feeds = await backup;
+    const altEmployer = !backup && was?.attempted !== today ? workdayById.get(src) : null;
+    const onDemand = hasAlternate(altEmployer)
+      ? runAlternate(altEmployer, { oldBy, today, stop, queue: enqueueWaypoint })
+      : null;
+    const fallback = backup ?? onDemand;
+    if (fallback) {
+      const feeds = await fallback;
       const { jobs, confirmed } = supplement(
         oldBy(src),
         day,
@@ -129,7 +134,7 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
         name,
         jobs: jobs.length,
         day,
-        attempted: once || backup ? today : undefined,
+        attempted: once || fallback ? today : undefined,
         problem: String(error.message ?? error),
       });
     console.warn(`! ${name}: ${error.message}`);
@@ -168,6 +173,9 @@ const hospitals = each(
   e => hospitalJobs(e, { stop }),
   () => ({ once: true }),
 );
+let waypointQueue = hospitals;
+const enqueueWaypoint = fn => (waypointQueue = waypointQueue.then(fn));
+const workdayById = new Map((employers.workday ?? []).map(e => [e.id, e]));
 const workday = (employers.workday ?? []).filter(e => {
   const was = last(e.id);
   if (!was?.backup || was.backup === 'Stapply' || was.day !== today) return true;
@@ -175,7 +183,8 @@ const workday = (employers.workday ?? []).filter(e => {
   report.push(was);
   return false;
 });
-for (const [id, result] of alternateFeeds(workday, { hospitals, last, oldBy, today, stop })) alternates.set(id, result);
+for (const [id, result] of alternateFeeds(workday, { hospitals, last, oldBy, today, stop, queue: enqueueWaypoint }))
+  alternates.set(id, result);
 const daily = [
   each(employers.governmentjobs, 'gov', governmentjobs, e => ({ quiet: !e.confirmed }), 0),
   each(employers.greenhouse, 'gh', greenhouse),

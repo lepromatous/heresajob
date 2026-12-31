@@ -111,12 +111,6 @@ export const SITES = [
   },
   { name: 'CommonSpirit', url: exchange('commonspirit-health'), health: true, hospitalWords: true },
   { name: 'Kaiser Permanente', short: 'Kaiser', url: exchange('kaiser-permanente'), health: true, hospitalWords: true },
-  { name: 'Quest Diagnostics', url: 'https://careers.questdiagnostics.com/', kinds: ['care', 'science'] },
-  {
-    name: 'UnitedHealth Group and Optum',
-    url: 'https://careers.unitedhealthgroup.com/location/denver-colorado-united-states-jobs/34088/6252001-5417618-5419384/4',
-    kinds: ['care', 'nursing', 'office'],
-  },
   {
     name: 'Colorado state courts',
     es: 'Tribunales del estado de Colorado',
@@ -126,21 +120,8 @@ export const SITES = [
   { name: 'Built In Colorado', url: 'https://www.builtincolorado.com/jobs/biotech', kinds: ['science'] },
   { name: 'Built In Colorado', url: 'https://www.builtincolorado.com/jobs', kinds: ['tech', 'engineering'] },
   { name: 'King Soopers', url: 'https://www.krogerfamilycareers.com/', kinds: ['retail', 'food', 'warehouse'] },
-  { name: 'McKesson', url: 'https://careers.mckesson.com/en', kinds: ['warehouse', 'driving'] },
-  { name: 'Chipotle', url: 'https://jobs.chipotle.com/', kinds: ['food'] },
-  { name: 'Allied Universal', url: 'https://jobs.aus.com/', kinds: ['safety'] },
   { name: 'Aon', url: 'https://jobs.aon.com/', kinds: ['money', 'office'] },
   { name: 'Vizient', url: 'https://careers.vizientinc.com/careers', kinds: ['money', 'office'] },
-  {
-    name: 'Boeing',
-    url: 'https://jobs.boeing.com/location/aurora-colorado-united-states-jobs/185/6252001-5417618-5412347/4',
-    kinds: ['engineering', 'tech'],
-  },
-  {
-    name: 'L3Harris',
-    url: 'https://careers.l3harris.com/en/location/aurora-colorado-united-states-jobs/4832/6252001-5417618-5412347/4',
-    kinds: ['engineering', 'tech'],
-  },
 ];
 
 // More places to look, listed on the "Help in person" page.
