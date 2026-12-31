@@ -1,6 +1,6 @@
 {
  "day": "2026-12-31",
- "jobs": 9912,
+ "jobs": 10103,
  "sources": [
   {
    "src": "wp-accentcare",
@@ -24,17 +24,17 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 201,
+   "jobs": 217,
    "day": "2026-12-31"
   },
   {
    "src": "agilent",
    "name": "Agilent",
    "jobs": 24,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 22,
-   "screened": 345,
+   "screened": 342,
    "careers": [
     "https://agilent.wd5.myworkdayjobs.com/Agilent_Careers"
    ]
@@ -42,9 +42,8 @@
   {
    "src": "pl-allied",
    "name": "Allied Universal",
-   "jobs": 60,
-   "day": "2026-12-31",
-   "left": 19
+   "jobs": 69,
+   "day": "2026-12-31"
   },
   {
    "src": "gh-altaresourcetechnologiesinc",
@@ -68,10 +67,10 @@
    "src": "atd",
    "name": "American Tire Distributors",
    "jobs": 2,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 2,
-   "screened": 209,
+   "screened": 202,
    "careers": [
     "https://atd.wd1.myworkdayjobs.com/American_Tire_Distributors"
    ]
@@ -168,7 +167,7 @@
    "src": "biotechne",
    "name": "Bio-Techne",
    "jobs": 2,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 2,
    "screened": 85,
@@ -232,7 +231,7 @@
   {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
-   "jobs": 58,
+   "jobs": 59,
    "day": "2026-12-31"
   },
   {
@@ -268,9 +267,8 @@
   {
    "src": "pl-chipotle",
    "name": "Chipotle",
-   "jobs": 71,
-   "day": "2026-12-31",
-   "left": 51
+   "jobs": 97,
+   "day": "2026-12-31"
   },
   {
    "src": "gov-broomfield",
@@ -281,11 +279,11 @@
   {
    "src": "denver",
    "name": "City and County of Denver",
-   "jobs": 72,
-   "day": "2026-12-30",
+   "jobs": 77,
+   "day": "2026-12-31",
    "backup": "Stapply",
-   "confirmed": 72,
-   "screened": 83,
+   "confirmed": 77,
+   "screened": 86,
    "careers": [
     "https://denver.wd1.myworkdayjobs.com/CCD-denver-denvergov-CSC_Jobs-Civil_service_jobs-Police_Jobs-Fire_Jobs",
     "https://denver.wd1.myworkdayjobs.com/CCD-denver-department-of-safety"
@@ -295,10 +293,10 @@
    "src": "aurora",
    "name": "City of Aurora",
    "jobs": 41,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 40,
-   "screened": 41,
+   "screened": 40,
    "careers": [
     "https://auroragov.wd1.myworkdayjobs.com/Careers"
    ]
@@ -306,10 +304,10 @@
   {
    "src": "bouldercity",
    "name": "City of Boulder",
-   "jobs": 8,
-   "day": "2026-12-30",
+   "jobs": 10,
+   "day": "2026-12-31",
    "backup": "Stapply",
-   "confirmed": 8,
+   "confirmed": 10,
    "screened": 10,
    "careers": [
     "https://bouldercolorado.wd1.myworkdayjobs.com/External"
@@ -366,9 +364,9 @@
   {
    "src": "pl-commonspirit",
    "name": "CommonSpirit Health",
-   "jobs": 112,
+   "jobs": 234,
    "day": "2026-12-31",
-   "left": 289
+   "left": 139
   },
   {
    "src": "wp-concentra",
@@ -455,11 +453,11 @@
   {
    "src": "dcsd",
    "name": "Douglas County School District",
-   "jobs": 214,
-   "day": "2026-12-30",
+   "jobs": 216,
+   "day": "2026-12-31",
    "backup": "Stapply",
-   "confirmed": 210,
-   "screened": 217,
+   "confirmed": 214,
+   "screened": 218,
    "careers": [
     "https://dcsd.wd5.myworkdayjobs.com/DCSD"
    ]
@@ -467,8 +465,14 @@
   {
    "src": "dsst",
    "name": "DSST Public Schools",
-   "jobs": 41,
-   "day": "2026-12-31"
+   "jobs": 40,
+   "day": "2026-12-31",
+   "problem": "asks for a person",
+   "careers": [
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/DSST_Careers",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Tutors",
+    "https://dsstpublicschools.wd503.myworkdayjobs.com/Leaders"
+   ]
   },
   {
    "src": "gh-edgewisetherapeutics",
@@ -539,7 +543,7 @@
   {
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
-   "jobs": 395,
+   "jobs": 396,
    "day": "2026-12-31"
   },
   {
@@ -582,10 +586,10 @@
    "src": "gordon",
    "name": "Gordon Food Service",
    "jobs": 10,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 9,
-   "screened": 621,
+   "screened": 624,
    "careers": [
     "https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs"
    ]
@@ -594,10 +598,10 @@
    "src": "guidehouse",
    "name": "Guidehouse",
    "jobs": 17,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 15,
-   "screened": 887,
+   "screened": 855,
    "careers": [
     "https://guidehouse.wd1.myworkdayjobs.com/External"
    ]
@@ -682,9 +686,11 @@
   {
    "src": "jeffco",
    "name": "Jefferson County",
-   "jobs": 19,
-   "day": "2026-12-30",
-   "problem": "asks for a person",
+   "jobs": 17,
+   "day": "2026-12-31",
+   "backup": "Stapply",
+   "confirmed": 17,
+   "screened": 20,
    "careers": [
     "https://jefferson.wd5.myworkdayjobs.com/External"
    ]
@@ -711,10 +717,10 @@
    "src": "kbi",
    "name": "KBI Biopharma",
    "jobs": 20,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 20,
-   "screened": 82,
+   "screened": 84,
    "careers": [
     "https://jsrglobal.wd1.myworkdayjobs.com/KBI_Biopharma"
    ]
@@ -723,10 +729,10 @@
    "src": "keybank",
    "name": "KeyBank",
    "jobs": 33,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 32,
-   "screened": 563,
+   "screened": 568,
    "careers": [
     "https://keybank.wd5.myworkdayjobs.com/External_Career_Site"
    ]
@@ -805,10 +811,10 @@
    "src": "medtronic",
    "name": "Medtronic",
    "jobs": 19,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 19,
-   "screened": 635,
+   "screened": 632,
    "careers": [
     "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers"
    ]
@@ -903,10 +909,10 @@
    "src": "odfl",
    "name": "Old Dominion Freight Line",
    "jobs": 9,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 9,
-   "screened": 158,
+   "screened": 157,
    "careers": [
     "https://odfl.wd1.myworkdayjobs.com/ODFL_Careers"
    ]
@@ -945,10 +951,10 @@
    "src": "pfizer",
    "name": "Pfizer",
    "jobs": 0,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 0,
-   "screened": 555,
+   "screened": 531,
    "careers": [
     "https://pfizer.wd1.myworkdayjobs.com/PfizerCareers"
    ]
@@ -963,10 +969,10 @@
    "src": "plante",
    "name": "Plante Moran",
    "jobs": 57,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
-   "confirmed": 57,
-   "screened": 151,
+   "confirmed": 55,
+   "screened": 148,
    "careers": [
     "https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers"
    ]
@@ -975,7 +981,7 @@
    "src": "prologis",
    "name": "Prologis",
    "jobs": 25,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 25,
    "screened": 87,
@@ -1011,8 +1017,10 @@
    "src": "rtd",
    "name": "Regional Transportation District",
    "jobs": 3,
-   "day": "2026-12-30",
-   "problem": "asks for a person",
+   "day": "2026-12-31",
+   "backup": "Stapply",
+   "confirmed": 2,
+   "screened": 3,
    "careers": [
     "https://rtddenver.wd5.myworkdayjobs.com/Careers"
    ]
@@ -1091,7 +1099,7 @@
    "src": "snc",
    "name": "Sierra Nevada and Sierra Space",
    "jobs": 149,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 146,
    "screened": 345,
@@ -1104,10 +1112,10 @@
    "src": "signet",
    "name": "Signet Jewelers (Kay, Zales, Jared)",
    "jobs": 39,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 39,
-   "screened": 3189,
+   "screened": 3186,
    "careers": [
     "https://signetjewelers.wd1.myworkdayjobs.com/signetjeweleryretailsales",
     "https://signetjewelers.wd1.myworkdayjobs.com/Kay_Jewelers",
@@ -1182,10 +1190,10 @@
    "src": "srs",
    "name": "SRS Distribution",
    "jobs": 9,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 9,
-   "screened": 360,
+   "screened": 365,
    "careers": [
     "https://srsdistribution.wd1.myworkdayjobs.com/SRS",
     "https://srsdistribution.wd1.myworkdayjobs.com/Heritage",
@@ -1202,11 +1210,11 @@
   {
    "src": "stonebridge",
    "name": "Stonebridge hotels",
-   "jobs": 69,
-   "day": "2026-12-30",
+   "jobs": 75,
+   "day": "2026-12-31",
    "backup": "Stapply",
-   "confirmed": 65,
-   "screened": 408,
+   "confirmed": 71,
+   "screened": 419,
    "careers": [
     "https://sbcos.wd1.myworkdayjobs.com/SBCOS2"
    ]
@@ -1226,7 +1234,7 @@
   {
    "src": "sunrise",
    "name": "Sunrise Senior Living",
-   "jobs": 49,
+   "jobs": 50,
    "day": "2026-12-31"
   },
   {
@@ -1303,10 +1311,10 @@
    "src": "travelers",
    "name": "Travelers",
    "jobs": 10,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 10,
-   "screened": 351,
+   "screened": 348,
    "careers": [
     "https://travelers.wd5.myworkdayjobs.com/External"
    ]
@@ -1339,10 +1347,10 @@
    "src": "tyson",
    "name": "Tyson Foods",
    "jobs": 0,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 0,
-   "screened": 734,
+   "screened": 737,
    "careers": [
     "https://tysonfoods.wd5.myworkdayjobs.com/TSN"
    ]
@@ -1350,11 +1358,11 @@
   {
    "src": "uhaul",
    "name": "U-Haul",
-   "jobs": 29,
-   "day": "2026-12-30",
+   "jobs": 30,
+   "day": "2026-12-31",
    "backup": "Stapply",
-   "confirmed": 28,
-   "screened": 2811,
+   "confirmed": 29,
+   "screened": 2820,
    "careers": [
     "https://uhaul.wd1.myworkdayjobs.com/UhaulJobs"
    ]
@@ -1421,11 +1429,11 @@
   {
    "src": "wells",
    "name": "Wells Fargo",
-   "jobs": 15,
-   "day": "2026-12-30",
+   "jobs": 16,
+   "day": "2026-12-31",
    "backup": "Stapply",
    "confirmed": 15,
-   "screened": 1294,
+   "screened": 1240,
    "careers": [
     "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs"
    ]
@@ -1457,9 +1465,9 @@
    "src": "workday",
    "name": "Workday",
    "jobs": 24,
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "backup": "Stapply",
-   "confirmed": 24,
+   "confirmed": 22,
    "screened": 348,
    "careers": [
     "https://workday.wd5.myworkdayjobs.com/Workday",
@@ -1485,6 +1493,6 @@
    "day": "2026-12-31"
   }
  ],
- "boardDay": "2026-12-30",
+ "boardDay": "2026-12-31",
  "archiveAttempt": "2026-12-31"
 }
