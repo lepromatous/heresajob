@@ -9,7 +9,12 @@ import { applicationLink } from './workday.mjs';
 function posting(row, employer, town, state, today) {
   const url = URL.parse(row.apply_url);
   if (!url || url.origin !== 'https://' + employer.host || url.username || url.password) return;
-  const number = employer.waypoint ? row.job_id : url.pathname.match(/^\/jobs\/(\d+)(?:-[^/]*)?\/?$/)?.[1];
+  if (employer.path && !url.pathname.toLowerCase().startsWith(employer.path.toLowerCase())) return;
+  const safeId =
+    typeof row.job_id === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{1,50}$/.test(row.job_id) ? row.job_id : null;
+  const number = employer.waypoint
+    ? row.job_id
+    : (url.pathname.match(/^\/jobs\/(\d+)(?:-[^/]*)?\/?$/)?.[1] ?? (employer.byState ? safeId : null));
   if (!number || !town) return;
   if (employer.waypoint) {
     if (!applicationLink(row.apply_url, employer, number)) return;
@@ -53,11 +58,12 @@ export async function hospitalJobs(employer, {
 } = {}) {
   const jobs = new Map();
   let next = 0;
-  // Smaller partner feeds can be checked statewide in a handful of requests. Match each city
+  // Smaller systems and partner feeds can be checked statewide in a handful of requests. Match each city
   // exactly and retain unconfirmed postings separately, since a partner may list only some roles.
-  const queries = employer.waypoint
-    ? [...new Set(towns.map(stateOf))].map(state => ({ state }))
-    : towns.map(city => ({ city, state: stateOf(city) }));
+  const queries =
+    employer.waypoint || employer.byState
+      ? [...new Set(towns.map(stateOf))].map(state => ({ state }))
+      : towns.map(city => ({ city, state: stateOf(city) }));
   const names = new Map(towns.map(name => [name.toLowerCase(), name]));
   for (const area of queries) {
     const { city, state } = area;
@@ -85,11 +91,12 @@ export async function hospitalJobs(employer, {
         total = page.total;
         for (const row of page.jobs) {
           const at = city ?? names.get(row.city?.trim().toLowerCase());
-          if (employer.waypoint && row.hospital_system === employer.waypoint) ids.add(row.job_id);
+          if (!city && row.hospital_system === (employer.waypoint ?? employer.system))
+            ids.add(row.job_id ?? row.apply_url);
           if (!at || stateOf(at) !== state) continue;
           const job = posting(row, employer, at, state, today);
           if (!job) continue;
-          if (!employer.waypoint) ids.add(job.id);
+          if (city) ids.add(job.id);
           jobs.set(job.id, job);
         }
         offset = page.next_offset;

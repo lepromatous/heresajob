@@ -169,3 +169,46 @@ test('follows a list of lists', async () => {
   });
   a.deepEqual(await addresses(`${site}/a.xml`, ask), [`${site}/job/denver/x/12345`]);
 });
+
+test('phenom search reads non-Workday employer boards and links to employer job pages', async () => {
+  const root = 'https://jobs.example.org';
+  const search = `${root}/global/en/`;
+  const row = (jobId, city, state, extra = {}) => ({
+    jobId,
+    title: 'Machinist IV',
+    city,
+    state,
+    type: 'Full-Time',
+    postedDate: '2026-12-29T19:05:19.983+0000',
+    descriptionTeaser: 'Prototype shop role',
+    ...extra,
+  });
+  const html = JSON.stringify({
+    totalHits: 3,
+    data: {
+      jobs: [
+        row('130560BR', 'Boulder', 'Colorado'),
+        row('134447BR', 'Albuquerque', 'New Mexico', {
+          multi_location_array: [{ location: 'Broomfield, Colorado, United States' }],
+        }),
+        row('bad/id', 'Denver', 'Colorado'),
+      ],
+    },
+  });
+  const { ask } = web({
+    [`${root}/robots.txt`]: 'User-agent: *\nDisallow: */apply',
+    [`${search}search-results?keywords=Colorado`]: `<script>{"totalHits":3,"data":{"jobs":${JSON.stringify(JSON.parse(html).data.jobs)}}}</script>`,
+  });
+  const jobs = await published(
+    { key: 'bae', name: 'BAE Systems', search, format: 'phenom', field: 'space' },
+    [],
+    { ask, wait: 0 },
+  );
+  a.deepEqual(
+    jobs.map(j => [j.id, j.src, j.town, j.url, j.field]),
+    [
+      ['pl-bae-130560BR', 'pl-bae', 'Boulder', `${search}job/130560BR`, 'space'],
+      ['pl-bae-134447BR', 'pl-bae', 'Broomfield', `${search}job/134447BR`, 'space'],
+    ],
+  );
+});

@@ -139,18 +139,32 @@ if (employers) {
       `employers.json: ${e.name ?? e.id ?? 'one entry'} needs an id, a name and a host.`,
     );
 }
-for (const e of employers?.waypoint ?? [])
+for (const e of employers?.waypoint ?? []) {
   say(
     e.key && e.name && e.system && /^[a-z0-9.-]+$/i.test(e.host ?? ''),
     wrong,
     `employers.json: "${e.name ?? e.key ?? 'one entry'}" needs a key, a name, a Waypoint system and a careers host.`,
   );
-for (const e of employers?.published ?? [])
+  if (e.path !== undefined)
+    say(
+      typeof e.path === 'string' && e.path.startsWith('/'),
+      wrong,
+      `employers.json: "${e.name ?? e.key ?? 'one entry'}" path has to start with /.`,
+    );
+}
+for (const e of employers?.published ?? []) {
   say(
     e.key && e.name && isLink(e.list ?? e.search),
     wrong,
     `employers.json: ${e.name ?? e.key ?? 'one entry'} needs a key, a name and its list's https:// address.`,
   );
+  if (e.format !== undefined)
+    say(
+      ['campus', 'google', 'phenom'].includes(e.format) && isLink(e.search),
+      wrong,
+      `employers.json: ${e.name ?? e.key ?? 'one entry'} format "${e.format}" has to be campus, google or phenom with a search https:// address.`,
+    );
+}
 for (const job of local ?? []) {
   say(
     job.id && job.emp && job.title && isLink(job.url),

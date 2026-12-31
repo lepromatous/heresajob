@@ -90,6 +90,18 @@ test('a new community from nothing: setup writes files that pass the check, on b
   const broken = run('tools/check.mjs');
   assert.equal(broken.status, 1);
   assert.match(broken.stdout, /employers\.json can't be read/);
+  // Invalid waypoint path or published format is caught by check.mjs.
+  writeFileSync(
+    join(dir, 'public/community/employers.json'),
+    JSON.stringify({
+      waypoint: [{ key: 'bch', name: 'BCH', system: 'BCH', host: 'pm.healthcaresource.com', path: 'cs/bch' }],
+      published: [{ key: 'bae', name: 'BAE', list: 'https://jobs.example.com/sitemap.xml', format: 'unknown' }],
+    }),
+  );
+  const badConfig = run('tools/check.mjs');
+  assert.equal(badConfig.status, 1);
+  assert.match(badConfig.stdout, /path has to start with \//);
+  assert.match(badConfig.stdout, /has to be campus, google or phenom/);
 });
 
 test('a copy of the live site becomes a clean start: no Denver jobs, addresses or timers left on', () => {

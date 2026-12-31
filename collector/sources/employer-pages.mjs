@@ -52,7 +52,13 @@ function arrayAt(html, start) {
 }
 
 function localJob(row, employer) {
-  const url = applicationLink(row.applyUrl, employer, row.jobId);
+  const id = String(row.jobId ?? '').trim();
+  const base = employer.careers ?? employer.search;
+  const url = employer.host
+    ? applicationLink(row.applyUrl, employer, id)
+    : /^[A-Za-z0-9][A-Za-z0-9_-]{1,50}$/.test(id) && base
+      ? new URL('job/' + encodeURIComponent(id), base).href
+      : null;
   const title = tidy(row.title ?? '');
   if (!url || !title) return;
   let town = localTown(row.city, row.state);
@@ -65,8 +71,9 @@ function localJob(row, employer) {
       town = localTown(parts[i - 1], parts[i].replace(/\s+\d{5}.*$/, ''));
   }
   if (!town) return;
+  const src = employer.id ?? 'pl-' + employer.key;
   const { plain, ...facts } = read({ title, given: row.type, html: row.descriptionTeaser ?? '' });
-  return shape({ ...facts, id: employer.id + '-' + row.jobId, src: employer.id, emp: employer.name,
+  return shape({ ...facts, id: src + '-' + id, src, emp: employer.name,
     title, url, town, loc: town + ', ' + stateOf(town), field: employer.field ?? null,
     posted: row.postedDate?.match(/^\d{4}-\d\d-\d\d/)?.[0] ?? null, full: false });
 }

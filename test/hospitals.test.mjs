@@ -180,3 +180,42 @@ test('named hospital searches keep their employer, role and town even without a 
   assert.match(hospitalLine(), /companies\/hca-healthcare\/jobs\/\?q=&amp;location=Boulder%2C%20CO/);
   assert.doesNotMatch(hospitalLine(), /uchealth/);
 });
+
+test('statewide Waypoint systems validate host, optional path prefix, safe job_id, and local metro towns', async () => {
+  const bch = employers.find(e => e.key === 'bch');
+  assert.ok(bch?.byState && bch?.path);
+  const calls = [];
+  const make = (id, city, apply_url, extra = {}) => ({
+    hospital_system: bch.system,
+    hospital_name: 'Foothills Hospital',
+    state: 'CO',
+    city,
+    job_id: id,
+    job_type: 'Full time',
+    title: 'Registered Nurse',
+    apply_url,
+    ...extra,
+  });
+  const jobs = await hospitalJobs(bch, {
+    towns: ['Boulder', 'Denver'],
+    wait: 0,
+    ask: async url => {
+      calls.push(url);
+      const u = new URL(url);
+      assert.equal(u.searchParams.get('city'), null);
+      assert.equal(u.searchParams.get('state'), 'CO');
+      return page([
+        make('33557', 'Boulder', 'https://pm.healthcaresource.com/cs/bch?utm_source=waypoint.jobs#/job/12763'),
+        make('20470', 'Denver', 'https://pm.healthcaresource.com/cs/national?utm_source=waypoint.jobs#/job/8359'),
+        make('99999', 'Pueblo', 'https://pm.healthcaresource.com/cs/bch?utm_source=waypoint.jobs#/job/99999'),
+        make('../bad', 'Boulder', 'https://pm.healthcaresource.com/cs/bch?utm_source=waypoint.jobs#/job/1'),
+        make('33558', 'Boulder', 'https://evil.example/cs/bch#/job/2'),
+      ]);
+    },
+  });
+  assert.equal(calls.length, 1);
+  assert.deepEqual(
+    jobs.map(j => [j.id, j.town, j.url]),
+    [['wp-bch-33557', 'Boulder', 'https://pm.healthcaresource.com/cs/bch?utm_source=waypoint.jobs#/job/12763']],
+  );
+});
