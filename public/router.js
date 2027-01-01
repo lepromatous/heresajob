@@ -1,7 +1,8 @@
 // Decides which page to show from the part of the address after #, and draws the parts around it.
 import { picked } from './cards.js';
 import settings from './community/settings.js';
-import { byId, esc, formatDate, grow, number, openFolds, t } from './format.js';
+import { SITES, siteHref } from './community/sites.js';
+import { byId, esc, formatDate, grow, langIndex, number, openFolds, t } from './format.js';
 import { isPeopleScreen, peopleScreen } from './people/pages.js';
 import { leavePeople, peopleOpen, waitingCount } from './people/state.js';
 import { homeScreen, matches } from './screens/home.js';
@@ -63,6 +64,19 @@ export function drawFrame(v) {
     )
     .join('');
   drawSaveStatus();
+  const cityBar = byId('cities-bar');
+  if (cityBar) {
+    if (SITES.length > 1) {
+      cityBar.hidden = false;
+      cityBar.setAttribute('aria-label', t('loc_cities'));
+      const q = app.screen === 'jobs' ? app.filters.q : '';
+      const i = langIndex();
+      cityBar.innerHTML = `<div class="wrap cities-in">${SITES.map(
+        s =>
+          /* HTML */ `<a href="${esc(siteHref(s, { query: q }))}"${s.id === app.site.id ? ' aria-current="page"' : ''}>${esc(s.short[i])}</a>`,
+      ).join('')}</div>`;
+    } else cityBar.hidden = true;
+  }
   listBar(v);
   const got = v === 'home' && app.jobs.length && hasResume() ? matches().list.length : 0;
   byId('hero').hidden = !['home', 'jobs'].includes(v);
@@ -81,6 +95,17 @@ export function drawFrame(v) {
   byId('foot').innerHTML = /* HTML */ `<div class="wrap">
     <p><b>${esc(t('nosave'))}</b></p>
     <p>${esc(t('about2'))}</p>
+    ${
+      SITES.length > 1
+        ? /* HTML */ `<p class="links cities-foot" aria-label="${esc(t('loc_cities'))}">
+            <span>${esc(t('loc_cities'))}:</span>
+            ${SITES.map(
+              s =>
+                /* HTML */ `<a href="${esc(siteHref(s))}"${s.id === app.site.id ? ' aria-current="page"' : ''}>${esc(s.short[langIndex()])}</a>`,
+            ).join('')}
+          </p>`
+        : ''
+    }
     <p class="links">
       ${[
         ['applying', 'n_applying'],

@@ -15,6 +15,7 @@ import { ashby } from './sources/ashby.mjs';
 import { oracle } from './sources/oracle.mjs';
 import { bamboohr } from './sources/bamboohr.mjs';
 import { hospitalJobs } from './sources/hospitals.mjs';
+import { pageup } from './sources/pageup.mjs';
 import { published } from './sources/published.mjs';
 import { alternateFeeds, hasAlternate, retained, runAlternate, supplement } from './alternates.mjs';
 import { coloradoCourts, courts } from './sources/courts.mjs';
@@ -22,7 +23,7 @@ import { usajobs } from './sources/usajobs.mjs';
 import { himalayas, jobicy, trim, onlyNew } from './sources/remote.mjs';
 
 // Eight short runs a day fit in GitHub's free minutes, and give a busy site time to recover.
-const MINUTES = 5;
+const MINUTES = 6;
 const MOST_REMOTE = 1000;
 
 const load = (file, otherwise) =>
@@ -86,7 +87,15 @@ async function step(src, name, read, { again = false, once = false, quiet = fals
     const altEmployer = !backup && was?.attempted !== today ? workdayById.get(src) : null;
     const onDemand = hasAlternate(altEmployer)
       ? runAlternate(altEmployer, { oldBy, today, stop, queue: enqueueWaypoint })
-      : null;
+      : !backup && src === 'courts' && employers.federalCourts?.colorado && was?.attempted !== today
+        ? coloradoCourts(oldBy('courts')).then(
+            jobs => [{ name: 'Colorado courts', jobs }],
+            err => {
+              console.warn('Colorado courts', err.message);
+              return [];
+            },
+          )
+        : null;
     const fallback = backup ?? onDemand;
     if (fallback) {
       const feeds = await fallback;
@@ -191,6 +200,7 @@ const daily = [
   each(employers.lever, 'lv', lever),
   each(employers.ashby, 'ab', ashby),
   each(employers.bamboohr, 'bb', (e, old) => bamboohr(e, old, { stop })),
+  each(employers.pageup, 'pu', e => pageup(e), () => ({ keepName: true }), 500),
   hospitals,
   // Each of these is a different company's website, so they can be read side by side.
   ...(employers.published ?? []).map(e =>

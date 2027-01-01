@@ -7,15 +7,27 @@
     {"key": "northglenn", "name": "City of Northglenn", "town": "Northglenn", "confirmed": true},
     {"key": "brightonco", "name": "City of Brighton", "town": "Brighton", "confirmed": true},
     {"key": "centennial", "name": "City of Centennial", "town": "Centennial", "confirmed": true},
-    {"key": "boulder", "name": "Boulder County", "town": "Boulder", "confirmed": true}
+    {"key": "boulder", "name": "Boulder County", "town": "Boulder", "confirmed": true},
+    {"key": "colarimerco", "name": "Larimer County", "town": "Fort Collins", "confirmed": true},
+    {"key": "cosprings", "name": "City of Colorado Springs", "town": "Colorado Springs", "confirmed": true},
+    {"key": "elpasocountyco", "name": "El Paso County", "town": "Colorado Springs", "confirmed": true},
+    {"key": "pueblo", "name": "City of Pueblo", "town": "Pueblo", "confirmed": true},
+    {"key": "pueblohealth", "name": "Pueblo Department of Public Health & Environment", "town": "Pueblo", "confirmed": true}
   ],
-  "usajobs": {"place": "Denver, Colorado", "miles": 35},
+  "usajobs": {"place": "Colorado", "statewide": true},
   "federalCourts": {"colorado": true},
   "bamboohr": [
     {"key": "coloradolegalservices", "name": "Colorado Legal Services", "town": "Denver", "field": "legal"}
   ],
+  "pageup": [
+    {"key": "cccs", "id": "1234", "name": "Colorado Community College System", "byLayer": true},
+    {"key": "coloradocollege", "id": "1179", "name": "Colorado College", "town": "Colorado Springs"}
+  ],
   "workday": [
     {"id": "bouldercity", "name": "City of Boulder", "host": "bouldercolorado.wd1.myworkdayjobs.com", "sites": ["External"], "town": "Boulder"},
+    {"id": "csufortcollins", "name": "Colorado State University", "host": "csusystem.wd12.myworkdayjobs.com", "sites": ["fortcollins_careers"], "town": "Fort Collins"},
+    {"id": "csupueblo", "name": "Colorado State University Pueblo", "host": "csusystem.wd12.myworkdayjobs.com", "sites": ["pueblo_careers"], "town": "Pueblo"},
+    {"id": "banner", "name": "Banner Health", "host": "bannerhealth.wd108.myworkdayjobs.com", "sites": ["Careers"], "many": true, "waypoint": "Banner Health"},
     {"id": "wholefoods", "name": "Whole Foods Market", "host": "wholefoods.wd5.myworkdayjobs.com", "sites": ["wholefoods"], "many": true, "stores": "https://careers.wholefoods.com"},
     {"id": "tjx", "name": "TJX (T.J. Maxx, Marshalls, HomeGoods)", "host": "tjx.wd1.myworkdayjobs.com", "sites": ["TJX_EXTERNAL"], "many": true, "careers": "https://jobs.tjx.com/global/en/"},
     {"id": "shakeshack", "name": "Shake Shack", "host": "shakeshack.wd5.myworkdayjobs.com", "sites": ["external"], "many": true, "stores": "https://careers.shakeshack.com"},
@@ -57,7 +69,6 @@
     {"id": "cvs", "name": "CVS Health", "host": "cvshealth.wd1.myworkdayjobs.com", "sites": ["CVS_Health_Careers"], "many": true, "waypoint": "CVS Health", "careers": "https://jobs.cvshealth.com/us/en/"},
     {"id": "davita", "name": "DaVita", "host": "davita.wd1.myworkdayjobs.com", "sites": ["DKC_External"], "many": true, "waypoint": "DaVita", "careers": "https://careers.davita.com/"},
     {"id": "namaste", "name": "Namaste Home Health and Hospice", "host": "pennant.wd1.myworkdayjobs.com", "sites": ["Namaste-HealthCareerSite"], "many": true, "waypoint": "The Pennant Group"},
-    {"id": "dsst", "name": "DSST Public Schools", "host": "dsstpublicschools.wd503.myworkdayjobs.com", "sites": ["DSST_Careers", "Tutors", "Leaders"], "town": "Denver"},
     {"id": "stonebridge", "name": "Stonebridge hotels", "host": "sbcos.wd1.myworkdayjobs.com", "sites": ["SBCOS2"], "many": true},
     {"id": "prologis", "name": "Prologis", "host": "prologis.wd5.myworkdayjobs.com", "sites": ["Prologis_External_Careers"], "many": true, "multi": true},
     {"id": "plante", "name": "Plante Moran", "host": "plantemoran.wd1.myworkdayjobs.com", "sites": ["pmexternalcareers"], "many": true, "multi": true},
@@ -86,10 +97,14 @@
   "oracle": [
     {"id": "or-dps", "name": "Denver Public Schools", "host": "esgj.fa.us2.oraclecloud.com", "site": "CX_1001", "page": "https://dpsjobboard.dpsk12.org/en/sites/CX_1001", "schools": true, "notBuildings": "^(FM|CS) - |denver public"},
     {"id": "or-aps", "name": "Aurora Public Schools", "host": "fa-epop-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1", "schools": true},
+    {"id": "or-greeley", "name": "City of Greeley", "host": "elvp.fa.us2.oraclecloud.com", "site": "CX_1", "town": "Greeley"},
     {"id": "or-brookdale", "name": "Brookdale Senior Living", "host": "ibmwjb.fa.ocs.oraclecloud.com", "site": "CX_1", "where": 300000009044006},
     {"id": "or-mortenson", "name": "Mortenson", "host": "fa-esgu-saasfaprod1.fa.ocs.oraclecloud.com", "site": "CX_1", "where": 300000005237006}
   ],
   "greenhouse": [
+    {"key": "elevationscreditunion", "name": "Elevations Credit Union"},
+    {"key": "bluestaq", "name": "Bluestaq", "field": "space"},
+    {"key": "oraurpt", "name": "ORAU"},
     {"key": "tpcengineeringholdingsllc", "name": "Trexon"},
     {"key": "lush", "name": "Lush Handmade Cosmetics"},
     {"key": "altaresourcetechnologiesinc", "name": "Alta Resource Technologies"},
@@ -174,9 +189,10 @@
     {"key": "xero", "name": "Xero", "field": "tech"}
   ],
   "waypoint": [
-    {"key": "hca", "name": "HCA Healthcare (HealthONE)", "system": "HCA Healthcare", "host": "careers.hcahealthcare.com"},
-    {"key": "uchealth", "name": "UCHealth", "system": "UCHealth", "host": "careers.uchealth.org"},
+    {"key": "hca", "name": "HCA Healthcare (HealthONE)", "system": "HCA Healthcare", "host": "careers.hcahealthcare.com", "byState": true},
+    {"key": "uchealth", "name": "UCHealth", "system": "UCHealth", "host": "careers.uchealth.org", "cities": ["Aurora", "Boulder", "Broomfield", "Castle Rock", "Colorado Springs", "Denver", "Estes Park", "Fort Collins", "Greeley", "Highlands Ranch", "Lafayette", "Lakewood", "Littleton", "Lone Tree", "Longmont", "Loveland", "Pueblo", "Woodland Park"]},
     {"key": "childrens", "name": "Children’s Hospital Colorado", "system": "Children's Hospital Colorado", "host": "erecruit4.childrenscolorado.org", "byState": true},
+    {"key": "ernest", "name": "Ernest Health", "system": "Ernest Health", "host": "www.ernesthealthcareers.com", "path": "/careers-home/jobs", "byState": true},
     {"key": "lifecare", "name": "Life Care Centers of America", "system": "Life Care Centers of America", "host": "lifecarecareers.hcshiring.com", "byState": true},
     {"key": "bch", "name": "Boulder Community Health", "system": "Boulder Community Health", "host": "pm.healthcaresource.com", "path": "/cs/bch", "byState": true},
     {"key": "nationaljewish", "name": "National Jewish Health", "system": "National Jewish Health", "host": "pm.healthcaresource.com", "path": "/cs/national", "byState": true},
@@ -192,6 +208,9 @@
   "published": [
     {"key": "cuboulder", "name": "University of Colorado Boulder", "search": "https://jobs.colorado.edu/jobs/SearchJobs", "format": "campus", "town": "Boulder", "once": true},
     {"key": "google", "name": "Google", "search": "https://www.google.com/about/careers/applications/jobs/results/?location=Boulder%2C%20CO%2C%20USA", "format": "google", "town": "Boulder", "once": true},
+    {"key": "amentum", "name": "Amentum", "list": "https://www.amentumcareers.com/sitemap.xml", "field": "space"},
+    {"key": "hpe", "name": "Hewlett Packard Enterprise", "search": "https://careers.hpe.com/us/en/", "format": "phenom", "field": "tech"},
+    {"key": "danaher", "name": "Danaher", "search": "https://jobs.danaher.com/global/en/", "format": "phenom", "field": "bio"},
     {"key": "ball", "name": "Ball", "list": "https://jobs.ball.com/sitemap.xml"},
     {"key": "comcast", "name": "Comcast", "list": "https://jobs.comcast.com/sitemap.xml"},
     {"key": "spectrum", "name": "Spectrum", "list": "https://jobs.spectrum.com/sitemap.xml"},

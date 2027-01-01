@@ -58,7 +58,7 @@ test('Workday searches Boulder independently of the Denver and state result limi
       return { jobPostings: searchText === 'Boulder' ? [row] : [] };
     },
   });
-  assert.deepEqual(terms, ['Denver', 'Colorado', 'Boulder']);
+  assert.deepEqual(terms, ['Denver', 'Colorado', 'Boulder', 'Fort Collins', 'Colorado Springs', 'Pueblo']);
   assert.equal(plan.found, 1);
   assert.equal([...plan.todo.values()][0].at, 'Boulder');
 });
@@ -71,26 +71,28 @@ test('city shortcuts and typed searches match the same jobs in both languages', 
   const { browseSection } = await import('../public/screens/home.js');
   const { T } = await import('../public/words.js');
   const { shape } = await import('../collector/job.mjs');
-  app.jobs = ['Denver', 'Boulder', 'Longmont', 'Niwot'].map(town =>
+  app.jobs = ['Denver', 'Aurora', 'Lakewood', 'Boulder', 'Longmont', 'Niwot'].map(town =>
     shape({ id: town, emp: 'Boulder County', title: 'Bus Driver', town, loc: town + ', CO' }),
   );
   for (const lang of ['en', 'es']) {
     app.saved.lang = lang;
     const home = browseSection();
-    assert.ok(home.includes(T.kinds[lang === 'en' ? 0 : 1]));
-    for (const place of ['Denver', 'Boulder', 'Longmont']) {
+    assert.ok(home.includes(T.kinds[lang === 'en' ? 0 : 1].replace(/&/g, '&amp;')));
+    for (const place of ['Denver', 'Aurora', 'Lakewood', 'Boulder']) {
       assert.ok(home.includes('data-go="town:' + place + '"'));
       app.filters.q = place;
+      app.filters.dist = '';
       assert.deepEqual(filterJobs().top.map(j => j.town), [place]);
       assert.ok(otherSites(true).includes('location=' + place + '%2C%20CO'));
     }
+    app.filters.q = 'Longmont';
     assert.match(otherSites(true), /St\. Vrain Valley Schools/);
     assert.doesNotMatch(otherSites(true), /Downtown Boulder/);
     app.filters.q = 'boulder';
     assert.match(otherSites(true), /Downtown Boulder/);
   }
-  assert.match(T.title[0], /Denver\/Boulder Area Jobs/);
-  assert.match(T.title[1], /Denver y Boulder/);
+  assert.match(T.title[0], /Denver & Front Range Jobs/);
+  assert.match(T.title[1], /Denver y el Front Range/);
 });
 
 test('outlying towns match locally without pulling in other states', async () => {

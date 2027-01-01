@@ -1,12 +1,14 @@
 // The front page, and the jobs that fit someone's resume.
 import { jobCards, kindNames, whereSwitch } from '../cards.js';
+import { SITES, REGIONS } from '../community/sites.js';
+import settings from '../community/settings.js';
 import { copyStrip } from '../copy.js';
+import { corridorMap, regionCounts } from '../corridor-map.js';
 import { inKind, inUse, narrow, order } from '../filters.js';
 import { fit, know } from '../fit.js';
-import { esc, formatDate, number, section, t } from '../format.js';
-import { remote } from '../places.js';
-import settings from '../community/settings.js';
-import { gap } from '../score.js';
+import { esc, formatDate, langIndex, number, section, t } from '../format.js';
+import { TOWNS, remote } from '../places.js';
+import { gap, miles } from '../score.js';
 import { filterBox, howMany, sortNow, toolRow } from './filter-tools.js';
 import { hasResume, resumeCard } from './resume.js';
 import { HEALTH_KINDS, hospitalLine } from './search.js';
@@ -19,7 +21,7 @@ export const matches = () => {
   return (app.matchCache = {
     k,
     list: fit(app.jobs, k, app.today, {
-      town: app.saved.town || app.saved.me.town,
+      town: app.saved.town || app.saved.me.town || app.site.city,
       inKind,
       done: j => {
         const x = app.saved.jobs[j.id];
@@ -77,18 +79,63 @@ export function matchesSection() {
   </section>`;
 }
 
+const localCount = () => {
+  const center = TOWNS[app.site?.city];
+  const r = app.site?.defaultRadius ?? 25;
+  if (!center) return app.jobs.length;
+  return app.jobs.filter(j => !remote(j) && TOWNS[j.town] && miles(center, TOWNS[j.town]) <= r).length;
+};
+
 export const browseSection = () => {
   const c = kindNames()
     .map(k => [k, app.jobs.filter(j => inKind(j, k)).length])
     .filter(x => x[1]);
-  const towns = (settings.townShortcuts ?? []).map(name => [name, app.jobs.filter(j => j.town === name).length]);
+  const shortcuts = app.site?.townShortcuts?.length ? app.site.townShortcuts : (settings.townShortcuts ?? []);
+  const towns = shortcuts.map(name => [name, app.jobs.filter(j => j.town === name).length]);
   const top = app.allKinds ? c : c.slice(0, 10);
   const a = (go, w, x) =>
     /* HTML */ `<a href="#jobs" data-a="go" data-go="${esc(go)}">${esc(w)} <i>${number(x)}</i></a>`;
+  const multi = SITES.length > 1 && REGIONS.length > 0;
+  const counts = multi ? regionCounts(app.jobs) : null;
+  const i = langIndex();
+  const mapBlock = multi
+    ? /* HTML */ `<div class="home-corridor">
+        <div class="locbar-top">
+          <span class="loc-anchor"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22s-7-7-7-12a7 7 0 1 1 14 0c0 5-7 12-7 12z" />
+              <circle cx="12" cy="10" r="2.5" /></svg
+            ><b>${esc(t('loc_around', { n: app.site.defaultRadius ?? 25, p: app.site.city }))}</b></span
+          >
+          <a class="chip nearby-btn" href="#jobs" data-a="go" data-go="all">${esc(t('loc_allJobs'))} <i>${number(app.jobs.length)}</i></a>
+          <button
+            class="chip map-toggle"
+            data-a="maptoggle"
+            aria-expanded="${!!app.mapOpen}"
+            aria-controls="corridor-map"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zm6-2v14m6-12v14" /></svg
+            >${esc(t(app.mapOpen ? 'loc_mapHide' : 'loc_map'))}
+          </button>
+        </div>
+        ${corridorMap({
+          jobs: app.jobs,
+          activeRegion: '',
+          anchorRegion: app.site.region,
+          dist: String(app.site.defaultRadius ?? 25),
+          expanded: app.mapOpen,
+        })}
+        <div class="regchips">
+          ${REGIONS.map(r => a('region:' + r.id, i ? r.es : r.en, counts[r.id] ?? 0)).join('')}
+        </div>
+      </div>`
+    : '';
   return section(
     /* HTML */ `<h2>${esc(t('kinds'))}</h2>
+      ${mapBlock}
       <div class="kinds">
-        ${a('all', t('all'), app.jobs.length)}${a('home', t('fw_home'), app.jobs.filter(remote).length)}${towns.map(([name, n]) => a('town:' + name, name, n)).join('')}${top.map(([k, x]) => a('k:' + k, t('k_' + k), x)).join('')}<button
+        ${multi ? a('local', t('loc_around', { n: app.site.defaultRadius ?? 25, city: app.site.city }), localCount()) : ''}${a('all', multi ? t('loc_all') : t('all'), app.jobs.length)}${a('home', t('fw_home'), app.jobs.filter(remote).length)}${towns.map(([name, n]) => a('town:' + name, name, n)).join('')}${top.map(([k, x]) => a('k:' + k, t('k_' + k), x)).join('')}<button
           class="chip more"
           data-a="kinds"
           aria-expanded="${app.allKinds}"

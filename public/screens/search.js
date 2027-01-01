@@ -7,7 +7,7 @@ import { ask, search } from '../find.js';
 import { esc, langIndex, number, openFolds, outLink, section, t } from '../format.js';
 import { helpersForSearch } from '../people/listings.js';
 import { cityState, town, TOWNS } from '../places.js';
-import { filterBox, howMany, sortNow, toolRow } from './filter-tools.js';
+import { filterBox, howMany, locationStrip, sortNow, toolRow } from './filter-tools.js';
 import { app } from '../state.js';
 import { T } from '../words.js';
 
@@ -232,8 +232,10 @@ export function searchScreen() {
   const [all, near, home] = ['', 'near', 'home'].map(x => f.count('where', x));
   const title = q.trim() ? `“${q.trim()}”` : kind ? t('k_' + kind) : t(where === 'home' ? 're_T' : 'all');
   const shown = f.top.length + f.also.length || f.close.length;
+  const baseJobs = searched().list.length ? searched().list.map(x => x.j) : app.jobs;
   return section(
     /* HTML */ `<h2>${esc(title)}</h2>
+      ${locationStrip(app.filters, baseJobs)}
       ${(near && home) || where ? whereSwitch(where || 'all', all, near, home) : ''}
       ${searched().list.length || f.close.length || inUse(app.filters).length ? toolRow(app.filters) : ''}
       ${app.filters.open ? filterBox(app.filters, f, shown) : ''}

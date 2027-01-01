@@ -23,7 +23,9 @@ function collect(e, towns, answer) {
     const { system, state, city, offset, limit } = Object.fromEntries(u.searchParams);
     assert.equal(system, e.system);
     assert.equal(state, 'CO');
-    return answer(city, +offset, +limit);
+    if (city) return answer(city, +offset, +limit);
+    const merged = towns.flatMap(t => JSON.parse(answer(t, +offset, +limit)).jobs);
+    return page(merged);
   } });
 }
 
@@ -113,14 +115,14 @@ test('a failed hospital refresh leaves yesterday’s jobs in place and waits unt
     const { system, city } = Object.fromEntries(new URL(url).searchParams);
     if (system === hca.system && blocked) return new Response('Forbidden', { status: 403 });
     const e = system === uc.system ? uc : hca;
-    return new Response(page(city === 'Denver' ? [row(e, 111, city)] : []));
+    return new Response(page(city === 'Denver' || (!city && e === hca) ? [row(e, 111, 'Denver')] : []));
   });
   // Skip the collector's network pauses in this offline test.
   t.mock.method(globalThis, 'setTimeout', fn => queueMicrotask(fn));
   await import('../collector/run.mjs?first');
   assert.equal(load('jobs').length, 2);
   const calls = requests.length;
-  assert.ok(calls > 2);
+  assert.equal(calls, uc.cities.length + 1);
   await import('../collector/run.mjs?cached');
   assert.equal(requests.length, calls);
   const status = load('status');
@@ -132,9 +134,9 @@ test('a failed hospital refresh leaves yesterday’s jobs in place and waits unt
   const failure = load('status').sources.find(s => s.src === 'wp-hca');
   assert.match(failure.problem, /403/);
   assert.equal(failure.day, yesterday);
-  assert.equal(requests.length, calls + calls / 2 + 1);
+  assert.equal(requests.length, calls + uc.cities.length + 1);
   await import('../collector/run.mjs?later');
-  assert.equal(requests.length, calls + calls / 2 + 1);
+  assert.equal(requests.length, calls + uc.cities.length + 1);
   assert.equal(load('jobs').length, 2);
   assert.equal(load('status').sources.find(s => s.src === 'wp-hca').problem, failure.problem);
 });

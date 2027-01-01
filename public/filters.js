@@ -1,4 +1,5 @@
 // Narrows and orders a list of search results. Nothing here touches the page, so test/filters.test.mjs can check it.
+import { regionOfTown } from './community/sites.js';
 import { HOME, TOWNS, remote } from './places.js';
 import { gap, hourly, miles } from './score.js';
 
@@ -13,6 +14,7 @@ const HOURS = { full: ['full'], part: ['part', 'oncall'], temp: ['temp'] };
 // Each filter: does this job pass when the person chose `value`? A job that doesn't say never passes.
 const TESTS = {
   where: (job, value) => remote(job) === (value === 'home'),
+  region: (job, value) => !remote(job) && regionOfTown(job.town) === value,
   kind: inKind,
   emp: (job, value) => job.emp === value,
   dist: (job, value, { town }) =>
@@ -69,6 +71,13 @@ export function dateJobs(jobs) {
   for (const job of jobs) if (!job.posted && job.first > began[job.src]) job.since = job.first;
 }
 
+const nearBand = (job, town) => {
+  if (!town || !TOWNS[town]) return 0;
+  if (!TOWNS[job.town]) return 2;
+  const d = miles(TOWNS[town], TOWNS[job.town]);
+  return d <= 25 ? 0 : d <= 55 ? 1 : 2;
+};
+
 /**
  * Puts results in order. In "best" and "mix", equally good results take turns by employer, so one with hundreds of
  * jobs, or one that doesn't give dates, neither fills the first page nor disappears behind the others.
@@ -76,7 +85,12 @@ export function dateJobs(jobs) {
 export function arrange(jobs, sort, options = {}) {
   const list = [...jobs].sort(order(sort, options));
   if (sort !== 'best' && sort !== 'mix') return list;
-  const score = sort === 'best' ? (options.score ?? (() => 0)) : () => 0;
+  const score =
+    sort === 'best'
+      ? (options.score ?? (() => 0))
+      : options.town && TOWNS[options.town]
+        ? j => -nearBand(j, options.town)
+        : () => 0;
   const counts = new Map();
   const turns = new Map();
   for (const job of list) {
@@ -94,7 +108,7 @@ export function order(sort, { town, score = () => 0 } = {}) {
   const far = job => (TOWNS[town] && TOWNS[job.town] ? miles(TOWNS[town], TOWNS[job.town]) : 9999);
   const first = {
     best: (a, b) => score(b) - score(a),
-    mix: () => 0,
+    mix: (a, b) => nearBand(a, town) - nearBand(b, town),
     new: () => 0,
     pay: (a, b) => (hourly(b.pay) ?? 0) - (hourly(a.pay) ?? 0),
     close: (a, b) => (a.closes ?? '9').localeCompare(b.closes ?? '9'),

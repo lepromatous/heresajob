@@ -12,7 +12,7 @@ const row = (n, ...cells) =>
 const TABLE = `<table><thead><tr><th>Job Title</th></tr></thead><tbody>
 ${row(1, 'Term Law Clerk', 'Colorado District Court', '$82,440', 'Denver', 'CO', 'Open Until Filled')}
 ${row(2, 'Courtroom Deputy Clerk', 'Colorado District Court', '$49,840', 'Denver', 'CO', '01/06/2027')}
-${row(3, 'Law Clerk', 'Colorado District Court', '$76,650', 'Colorado Springs', 'CO', 'Open Until Filled')}
+${row(3, 'Law Clerk', 'Colorado District Court', '$76,650', 'Grand Junction', 'CO', 'Open Until Filled')}
 ${row(4, 'Paralegal', 'Washington Western Federal Public Defender', '$83,935', 'Seattle', 'WA', 'Open Until Filled')}
 </tbody></table>`;
 const PAGE = `<title>Job Details</title><main><nav>U.S. Probation menu</nav><h1>Job Details for Term Law Clerk</h1><p>Overview of the Position</p><p>${'Research and write for a federal judge. '.repeat(12)}</p>
@@ -60,7 +60,8 @@ test('BambooHR: nearby jobs only, internal ones left out', async () => {
     location: { city, state: 'Colorado' },
   });
   assert.equal(fromBambooRow(opening('1', '[INTERNAL ONLY] Supervising Attorney', 'Denver'), employer), null);
-  assert.equal(fromBambooRow(opening('2', 'Housing Attorney', 'Greeley'), employer), null);
+  assert.equal(fromBambooRow(opening('2', 'Housing Attorney', 'Grand Junction'), employer), null);
+  assert.equal(fromBambooRow(opening('4', 'Housing Attorney', 'Greeley'), employer)?.town, 'Greeley');
   const ask = async url =>
     url.endsWith('/list')
       ? JSON.stringify({ result: [opening('3', 'Bilingual Grant Paralegal', 'Denver')] })

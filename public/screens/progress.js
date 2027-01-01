@@ -17,7 +17,7 @@ export const plainClimb = () => ({
   ],
 });
 
-export const climbPlan = () => settings.climb ?? plainClimb();
+export const climbPlan = () => app.site?.climb ?? settings.climb ?? plainClimb();
 
 export const summit = () => climbPlan().marks.at(-1)[0];
 

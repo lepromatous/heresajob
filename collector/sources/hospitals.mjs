@@ -60,10 +60,11 @@ export async function hospitalJobs(employer, {
   let next = 0;
   // Smaller systems and partner feeds can be checked statewide in a handful of requests. Match each city
   // exactly and retain unconfirmed postings separately, since a partner may list only some roles.
+  const cityList = employer.cities?.length ? employer.cities.filter(c => towns.includes(c)) : towns;
   const queries =
     employer.waypoint || employer.byState
       ? [...new Set(towns.map(stateOf))].map(state => ({ state }))
-      : towns.map(city => ({ city, state: stateOf(city) }));
+      : (cityList.length ? cityList : towns).map(city => ({ city, state: stateOf(city) }));
   const names = new Map(towns.map(name => [name.toLowerCase(), name]));
   for (const area of queries) {
     const { city, state } = area;

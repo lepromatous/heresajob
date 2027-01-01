@@ -1,5 +1,6 @@
 // The People page itself, someone's own listing and notes, and the reviewer's panel.
-import { esc, section, t } from '../format.js';
+import { REGIONS } from '../community/sites.js';
+import { esc, langIndex, section, t } from '../format.js';
 import { editForm, formField, formProblem, joinForm, noteForm, reportForm } from './forms.js';
 import { helperList } from './listings.js';
 import { people, peopleOpen } from './state.js';
@@ -176,9 +177,28 @@ export function peoplePage() {
           `${people.message ? /* HTML */ `<p class="note first" role="status"><b>${esc(people.message)}</b></p>` : ''}${people.error ? /* HTML */ `<p class="note red first">${esc(people.error)}</p>` : ''}`,
         )
       : '';
+  const areaPills = REGIONS.length
+    ? /* HTML */ `<div class="regchips" role="group" aria-label="${esc(t('pp_area'))}" style="margin-top:14px">
+        <button class="chip reg" data-a="parea" data-k="all" aria-pressed="${!people.area || people.area === 'all'}">
+          ${esc(t('pp_allAreas'))}
+        </button>
+        ${REGIONS.map(
+          r =>
+            /* HTML */ `<button
+              class="chip reg"
+              data-a="parea"
+              data-k="${r.id}"
+              aria-pressed="${people.area === r.id}"
+            >
+              ${esc(langIndex() ? r.es : r.en)}
+            </button>`,
+        ).join('')}
+      </div>`
+    : '';
   const top = section(
     /* HTML */ `<h2>${esc(t('pp_T'))}</h2>
       <p class="lead">${esc(t('pp_1'))}</p>
+      ${areaPills}
       ${(people.list?.length ?? 0) > 5 ? /* HTML */ `<label for="p-q" style="margin-top:16px">${esc(t('pp_find'))}<input type="search" id="p-q" value="${esc(people.search)}" /></label>` : ''}
       <div id="p-list">${people.list ? helperList() : ''}</div>
       <p style="margin-top:16px"><a href="#tour">${esc(t(people.mine ? 'tr_mine' : 'tr_go'))}</a></p>`,

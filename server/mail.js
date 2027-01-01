@@ -50,10 +50,11 @@ const STOP = [
 ];
 const h = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const mailOn = env => !!(env.RESEND_KEY && settings.mailFrom);
-export function letter(kind, lang, hash) {
+export function letter(kind, lang, hash, siteUrl = SITE) {
   const i = lang === 'es' ? 1 : 0;
   const x = T[kind];
-  const url = SITE + hash;
+  const base = siteUrl && /^https:\/\/.+\/$/.test(siteUrl) ? siteUrl : SITE;
+  const url = base + hash;
   const stop = kind === 'confirm' || kind === 'answer' ? '' : STOP[i];
   return {
     subject: x.s[i],
@@ -61,7 +62,7 @@ export function letter(kind, lang, hash) {
     html: `<div style="font:17px/1.5 Arial,sans-serif;color:#10203d;max-width:520px;padding:8px"><p>${h(x.b[i])}</p><p style="margin:26px 0"><a href="${h(url)}" style="background:#1449b8;color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:bold">${h(x.a[i])}</a></p>${stop && `<p style="font-size:14px;color:#51617f">${h(stop)}</p>`}</div>`,
   };
 }
-export async function send(env, db, to, kind, lang, hash) {
+export async function send(env, db, to, kind, lang, hash, siteUrl = SITE) {
   if (!mailOn(env) || !to) return false;
   try {
     const day = 'mail ' + new Date().toISOString().slice(0, 10);
@@ -80,7 +81,7 @@ export async function send(env, db, to, kind, lang, hash) {
         'content-type': 'application/json',
         'user-agent': 'HeresAJob/1.0',
       },
-      body: JSON.stringify({ from: settings.mailFrom, to: [to], ...letter(kind, lang, hash) }),
+      body: JSON.stringify({ from: settings.mailFrom, to: [to], ...letter(kind, lang, hash, siteUrl) }),
       signal: AbortSignal.timeout(8000),
     });
     const body = a.ok ? '' : await a.text();

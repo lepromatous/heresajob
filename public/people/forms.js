@@ -1,8 +1,27 @@
 // The forms: offer to help, change a listing, write a note, report a problem.
-import { esc, section, slug, t } from '../format.js';
+import { REGIONS } from '../community/sites.js';
+import { esc, langIndex, section, slug, t } from '../format.js';
+import { TOWNS } from '../places.js';
 import { people } from './state.js';
 import { firstNote } from '../screens/job.js';
 import { app } from '../state.js';
+
+export const areaFields = (selectedRegion, selectedTown) => {
+  if (!REGIONS.length) return '';
+  const i = langIndex();
+  const towns = Object.keys(TOWNS).sort();
+  return /* HTML */ `<label for="p-region"
+      >${esc(t('pp_areaChoose'))}<select id="p-region" name="region">
+        ${REGIONS.map(r => /* HTML */ `<option value="${esc(r.id)}"${selectedRegion === r.id ? ' selected' : ''}>${esc(i ? r.es : r.en)}</option>`).join('')}
+        <option value="all"${!selectedRegion || selectedRegion === 'all' ? ' selected' : ''}>${esc(t('pp_areaAny'))}</option>
+      </select><span class="small">${esc(t('pp_areaHelp'))}</span></label
+    ><label for="p-town"
+      >${esc(t('pp_areaTown'))}<select id="p-town" name="town">
+        <option value="">${esc(t('pp_areaTownAny'))}</option>
+        ${towns.map(name => /* HTML */ `<option value="${esc(name)}"${selectedTown === name ? ' selected' : ''}>${esc(name)}</option>`).join('')}
+      </select></label
+    >`;
+};
 
 export const OFFERS = ['chat', 'refer', 'like'];
 
@@ -70,7 +89,7 @@ export function joinForm() {
           id="p-emps"
         >
           ${employerOptions()}</datalist
-        >${formField('role', 'pj_role', 'maxlength="60" autocomplete="organization-title"')}${formField('langs', 'pj_langs', 'maxlength="60"', '', app.saved.lang === 'es' ? 'Español' : 'English')}
+        >${formField('role', 'pj_role', 'maxlength="60" autocomplete="organization-title"')}${areaFields(app.site?.region || 'all', app.saved.town || app.site?.city || '')}${formField('langs', 'pj_langs', 'maxlength="60"', '', app.saved.lang === 'es' ? 'Español' : 'English')}
         <fieldset>
           <legend>${esc(t('pj_offers'))}</legend>
           ${OFFERS.map(o => /* HTML */ `<label class="tick" for="p-${o}"><input type="checkbox" id="p-${o}" name="offers" value="${o}" ${o === 'chat' ? ' checked' : ''} /> <span>${esc(t('j_' + o))}</span></label>`).join('')}
@@ -97,7 +116,7 @@ export function editForm() {
           <legend>${esc(t('pj_offers'))}</legend>
           ${OFFERS.map(o => /* HTML */ `<label class="tick" for="p-${o}"><input type="checkbox" id="p-${o}" name="offers" value="${o}" ${m.offers.includes(o) ? ' checked' : ''} /> <span>${esc(t('j_' + o))}</span></label>`).join('')}
         </fieldset>
-        ${formField('langs', 'pj_langs', 'maxlength="60"', '', m.langs)}
+        ${areaFields(m.region || 'all', m.town || '')}${formField('langs', 'pj_langs', 'maxlength="60"', '', m.langs)}
         <label for="p-weekly"
           >${esc(t('pj_week'))}<select id="p-weekly" name="weekly">
             ${[1, 2, 3, 5, 10].map(x => /* HTML */ `<option${x === m.weekly ? ' selected' : ''}>${x}</option>`).join('')}

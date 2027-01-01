@@ -23,11 +23,12 @@ const openList = file => {
 };
 const settings = (await open('settings.js'))?.default;
 const towns = await open('towns.js');
+const sites = exists(`${PLACE}sites.js`) ? await open('sites.js') : null;
 const help = await open('help.js');
 const employers = openList('employers.json');
 const local = openList('local-jobs.json');
 
-const { TOWNS = {}, SHARED = [], LANDMARKS = {}, COUNTIES = {} } = towns ?? {};
+const { TOWNS = {}, TOWN_REGIONS = {}, SHARED = [], LANDMARKS = {}, COUNTIES = {} } = towns ?? {};
 const isTown = name => Object.hasOwn(TOWNS, name);
 const isLink = url => /^https:\/\/[^\s]+\.[^\s]+/.test(url ?? '');
 
@@ -75,12 +76,28 @@ if (settings) {
   }
 }
 for (const name of SHARED) say(isTown(name), wrong, `towns.js: SHARED has "${name}", which isn't in TOWNS.`);
+for (const name of Object.keys(TOWN_REGIONS))
+  say(isTown(name), wrong, `towns.js: TOWN_REGIONS has "${name}", which isn't in TOWNS.`);
 for (const [list, title] of [
   [LANDMARKS, 'LANDMARKS'],
   [COUNTIES, 'COUNTIES'],
 ])
   for (const [says, name] of Object.entries(list))
     say(isTown(name), wrong, `towns.js: ${title} puts "${says}" in "${name}", which isn't in TOWNS.`);
+
+if (sites) {
+  const regionIds = new Set((sites.REGIONS ?? []).map(r => r.id));
+  say(Array.isArray(sites.SITES) && sites.SITES.length > 0, wrong, 'sites.js: SITES needs at least one city.');
+  for (const s of sites.SITES ?? []) {
+    say(s.id && /^[a-z0-9-]+$/.test(s.id), wrong, `sites.js: site "${s.id}" needs a lowercase id.`);
+    say(/^[a-z0-9.-]+$/i.test(s.host ?? ''), wrong, `sites.js: "${s.id}" needs a hostname.`);
+    say(isTown(s.city), wrong, `sites.js: "${s.id}" city "${s.city}" isn't in towns.js.`);
+    if (regionIds.size)
+      say(regionIds.has(s.region), wrong, `sites.js: "${s.id}" region "${s.region}" isn't in REGIONS.`);
+    for (const t of s.townShortcuts ?? [])
+      say(isTown(t), wrong, `sites.js: "${s.id}" shortcut "${t}" isn't in towns.js.`);
+  }
+}
 
 if (help) {
   say(help.CENTERS.length, missing, 'help.js: no job centers yet. They are the part people can’t get from a website.');
@@ -111,6 +128,7 @@ if (employers) {
     'ashby',
     'published',
     'waypoint',
+    'pageup',
   ];
   const all = systems.flatMap(system => employers[system] ?? []);
   for (const name of Object.keys(employers))
@@ -138,6 +156,8 @@ if (employers) {
       wrong,
       `employers.json: ${e.name ?? e.id ?? 'one entry'} needs an id, a name and a host.`,
     );
+  for (const e of employers.pageup ?? [])
+    say(e.id && e.name, wrong, `employers.json: ${e.name ?? e.id ?? 'one entry'} needs an id and a name.`);
 }
 for (const e of employers?.waypoint ?? []) {
   say(
@@ -151,6 +171,8 @@ for (const e of employers?.waypoint ?? []) {
       wrong,
       `employers.json: "${e.name ?? e.key ?? 'one entry'}" path has to start with /.`,
     );
+  for (const c of e.cities ?? [])
+    say(isTown(c), wrong, `employers.json: "${e.name ?? e.key}" city "${c}" isn't in towns.js.`);
 }
 for (const e of employers?.published ?? []) {
   say(
