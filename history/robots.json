@@ -148,8 +148,8 @@
   "text": "Sitemap: https://plantemoran.wd1.myworkdayjobs.com/pmexternalcareers/siteMap.xml\n\nUser-agent: *\nAllow: /pmexternalcareers/\nDisallow: /Opportunity/\nDisallow: /refreshFacet/"
  },
  "https://bah.wd1.myworkdayjobs.com/robots.txt": {
-  "day": "2026-12-24",
-  "text": "Sitemap: https://bah.wd1.myworkdayjobs.com/BAH_Jobs/siteMap.xml\n\nUser-agent: *\nAllow: /BAH_Jobs/\nAllow: /Confidential/\nAllow: /BAH_Executive/\nDisallow: /refreshFacet/"
+  "day": "2027-01-01",
+  "text": "Sitemap: https://bah.wd1.myworkdayjobs.com/BAH_Jobs/siteMap.xml\n\nUser-agent: *\nAllow: /BAH_Jobs/\nAllow: /Confidential/\nAllow: /BAH_Executive/\nAllow: /Defy_Jobs/\nDisallow: /refreshFacet/"
  },
  "https://odfl.wd1.myworkdayjobs.com/robots.txt": {
   "day": "2026-12-24",
