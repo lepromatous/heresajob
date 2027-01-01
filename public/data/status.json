@@ -1,6 +1,6 @@
 {
  "day": "2026-12-31",
- "jobs": 10103,
+ "jobs": 11337,
  "sources": [
   {
    "src": "wp-accentcare",
@@ -24,7 +24,7 @@
   {
    "src": "advent",
    "name": "AdventHealth",
-   "jobs": 217,
+   "jobs": 219,
    "day": "2026-12-31"
   },
   {
@@ -49,6 +49,12 @@
    "src": "gh-altaresourcetechnologiesinc",
    "name": "Alta Resource Technologies",
    "jobs": 11,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pl-amentum",
+   "name": "Amentum",
+   "jobs": 3,
    "day": "2026-12-31"
   },
   {
@@ -164,6 +170,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "banner",
+   "name": "Banner Health",
+   "jobs": 24,
+   "day": "2026-12-31"
+  },
+  {
    "src": "biotechne",
    "name": "Bio-Techne",
    "jobs": 2,
@@ -179,6 +191,12 @@
    "src": "ab-blissway",
    "name": "Blissway",
    "jobs": 9,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gh-bluestaq",
+   "name": "Bluestaq",
+   "jobs": 15,
    "day": "2026-12-31"
   },
   {
@@ -231,7 +249,7 @@
   {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
-   "jobs": 59,
+   "jobs": 99,
    "day": "2026-12-31"
   },
   {
@@ -243,7 +261,7 @@
   {
    "src": "ccs",
    "name": "CCS Facility Services",
-   "jobs": 134,
+   "jobs": 254,
    "day": "2026-12-31"
   },
   {
@@ -326,9 +344,27 @@
    "day": "2026-12-31"
   },
   {
+   "src": "gov-cosprings",
+   "name": "City of Colorado Springs",
+   "jobs": 28,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "or-greeley",
+   "name": "City of Greeley",
+   "jobs": 51,
+   "day": "2026-12-31"
+  },
+  {
    "src": "gov-northglenn",
    "name": "City of Northglenn",
    "jobs": 5,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gov-pueblo",
+   "name": "City of Pueblo",
+   "jobs": 4,
    "day": "2026-12-31"
   },
   {
@@ -350,9 +386,33 @@
    "day": "2026-12-31"
   },
   {
+   "src": "pu-coloradocollege",
+   "name": "Colorado College",
+   "jobs": 15,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "pu-cccs",
+   "name": "Colorado Community College System",
+   "jobs": 301,
+   "day": "2026-12-31"
+  },
+  {
    "src": "bb-coloradolegalservices",
    "name": "Colorado Legal Services",
    "jobs": 11,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "csufortcollins",
+   "name": "Colorado State University",
+   "jobs": 100,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "csupueblo",
+   "name": "Colorado State University Pueblo",
+   "jobs": 32,
    "day": "2026-12-31"
   },
   {
@@ -364,9 +424,9 @@
   {
    "src": "pl-commonspirit",
    "name": "CommonSpirit Health",
-   "jobs": 234,
+   "jobs": 344,
    "day": "2026-12-31",
-   "left": 139
+   "left": 308
   },
   {
    "src": "wp-concentra",
@@ -396,6 +456,12 @@
    "careers": [
     "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers"
    ]
+  },
+  {
+   "src": "pl-danaher",
+   "name": "Danaher",
+   "jobs": 32,
+   "day": "2026-12-31"
   },
   {
    "src": "gh-databricks",
@@ -463,21 +529,15 @@
    ]
   },
   {
-   "src": "dsst",
-   "name": "DSST Public Schools",
-   "jobs": 40,
-   "day": "2026-12-31",
-   "problem": "asks for a person",
-   "careers": [
-    "https://dsstpublicschools.wd503.myworkdayjobs.com/DSST_Careers",
-    "https://dsstpublicschools.wd503.myworkdayjobs.com/Tutors",
-    "https://dsstpublicschools.wd503.myworkdayjobs.com/Leaders"
-   ]
-  },
-  {
    "src": "gh-edgewisetherapeutics",
    "name": "Edgewise Therapeutics",
    "jobs": 12,
+   "day": "2026-12-31"
+  },
+  {
+   "src": "gov-elpasocountyco",
+   "name": "El Paso County",
+   "jobs": 9,
    "day": "2026-12-31"
   },
   {
@@ -496,6 +556,12 @@
    "careers": [
     "https://elevancehealth.wd1.myworkdayjobs.com/ANT"
    ]
+  },
+  {
+   "src": "gh-elevationscreditunion",
+   "name": "Elevations Credit Union",
+   "jobs": 20,
+   "day": "2026-12-31"
   },
   {
    "src": "wp-enhabit",
@@ -533,6 +599,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "wp-ernest",
+   "name": "Ernest Health",
+   "jobs": 68,
+   "day": "2026-12-31"
+  },
+  {
    "src": "courts",
    "name": "Federal courts",
    "jobs": 10,
@@ -543,7 +615,7 @@
   {
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
-   "jobs": 396,
+   "jobs": 567,
    "day": "2026-12-31"
   },
   {
@@ -637,6 +709,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "pl-hpe",
+   "name": "Hewlett Packard Enterprise",
+   "jobs": 82,
+   "day": "2026-12-31"
+  },
+  {
    "src": "rb-himalayas",
    "name": "Himalayas (remote jobs)",
    "jobs": 700,
@@ -663,7 +741,7 @@
   {
    "src": "imh",
    "name": "Intermountain Health",
-   "jobs": 163,
+   "jobs": 162,
    "day": "2026-12-31"
   },
   {
@@ -750,6 +828,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "gov-colarimerco",
+   "name": "Larimer County",
+   "jobs": 27,
+   "day": "2026-12-31"
+  },
+  {
    "src": "legends",
    "name": "Legends Global (Ball Arena, Convention Center)",
    "jobs": 29,
@@ -828,7 +912,7 @@
   {
    "src": "or-mortenson",
    "name": "Mortenson",
-   "jobs": 35,
+   "jobs": 37,
    "day": "2026-12-31"
   },
   {
@@ -924,6 +1008,12 @@
    "day": "2026-12-31"
   },
   {
+   "src": "gh-oraurpt",
+   "name": "ORAU",
+   "jobs": 7,
+   "day": "2026-12-31"
+  },
+  {
    "src": "gh-outsideanalytics",
    "name": "Outside Analytics",
    "jobs": 10,
@@ -932,7 +1022,7 @@
   {
    "src": "pacs",
    "name": "PACS Group",
-   "jobs": 20,
+   "jobs": 21,
    "day": "2026-12-31"
   },
   {
@@ -988,6 +1078,12 @@
    "careers": [
     "https://prologis.wd5.myworkdayjobs.com/Prologis_External_Careers"
    ]
+  },
+  {
+   "src": "gov-pueblohealth",
+   "name": "Pueblo Department of Public Health & Environment",
+   "jobs": 0,
+   "day": "2026-12-31"
   },
   {
    "src": "pwc",
@@ -1234,7 +1330,7 @@
   {
    "src": "sunrise",
    "name": "Sunrise Senior Living",
-   "jobs": 50,
+   "jobs": 61,
    "day": "2026-12-31"
   },
   {

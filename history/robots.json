@@ -218,5 +218,13 @@
  "https://pacs.wd108.myworkdayjobs.com/robots.txt": {
   "day": "2026-12-31",
   "text": "Sitemap: https://pacs.wd108.myworkdayjobs.com/pacs/siteMap.xml\n\nUser-agent: *\nAllow: /pacs/\nDisallow: /refreshFacet/"
+ },
+ "https://csusystem.wd12.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-31",
+  "text": "Sitemap: https://csusystem.wd12.myworkdayjobs.com/fortcollins_careers/siteMap.xml\nSitemap: https://csusystem.wd12.myworkdayjobs.com/pueblo_careers/siteMap.xml\n\nUser-agent: *\nAllow: /fortcollins_careers/\nAllow: /pueblo_careers/\nDisallow: /refreshFacet/"
+ },
+ "https://bannerhealth.wd108.myworkdayjobs.com/robots.txt": {
+  "day": "2026-12-31",
+  "text": "Sitemap: https://bannerhealth.wd108.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nAllow: /sonoraquestcareers/\nDisallow: /refreshFacet/"
  }
 }
