@@ -1,6 +1,6 @@
 {
  "day": "2026-12-31",
- "jobs": 11337,
+ "jobs": 11446,
  "sources": [
   {
    "src": "wp-accentcare",
@@ -172,7 +172,7 @@
   {
    "src": "banner",
    "name": "Banner Health",
-   "jobs": 24,
+   "jobs": 26,
    "day": "2026-12-31"
   },
   {
@@ -424,9 +424,9 @@
   {
    "src": "pl-commonspirit",
    "name": "CommonSpirit Health",
-   "jobs": 344,
+   "jobs": 452,
    "day": "2026-12-31",
-   "left": 308
+   "left": 158
   },
   {
    "src": "wp-concentra",
@@ -1330,7 +1330,7 @@
   {
    "src": "sunrise",
    "name": "Sunrise Senior Living",
-   "jobs": 61,
+   "jobs": 60,
    "day": "2026-12-31"
   },
   {
