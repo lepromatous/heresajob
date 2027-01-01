@@ -2,15 +2,16 @@
 import { get, sleep, text, decode, robotsAllows } from '../lib.mjs';
 import { shape, tidy } from '../job.mjs';
 import { read } from '../rules.mjs';
-import { TOWNS, stateOf } from '../../public/places.js';
+import { TOWNS, stateOf, town } from '../../public/places.js';
 import settings from '../../public/community/settings.js';
 import { applicationLink } from './workday.mjs';
 import { fromPage } from './published.mjs';
 
 const towns = new Map(Object.keys(TOWNS).map(t => [t.toLowerCase(), t]));
 const localTown = (city, state) => {
-  const name = towns.get(city?.trim().toLowerCase());
   const code = settings.states.find(s => s.code === state || s.name === state)?.code;
+  if (!code) return null;
+  const name = towns.get(city?.trim().toLowerCase()) ?? (city ? town(`${city.trim()}, ${code}`, null) : null);
   return name && code === stateOf(name) ? name : null;
 };
 

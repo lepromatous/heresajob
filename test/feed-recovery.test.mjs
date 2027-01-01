@@ -76,7 +76,7 @@ test('archive links are scoped to the configured board and cannot refresh stale 
 });
 
 test('store addresses cannot leak from adjacent Ace application links', async () => {
-  const jobs = await aceJobs(employer, opts(() => ['Aurora', 'Greeley'].map((city, i) =>
+  const jobs = await aceJobs(employer, opts(() => ['Aurora', 'Grand Junction'].map((city, i) =>
     '<a href="/posting/cashier/abc' + i + '">Cashier</a></p><label>Location</label><p>' + city +
     ', Colorado</p><a href="/posting/cashier/abc' + i + '" target="_blank">View</a>').join('')));
   assert.deepEqual(jobs.map(j => j.town), ['Aurora']);
@@ -86,7 +86,7 @@ test('the contractor directory only looks up nearby roles and reuses known requi
   let read = 0;
   const options = opts(url => {
     if (url.includes('JobDetail')) { read++; return '<div>R0248161</div>'; }
-    return ['Buckley AFB', 'Colorado Springs'].map((town, i) =>
+    return ['Buckley AFB', 'Grand Junction'].map((town, i) =>
       '<a href="https://careers.boozallen.com/jobs/JobDetail?jobId=122' + i + '">Analyst</a>\n' +
       town + ', Colorado, USA\nOnsite\n').join('');
   });

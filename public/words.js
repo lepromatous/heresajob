@@ -1,5 +1,6 @@
 // Every word on the site, [English, Spanish]. Spanish uses "usted".
 import settings from './community/settings.js';
+import { SITES, currentSite } from './community/sites.js';
 
 export const T = {
   title: ['{site}: jobs around {city}', '{site}: trabajos en {city}'],
@@ -701,6 +702,19 @@ export const T = {
   ],
   retry: ['Try again', 'Intentar de nuevo'],
   lang: ['Español', 'English'],
+  f_region: ['Area', 'Zona'],
+  loc_around: ['Within {n} mi of {p}', 'Hasta {n} mi de {p}'],
+  loc_all: ['All Front Range', 'Todo el Front Range'],
+  loc_nearby: ['Include nearby areas', 'Incluir zonas cercanas'],
+  loc_mi: ['{n} mi', '{n} mi'],
+  loc_map: ['Map', 'Mapa'],
+  loc_mapHide: ['Hide map', 'Ocultar mapa'],
+  loc_corridor: ['Front Range corridor map', 'Mapa del corredor del Front Range'],
+  loc_mapHint: ['Tap any city on the corridor to focus jobs there.', 'Toque cualquier ciudad del corredor para ver empleos allí.'],
+  loc_mapAllHint: ['Showing all Front Range jobs. Tap any city to focus.', 'Mostrando todo el Front Range. Toque una ciudad para enfocar.'],
+  loc_cities: ['Front Range cities', 'Ciudades del Front Range'],
+  loc_browseCity: ['Browse {a} jobs', 'Ver empleos en {a}'],
+  loc_allJobs: ['All Front Range', 'Todo el Front Range'],
 };
 export const WHEN = {
   day: ['Days', 'De día'],
@@ -710,7 +724,7 @@ export const WHEN = {
   now: ['Can start right away', 'Puedo empezar de inmediato'],
 };
 
-// The local parts of the wording, filled in from community/settings.js.
+// The local parts of the wording, filled in from community/settings.js and the active city site.
 const local = {
   site: settings.name,
   city: settings.city,
@@ -723,18 +737,29 @@ export const fillAll = words => {
     if (Array.isArray(words[key])) words[key] = words[key].map(x => (typeof x === 'string' ? fill(x) : x));
   return words;
 };
-if (settings.featuredTowns?.length) {
-  const cities = [settings.city, ...settings.featuredTowns];
-  const area = cities.join('/');
-  const es = new Intl.ListFormat('es').format(cities);
-  T.kinds = [area + ' Area Jobs', 'Empleos en la zona de ' + es];
-  T.he_1 = [
-    `Explore {n} jobs around ${new Intl.ListFormat('en').format(cities)}, including remote work.`,
-    `Explore {n} empleos en la zona de ${es}, incluidos los de trabajo a distancia.`,
-  ];
-  T.title = T.kinds.map(label => settings.name + ' · ' + label);
-  T.fw_near = [area + ' area', 'Zona de ' + es];
+export function applySiteWords(site = currentSite()) {
+  if (!site) return;
+  if (SITES.length > 1) {
+    T.title = [...site.title];
+    T.he_1 = [...site.heroSub];
+    T.kinds = [`${site.area[0]} Jobs`, `Empleos en ${site.area[1]}`];
+    T.fw_near = [`Around ${site.city}`, `Área de ${site.city}`];
+    return;
+  }
+  if (settings.featuredTowns?.length) {
+    const cities = [settings.city, ...settings.featuredTowns];
+    const area = cities.join('/');
+    const es = new Intl.ListFormat('es').format(cities);
+    T.kinds = [area + ' Area Jobs', 'Empleos en la zona de ' + es];
+    T.he_1 = [
+      `Explore {n} jobs around ${new Intl.ListFormat('en').format(cities)}, including remote work.`,
+      `Explore {n} empleos en la zona de ${es}, incluidos los de trabajo a distancia.`,
+    ];
+    T.title = T.kinds.map(label => settings.name + ' · ' + label);
+    T.fw_near = [area + ' area', 'Zona de ' + es];
+  }
 }
+applySiteWords();
 fillAll(T);
 if (!settings.law?.payInPostings) T.a_nopay = T.a_nopay_ok;
 if (!settings.unemploymentSite) T.log2 = T.log2_ok;

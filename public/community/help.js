@@ -1,4 +1,4 @@
-// Local help and links. Anything people read is written twice: English, then Spanish.
+// Local help and links across Colorado’s Front Range. Anything people read is written twice: English, then Spanish.
 
 // Places that help people find work in person, for free. In the United States, look yours up at
 // https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx
@@ -65,6 +65,62 @@ export const CENTERS = [
     hours: ['Monday to Thursday', 'Lunes a jueves'],
     url: 'https://www.jeffco.us/business-workforce-center',
   },
+  {
+    name: 'Workforce Boulder County (Boulder)',
+    address: '5755 Central Ave, Suite B, Boulder 80301',
+    town: 'Boulder',
+    phone: '303-413-7555',
+    hours: ['Monday to Friday, 8 to 4:30', 'Lunes a viernes, 8 a 4:30'],
+    url: 'https://wfbc.org',
+  },
+  {
+    name: 'Workforce Boulder County (Longmont)',
+    address: '515 Coffman St, Longmont 80501',
+    town: 'Longmont',
+    phone: '303-413-7555',
+    hours: ['Monday to Friday, 8 to 4:30', 'Lunes a viernes, 8 a 4:30'],
+    url: 'https://wfbc.org',
+  },
+  {
+    name: 'Larimer County Economic & Workforce Development (Fort Collins)',
+    address: '200 W Oak St, Suite 5000, Fort Collins 80521',
+    town: 'Fort Collins',
+    phone: '970-498-6600',
+    hours: ['Monday to Friday, 8 to 4:30', 'Lunes a viernes, 8 a 4:30'],
+    url: 'https://www.larimer.gov/ewd',
+  },
+  {
+    name: 'Larimer County Economic & Workforce Development (Loveland)',
+    address: '418 E 4th St, Loveland 80537',
+    town: 'Loveland',
+    phone: '970-498-6600',
+    hours: ['Monday to Thursday, 8 to 4:30', 'Lunes a jueves, 8 a 4:30'],
+    url: 'https://www.larimer.gov/ewd',
+  },
+  {
+    name: 'Employment Services of Weld County',
+    address: '315 N 11th Ave, Building B, Greeley 80631',
+    town: 'Greeley',
+    phone: '970-400-6700',
+    hours: ['Monday to Friday, 8 to 5', 'Lunes a viernes, 8 a 5'],
+    url: 'https://www.eswc.org',
+  },
+  {
+    name: 'Pikes Peak Workforce Center',
+    address: '1675 Garden of the Gods Rd, Colorado Springs 80907',
+    town: 'Colorado Springs',
+    phone: '719-667-3700',
+    hours: ['Monday to Friday, 8 to 4:30', 'Lunes a viernes, 8 a 4:30'],
+    url: 'https://ppwfc.org',
+  },
+  {
+    name: 'Pueblo Workforce Center',
+    address: '212 W 3rd St, Pueblo 81003',
+    town: 'Pueblo',
+    phone: '719-562-3720',
+    hours: ['Monday to Friday, 8 to 4:30', 'Lunes a viernes, 8 a 4:30'],
+    url: 'https://cdle.colorado.gov/pueblo-workforce-center',
+  },
 ];
 
 // The National Labor Exchange is the free national job board run with every state's job agency. Its terms don't let
@@ -88,6 +144,18 @@ export const SITES = [
   { name: 'Boulder Valley School District', local: 'Boulder', url: 'https://www.bvsd.org/careers' },
   { name: 'Boulder Community Health', local: 'Boulder', url: 'https://pm.healthcaresource.com/CS/bch/' },
   { name: 'City of Boulder', local: 'Boulder', url: 'https://bouldercolorado.wd1.myworkdayjobs.com/External' },
+  { name: 'City of Fort Collins', local: 'Fort Collins', url: 'https://www.fcgov.com/jobs/' },
+  { name: 'Poudre School District', local: 'Fort Collins', url: 'https://www.psdschools.org/careers' },
+  { name: 'Woodward', local: 'Fort Collins', url: 'https://www.woodward.com/en/careers' },
+  { name: 'City of Loveland', local: 'Loveland', url: 'https://www.lovgov.org/services/human-resources/jobs' },
+  { name: 'Weld County', local: 'Greeley', url: 'https://www.weld.gov/Government/Departments/Human-Resources/Careers' },
+  { name: 'University of Northern Colorado', local: 'Greeley', url: 'https://careers.unco.edu/' },
+  { name: 'Colorado Springs Utilities', local: 'Colorado Springs', url: 'https://www.csu.org/Pages/Careers.aspx' },
+  { name: 'The Broadmoor', local: 'Colorado Springs', url: 'https://www.broadmoor.com/careers' },
+  { name: 'Compassion International', local: 'Colorado Springs', url: 'https://www.compassion.com/careers' },
+  { name: 'Wings Credit Union (Ent)', local: 'Colorado Springs', url: 'https://www.ent.com/about-us/careers/' },
+  { name: 'Pueblo School District 60', local: 'Pueblo', url: 'https://www.puebloschools.org/departments/human-resources' },
+  { name: 'Pueblo County', local: 'Pueblo', url: 'https://county.pueblo.org/human-resources/employment-opportunities' },
   { name: 'National Labor Exchange', es: 'Bolsa nacional de trabajo', url: exchange() },
   {
     name: 'Colorado state job board',
@@ -111,6 +179,7 @@ export const SITES = [
   },
   { name: 'CommonSpirit', url: exchange('commonspirit-health'), health: true, hospitalWords: true },
   { name: 'Kaiser Permanente', short: 'Kaiser', url: exchange('kaiser-permanente'), health: true, hospitalWords: true },
+  { name: 'Banner Health', url: exchange('banner-health'), health: true, hospitalWords: true },
   {
     name: 'Colorado state courts',
     es: 'Tribunales del estado de Colorado',
@@ -145,14 +214,24 @@ export const MORE = [
     says: ['Custodians, food service, bus, teachers', 'Limpieza, cocina, autobuses, maestros'],
   },
   {
+    name: 'DSST Public Schools',
+    url: 'https://www.dsstpublicschools.org/careers',
+    says: ['Denver and Aurora charter school staff and teachers', 'Personal y maestros en escuelas de Denver y Aurora'],
+  },
+  {
+    name: 'Colorado Coalition for the Homeless',
+    url: 'https://www.coloradocoalition.org/careers',
+    says: ['Housing, health care and social work', 'Vivienda, salud y trabajo social'],
+  },
+  {
     name: 'Children’s Hospital Colorado',
     url: 'https://www.childrenscolorado.org/careers/job-search/',
-    says: ['Clinical and support jobs', 'Trabajos clínicos y de apoyo'],
+    says: ['Clinical and support jobs in Denver and Colorado Springs', 'Trabajos clínicos y de apoyo en Denver y Colorado Springs'],
   },
   {
     name: 'Kaiser Permanente',
     url: 'https://www.kaiserpermanentejobs.org',
-    says: ['Clinics across the metro', 'Clínicas en toda el área'],
+    says: ['Clinics across the Front Range', 'Clínicas en todo el Front Range'],
   },
   { name: 'Arapahoe County', url: 'https://jobs.arapahoeco.gov', says: ['County jobs', 'Trabajos del condado'] },
   {
@@ -161,6 +240,26 @@ export const MORE = [
     says: ['City, airline and shop jobs', 'Ciudad, aerolíneas y tiendas'],
   },
   { name: 'City of Arvada', url: 'https://www.arvadaco.gov/690/Jobs', says: ['City jobs', 'Trabajos de la ciudad'] },
+  {
+    name: 'City of Fort Collins',
+    url: 'https://www.fcgov.com/jobs/',
+    says: ['Municipal, parks, utilities and transit jobs', 'Trabajos municipales, parques, servicios y transporte'],
+  },
+  {
+    name: 'City of Loveland',
+    url: 'https://www.lovgov.org/services/human-resources/jobs',
+    says: ['City, power and parks jobs', 'Trabajos municipales, electricidad y parques'],
+  },
+  {
+    name: 'Colorado Springs Utilities',
+    url: 'https://www.csu.org/Pages/Careers.aspx',
+    says: ['Water, power, trades and engineering jobs', 'Trabajos de agua, energía, oficios e ingeniería'],
+  },
+  {
+    name: 'Pueblo County',
+    url: 'https://county.pueblo.org/human-resources/employment-opportunities',
+    says: ['County, health and public safety jobs', 'Trabajos del condado, salud y seguridad pública'],
+  },
 ];
 
 // Where to report a job scam in this state, besides the national places the site already lists. null if there isn't one.

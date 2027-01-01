@@ -1,3 +1,4 @@
+import { SITES, currentSite } from './community/sites.js';
 import { update } from './resume/model.js';
 
 // The app's memory: what the person typed (saved on their own device) and what's on the screen now.
@@ -78,6 +79,7 @@ const guessDevice = () => {
 export const app = {
   saved: readSaved(),
   saveFailed: false,
+  site: currentSite(),
 
   jobs: [], // today's list
   status: {}, // when it was collected, and from where
@@ -93,6 +95,7 @@ export const app = {
   matchCache: null, // jobs that fit the resume, worked out once per page
   matchesShown: 6,
   allKinds: false,
+  mapOpen: false, // mobile map toggle state (desktop always shows corridor strip)
   question: 0, // which of the usual questions is being asked
   device: guessDevice(),
   listMessage: '',
@@ -128,23 +131,31 @@ export const save = () => {
   if (failed !== app.saveFailed) storageStatus.dispatchEvent(new Event('change'));
 };
 
-export const emptyFilters = () => ({
-  q: '',
-  where: '', // 'near' or 'home'; the choices below are explained in filters.js
-  kind: '',
-  emp: '',
-  town: app.saved.town || '',
-  dist: '',
-  pay: '',
-  hours: '',
-  shift: '',
-  school: '',
-  posted: '',
-  noexp: false,
-  soon: false,
-  sort: 'best',
-  open: false, // is the box of filters open?
-});
+export const defaultRadius = () => String(app.site?.defaultRadius ?? 25);
+
+export const emptyFilters = ({ allFrontRange = false } = {}) => {
+  const multi = SITES.length > 1;
+  const baseTown = app.saved.town || (multi ? app.site.city : '');
+  const dist = allFrontRange || !multi ? '' : app.saved.town ? '' : defaultRadius();
+  return {
+    q: '',
+    where: '', // 'near' or 'home'; the choices below are explained in filters.js
+    region: '', // corridor region id ('metro', 'boulder', 'noco', 'cos', 'pueblo')
+    kind: '',
+    emp: '',
+    town: baseTown,
+    dist,
+    pay: '',
+    hours: '',
+    shift: '',
+    school: '',
+    posted: '',
+    noexp: false,
+    soon: false,
+    sort: 'best',
+    open: false, // is the box of filters open?
+  };
+};
 app.filters = emptyFilters();
 app.fitFilters = emptyFilters();
 

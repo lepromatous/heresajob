@@ -13,7 +13,8 @@ import { tailorPrompt } from './screens/job.js';
 import { QUESTIONS, instructionsFor, nextQuestion } from './screens/my-list.js';
 import { FEET, logRows } from './screens/progress.js';
 import { hasResume, myHistory, myResumeText, resumeFileName, usesBuilt } from './screens/resume.js';
-import { STORE, app, emptyFilters, emptySaved, filtersHere, save, setFilters } from './state.js';
+import { REGION_BY_ID } from './community/sites.js';
+import { STORE, app, defaultRadius, emptyFilters, emptySaved, filtersHere, save, setFilters } from './state.js';
 
 // The button that was tapped is gone, so the page and the keyboard both go to the row above the results.
 const backToResults = () => {
@@ -45,7 +46,47 @@ export const actions = {
     save();
   },
   where(d) {
-    setFilters({ where: d.k === 'all' ? '' : d.k });
+    const next = d.k === 'all' ? '' : d.k;
+    setFilters(next === 'home' ? { where: 'home', region: '' } : { where: next });
+  },
+  nearby() {
+    const f = filtersHere();
+    const base = defaultRadius();
+    const expanded = !f.region && (!f.dist || +f.dist > +base);
+    setFilters(
+      expanded
+        ? { town: f.town || app.site.city, dist: base, region: '' }
+        : { town: f.town || app.site.city, dist: '', region: '' },
+    );
+  },
+  radius(d) {
+    const f = filtersHere();
+    setFilters({ town: f.town || app.site.city, dist: d.k || '', region: '' });
+  },
+  region(d) {
+    const f = filtersHere();
+    const id = d.k;
+    if (f.region === id) {
+      setFilters({ region: '', town: app.site.city, dist: defaultRadius() });
+    } else {
+      const anchor = REGION_BY_ID[id]?.anchor ?? app.site.city;
+      setFilters({ region: id, town: anchor, dist: '', where: f.where === 'home' ? '' : f.where });
+    }
+  },
+  mapregion(d) {
+    const id = d.k;
+    const anchor = REGION_BY_ID[id]?.anchor ?? app.site.city;
+    if (app.screen !== 'jobs') {
+      app.filters = { ...emptyFilters({ allFrontRange: true }), region: id, town: anchor };
+      app.shown = 25;
+      byId('q').value = '';
+      location.hash = 'jobs';
+      return true;
+    }
+    actions.region(d);
+  },
+  maptoggle() {
+    app.mapOpen = !app.mapOpen;
   },
   fitall() {
     for (const j of matchResults().list.slice(0, app.matchesShown)) if (!app.saved.jobs[j.id]?.pick) addToList(j.id);
@@ -166,16 +207,23 @@ export const actions = {
   },
   clear() {
     const { q, where, sort } = filtersHere();
-    setFilters({ ...emptyFilters(), q, where, sort });
+    setFilters({ ...emptyFilters({ allFrontRange: true }), q, where, sort });
     backToResults();
     return true;
   },
   go(d) {
-    app.filters = emptyFilters();
-    app.shown = 25;
     const g = d.go;
+    app.filters = emptyFilters({ allFrontRange: g === 'all' || g === 'home' || g.startsWith('region:') || g.startsWith('town:') });
+    app.shown = 25;
     byId('q').value = '';
-    if (g.startsWith('town:')) {
+    if (g === 'local') {
+      app.filters.town = app.site.city;
+      app.filters.dist = defaultRadius();
+    } else if (g.startsWith('region:')) {
+      const id = g.slice(7);
+      app.filters.region = id;
+      app.filters.town = REGION_BY_ID[id]?.anchor ?? app.site.city;
+    } else if (g.startsWith('town:')) {
       app.filters.q = app.filters.town = g.slice(5);
       byId('q').value = app.filters.q;
     } else if (g === 'home') app.filters.where = 'home';

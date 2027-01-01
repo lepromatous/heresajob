@@ -8,9 +8,9 @@ export default {
 
   // The main city. Pages say "around" and then this name. It must match the one in towns.js.
   city: 'Denver',
-  // Other cities in the site title and Workday searches. Shortcuts add one-tap searches on the home page.
-  featuredTowns: ['Boulder'],
-  townShortcuts: ['Denver', 'Boulder', 'Longmont'],
+  // Other cities in Workday searches and regional titles. Shortcuts add one-tap searches on the home page.
+  featuredTowns: ['Boulder', 'Fort Collins', 'Colorado Springs', 'Pueblo'],
+  townShortcuts: ['Denver', 'Boulder', 'Fort Collins', 'Colorado Springs', 'Pueblo'],
 
   // The state it's in. If your area crosses a state line, list both, main one first.
   states: [{ code: 'CO', name: 'Colorado' }],
@@ -33,7 +33,7 @@ export default {
   unemploymentSite: 'MyUI+',
 
   // What your free bus or train pass for workers is called, if there is one. Postings that name it get marked.
-  transitPass: ['EcoPass', 'Eco Pass', 'free RTD'],
+  transitPass: ['EcoPass', 'Eco Pass', 'free RTD', 'Transfort', 'Mountain Metro'],
 
   // "My progress" is a climb. These are the heights people pass, lowest first. Remove this part to use a plain climb.
   climb: {

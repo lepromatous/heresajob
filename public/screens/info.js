@@ -1,33 +1,47 @@
 // Help in person, and privacy.
 import { CENTERS, MORE } from '../community/help.js';
 import { esc, langIndex, section, t, webLink } from '../format.js';
-import { stateOf } from '../places.js';
+import { TOWNS, stateOf } from '../places.js';
+import { miles } from '../score.js';
+import { app } from '../state.js';
 import { scamBox } from './scams.js';
 
+const orderedCenters = () => {
+  const from = TOWNS[app.saved.town || app.site?.city];
+  if (!from) return CENTERS;
+  return [...CENTERS].sort(
+    (a, b) =>
+      (TOWNS[a.town] ? miles(from, TOWNS[a.town]) : 9999) - (TOWNS[b.town] ? miles(from, TOWNS[b.town]) : 9999),
+  );
+};
+
 export function helpScreen() {
+  const centers = orderedCenters();
   return (
-    (CENTERS.length
+    (centers.length
       ? section(
           /* HTML */ `<h2>${esc(t('helpT'))}</h2>
             <p class="lead">${esc(t('help2'))}</p>
             <div class="places">
-              ${CENTERS.map(
-                c =>
-                  /* HTML */ `<div class="place">
-                    <h3>${esc(c.name)}</h3>
-                    <p>${esc(c.address)}</p>
-                    <p>${esc(c.hours[langIndex()])}</p>
-                    <p>
-                      ${c.phone ? /* HTML */ `<a href="tel:${esc(c.phone.replace(/\D/g, ''))}"><b>${esc(c.phone)}</b></a> | ` : ''}<a
-                        href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(`${c.name}, ${c.address}, ${stateOf(c.town)}`)}"
-                        target="_blank"
-                        rel="noopener"
-                        >${esc(t('map'))}</a
-                      >
-                      | <a href="${webLink(c.url)}" target="_blank" rel="noopener">${esc(t('site2'))}</a>
-                    </p>
-                  </div>`,
-              ).join('')}
+              ${centers
+                .map(
+                  c =>
+                    /* HTML */ `<div class="place">
+                      <h3>${esc(c.name)}</h3>
+                      <p>${esc(c.address)}</p>
+                      <p>${esc(c.hours[langIndex()])}</p>
+                      <p>
+                        ${c.phone ? /* HTML */ `<a href="tel:${esc(c.phone.replace(/\D/g, ''))}"><b>${esc(c.phone)}</b></a> | ` : ''}<a
+                          href="https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=${encodeURIComponent(`${c.name}, ${c.address}, ${stateOf(c.town)}`)}"
+                          target="_blank"
+                          rel="noopener"
+                          >${esc(t('map'))}</a
+                        >
+                        | <a href="${webLink(c.url)}" target="_blank" rel="noopener">${esc(t('site2'))}</a>
+                      </p>
+                    </div>`,
+                )
+                .join('')}
             </div>`,
         )
       : '') +

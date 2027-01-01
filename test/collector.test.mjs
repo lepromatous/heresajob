@@ -160,7 +160,8 @@ test('places', () => {
   a.equal(town('Motor Vehicle - Lakewood'), 'Lakewood');
   a.equal(town('Canon City'), null);
   a.equal(town('Denver International Airport'), 'Denver Airport');
-  a.equal(town('Colorado Springs, CO'), null);
+  a.equal(town('Colorado Springs, CO'), 'Colorado Springs');
+  a.equal(town('Grand Junction, CO'), null);
   a.equal(town('100 Broomfield Way, Aurora, CO'), 'Aurora');
 });
 test('robots rules as published', () => {
@@ -347,9 +348,9 @@ test('employers in many states: only metro Denver gets through', () => {
     Aurora: null,
     Denver: 'Denver',
     'Denver, NC': false,
-    'Colorado Springs, CO': false,
+    'Colorado Springs, CO': 'Colorado Springs',
     'San Francisco, CA; Denver, CO': 'Denver',
-    'Colorado Springs, CO; Washington, DC': false,
+    'Grand Junction, CO; Washington, DC': false,
     US: HOME,
     'Remote - US': HOME,
     'United States': HOME,

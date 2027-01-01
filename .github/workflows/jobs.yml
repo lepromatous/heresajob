@@ -14,7 +14,7 @@ jobs:
   collect:
     if: github.repository == 'lepromatous/heresajob'   # `npm run setup` takes this line out, so a copy nobody has set up doesn't run
     runs-on: ubuntu-latest
-    timeout-minutes: 8             # hard stop: eight runs a day can never pass the 2,000 free minutes
+    timeout-minutes: 10            # hard stop: eight runs a day stay well inside GitHub's 2,000 free minutes
     defaults:
       run: { shell: bash }
     steps:

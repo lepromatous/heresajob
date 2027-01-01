@@ -95,8 +95,14 @@ document.addEventListener('change', async e => {
     if (d.f === 'town') {
       app.saved.town = chosen.town;
       save();
+      chosen.region = '';
       if (!chosen.town) chosen.dist = '';
-      else if (chosen.sort !== 'near') chosen.dist ||= '10';
+      else if (chosen.sort !== 'near') chosen.dist ||= String(app.site.defaultRadius ?? 25);
+    } else if (d.f === 'region' && chosen.region) {
+      chosen.dist = '';
+      if (chosen.where === 'home') chosen.where = '';
+    } else if (d.f === 'dist' && chosen.dist) {
+      chosen.region = '';
     }
     show();
     byId(id)?.focus({ preventScroll: true });
@@ -204,6 +210,11 @@ export async function loadJobs() {
 
 // Typing a past job, and dropping a file anywhere on the page
 document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('[role="button"][data-a]')) {
+    e.preventDefault();
+    e.target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    return;
+  }
   if (e.key === 'Enter' && e.target.id === 'res') {
     e.preventDefault();
     document.querySelector('.res .btn[data-a="rsResultAdd"]').click();
@@ -274,5 +285,11 @@ document.addEventListener('drop', e => {
 Object.assign(T, fillAll(PEOPLE_WORDS), fillAll(RESUME_WORDS), fillAll(HELP_WORDS));
 if (!settings.law?.noAgeQuestions) T.rs_yearTip = T.rs_yearTip_ok;
 Object.assign(actions, peopleActions, resumeActions, copyActions);
+const initQ = new URLSearchParams(location.search).get('q')?.trim();
+if (initQ) {
+  app.filters.q = initQ;
+  byId('q').value = initQ;
+  if (!location.hash) location.hash = 'jobs';
+}
 if (!openPrivateLink()) loadPeople();
 loadJobs();

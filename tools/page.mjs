@@ -1,14 +1,21 @@
 // `npm run page`: puts your community's name, address and picture into the parts of the page that search engines and
-// link previews read before any code runs. Run it after changing settings.js or picture.svg.
+// link previews read before any code runs. Run it after changing settings.js, sites.js or picture.svg.
 import settings from '../public/community/settings.js';
+import { SITES, siteOrigin } from '../public/community/sites.js';
 import { load, save, exists, PLACE } from './files.mjs';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-const area = [settings.city, ...(settings.featuredTowns ?? [])].join('/');
-const title = settings.featuredTowns?.length
-  ? `${settings.name} · ${area} Area Jobs`
-  : `${settings.name}: jobs around ${settings.city}`;
-const long = `Find work in the ${area} area. Search by job, employer or town in English or Spanish. Save jobs for free without an account or résumé.`;
+const multi = SITES.length > 1;
+const main = SITES[0];
+const area = multi ? main.area[0] : [settings.city, ...(settings.featuredTowns ?? [])].join('/');
+const title = multi
+  ? main.title[0]
+  : settings.featuredTowns?.length
+    ? `${settings.name} · ${area} Area Jobs`
+    : `${settings.name}: jobs around ${settings.city}`;
+const long = multi
+  ? main.description
+  : `Find work in the ${area} area. Search by job, employer or town in English or Spanish. Save jobs for free without an account or résumé.`;
 const short =
   'Find work near you. Browse local and remote jobs, save your favorites and apply on your own terms. Free to search, no account or résumé needed.';
 
@@ -25,7 +32,7 @@ const head = [
 if (exists(`${PLACE}share.png`))
   head.push(
     `<meta property="og:image" content="${esc(settings.address)}community/share.png?v=3">`,
-    `<meta property="og:image:alt" content="${esc(settings.name)} · Find work near you. ${esc(area)} Area Jobs">`,
+    `<meta property="og:image:alt" content="${esc(settings.name)} · Find work near you. ${esc(area)}${multi ? ' Jobs' : ' Area Jobs'}">`,
     '<meta name="twitter:card" content="summary_large_image">',
   );
 
@@ -43,9 +50,12 @@ save('public/index.html', page);
 // When the job site has a web address to itself, it also needs these two files. As a folder of a bigger site, it doesn't.
 if (exists('public/robots.txt')) {
   save('public/robots.txt', `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${settings.address}sitemap.xml\n`);
+  const urls = multi ? SITES.map(siteOrigin) : [settings.address];
   save(
     'public/sitemap.xml',
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${esc(settings.address)}</loc><changefreq>daily</changefreq></url>\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+      .map(u => `  <url><loc>${esc(u)}</loc><changefreq>daily</changefreq></url>`)
+      .join('\n')}\n</urlset>\n`,
   );
 }
 console.log(`The page now says "${title}" at ${settings.address}`);

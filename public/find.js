@@ -148,8 +148,9 @@ const WAYS = [
   [['weekend', 'weekends', 'fin de semana'], 'weekend'],
   [['day shift', 'days'], 'day'],
 ];
-// Everything here is local, so naming the city or state doesn't narrow anything.
-const LOCAL = [settings.city, ...settings.states.flatMap(x => [x.name, x.code])].join(' ').toLowerCase().split(' ');
+// Everything here is in our state(s), so naming the state doesn't narrow anything.
+// City names stay searchable so visitors across the Front Range can search e.g. "nurse colorado springs".
+const LOCAL = settings.states.flatMap(x => [x.name, x.code]).join(' ').toLowerCase().split(' ');
 const SKIP = new Set(
   'a an the and or of in at for to near me with my jobs job work works working hiring position positions career careers opening openings wanted needed any some metro area trabajo trabajos empleo empleos de en la el los las para y un una cerca'
     .split(' ')

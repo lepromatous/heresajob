@@ -7,7 +7,8 @@ export const TABLES = [
     id TEXT PRIMARY KEY, key TEXT NOT NULL, status TEXT NOT NULL, name TEXT NOT NULL, emp TEXT NOT NULL,
     role TEXT NOT NULL, langs TEXT NOT NULL, offers TEXT NOT NULL, about TEXT NOT NULL, contact TEXT NOT NULL,
     weekly INTEGER NOT NULL, made INTEGER NOT NULL,
-    alert TEXT NOT NULL DEFAULT '', alert_ok INTEGER NOT NULL DEFAULT 0, lang TEXT NOT NULL DEFAULT 'en')`,
+    alert TEXT NOT NULL DEFAULT '', alert_ok INTEGER NOT NULL DEFAULT 0, lang TEXT NOT NULL DEFAULT 'en',
+    town TEXT NOT NULL DEFAULT '', region TEXT NOT NULL DEFAULT '')`,
   // Notes to volunteers, and problem reports. Deleted after 30 days.
   `CREATE TABLE IF NOT EXISTS notes (
     id TEXT PRIMARY KEY, key TEXT NOT NULL, helper TEXT NOT NULL, status TEXT NOT NULL, name TEXT NOT NULL,
@@ -25,14 +26,38 @@ export const TABLES = [
 const read = async db =>
   Object.fromEntries((await db.prepare('SELECT key, value FROM settings').all()).results.map(r => [r.key, r.value]));
 
+const migrated = new WeakSet();
+
+/** Idempotently adds Front Range town/region columns to older People databases on first access. */
+async function ensureColumns(db) {
+  if (migrated.has(db)) return;
+  const info = await db.prepare('PRAGMA table_info(helpers)').all();
+  const cols = new Set((info.results ?? []).map(r => r.name));
+  const alters = [];
+  if (!cols.has('town')) alters.push("ALTER TABLE helpers ADD COLUMN town TEXT NOT NULL DEFAULT ''");
+  if (!cols.has('region')) alters.push("ALTER TABLE helpers ADD COLUMN region TEXT NOT NULL DEFAULT ''");
+  if (alters.length) {
+    try {
+      await db.batch(alters.map(sql => db.prepare(sql)));
+    } catch (error) {
+      if (!/duplicate column/i.test(error?.message ?? '')) throw error;
+    }
+  }
+  migrated.add(db);
+}
+
 /** The settings table as an object. In a brand-new database, makes the tables first. */
 export async function readSettings(db) {
   const found = await read(db).catch(error => {
     if (/no such table/i.test(error?.message ?? '')) return {};
     throw error;
   });
-  if (found.salt) return found;
+  if (found.salt) {
+    await ensureColumns(db);
+    return found;
+  }
   await db.batch(TABLES.map(sql => db.prepare(sql)));
+  await ensureColumns(db);
   const salt = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join('');
   await db.prepare("INSERT OR IGNORE INTO settings VALUES ('salt', ?1)").bind(salt).run(); // two first visitors can't clash
   return read(db);

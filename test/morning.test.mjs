@@ -25,6 +25,7 @@ test('two mornings, one with sources down', { timeout: 120000 }, () => {
   E.workday = E.workday.filter(e => ['denver', 'dhealth', 'jeffco', 'rtd', 'kbi'].includes(e.id));
   E.oracle = [];
   E.bamboohr = [];
+  E.pageup = [];
   E.published = [];
   E.waypoint = []; // The two-day hospital feed and outage fixture lives in hospitals.test.mjs.
   E.federalCourts = false;

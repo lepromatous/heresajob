@@ -88,11 +88,11 @@ export async function usajobs(cfg, env, ask = get) {
   const out = new Map();
   const key = env.USAJOBS_KEY.trim();
   const email = env.USAJOBS_EMAIL.trim();
-  // First the nearby jobs, then the ones done from home anywhere in the country.
-  for (const where of [
-    { LocationName: cfg.place ?? `${settings.city}, ${settings.states[0].name}`, Radius: cfg.miles },
-    { RemoteIndicator: 'True' },
-  ])
+  // First the nearby/statewide jobs, then the ones done from home anywhere in the country.
+  const localQuery = cfg.statewide
+    ? { LocationName: cfg.place ?? settings.states[0].name }
+    : { LocationName: cfg.place ?? `${settings.city}, ${settings.states[0].name}`, Radius: cfg.miles };
+  for (const where of [localQuery, { RemoteIndicator: 'True' }])
     for (let page = 1; page <= 6; page++) {
       const q = new URLSearchParams({ ...where, ResultsPerPage: 250, Page: page, Fields: 'Full' });
       // The site knows its users by the email they signed up with, sent as the program's name.

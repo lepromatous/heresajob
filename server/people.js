@@ -1,6 +1,9 @@
 // "Neighbors who'll help": people who offered to talk with someone applying where they work.
 // The rest of the site keeps everything on the visitor's own device. This part can't, so it keeps as little as it can:
 // a volunteer's listing, and notes that are deleted after 30 days. Nobody sees anyone's phone or email until the volunteer says yes.
+import settings from '../public/community/settings.js';
+import { REGION_BY_ID, SITE_BY_HOST, regionOfTown, siteOrigin } from '../public/community/sites.js';
+import { TOWNS } from '../public/community/towns.js';
 import { mailOn, send } from './mail.js';
 import { readSettings } from './tables.js';
 const DAY = 864e5;
@@ -74,6 +77,23 @@ const safe = (...all) => {
     if (w) throw new No(w);
   }
 };
+const placeOf = x => {
+  const rawTown = line(x?.town, 50);
+  const town = Object.hasOwn(TOWNS, rawTown) ? rawTown : '';
+  const rawRegion = line(x?.region, 20).toLowerCase();
+  const region =
+    rawRegion === 'all' || Object.hasOwn(REGION_BY_ID, rawRegion) ? rawRegion : town ? regionOfTown(town) : '';
+  return { town, region };
+};
+const originOf = req => {
+  try {
+    const host = new URL(req.url).hostname.toLowerCase();
+    if (SITE_BY_HOST[host]) return siteOrigin(SITE_BY_HOST[host]);
+  } catch {
+    /* fallback below */
+  }
+  return settings.address;
+};
 
 async function owner(db, table, x) {
   const id = String(x?.id ?? '');
@@ -119,6 +139,7 @@ async function askFirst(db, env, salt, table, id, to, lang, req) {
     'confirm',
     lang,
     await link(db, table, id, table === 'helpers' ? 'okmine' : table === 'notes' ? 'oknote' : 'okboss'),
+    originOf(req),
   );
 }
 // The reviewer hears about new things at most six times a day. The link opens the review page on any device for 30 days.
@@ -169,6 +190,8 @@ const open = r => ({
   langs: r.langs,
   offers: r.offers.split(','),
   about: r.about,
+  town: r.town ?? '',
+  region: r.region ?? '',
 });
 export async function tidy(db) {
   const now = Date.now();
@@ -211,6 +234,7 @@ const DO = {
     const role = need(line(x.role, 60), 'role');
     const langs = line(x.langs, 60) || 'English';
     const about = line(x.about, 200);
+    const { town, region } = placeOf(x);
     const offers = OFFERS.filter(o => Array.isArray(x.offers) && x.offers.includes(o));
     const weekly = Math.min(10, Math.max(1, Math.round(+x.weekly) || 3));
     if (!offers.length) throw new No('offers');
@@ -224,9 +248,25 @@ const DO = {
     const key = random(16);
     await db
       .prepare(
-        "INSERT INTO helpers (id, key, status, name, emp, role, langs, offers, about, contact, weekly, made, alert, lang) VALUES (?1, ?2, 'pending', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
+        "INSERT INTO helpers (id, key, status, name, emp, role, langs, offers, about, contact, weekly, made, alert, lang, town, region) VALUES (?1, ?2, 'pending', ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)",
       )
-      .bind(id, await hash(key), name, emp, role, langs, offers.join(','), about, to, weekly, Date.now(), alert, lang)
+      .bind(
+        id,
+        await hash(key),
+        name,
+        emp,
+        role,
+        langs,
+        offers.join(','),
+        about,
+        to,
+        weekly,
+        Date.now(),
+        alert,
+        lang,
+        town,
+        region,
+      )
       .run();
     later(askFirst(db, env, set.salt, 'helpers', id, alert, lang, req));
     later(tellBoss(db, env, set));
@@ -274,7 +314,7 @@ const DO = {
       .bind(x.say, reply, Date.now(), n.id)
       .run();
     if (n.alert && n.alert_ok)
-      later(link(db, 'notes', n.id, 'note').then(l => send(env, db, n.alert, 'answer', n.lang, l)));
+      later(link(db, 'notes', n.id, 'note').then(l => send(env, db, n.alert, 'answer', n.lang, l, originOf(req))));
     return DO.mine(db, x);
   },
   // The parts someone can change without a new review. A new name, employer or job means a new listing.
@@ -287,12 +327,14 @@ const DO = {
     const to = contact(x.contact);
     const alert = x.alert === undefined ? r.alert : alertTo(x.alert);
     const fresh = alert !== r.alert;
+    const { town, region } =
+      x.town === undefined && x.region === undefined ? { town: r.town ?? '', region: r.region ?? '' } : placeOf(x);
     safe(langs);
     await db
       .prepare(
-        'UPDATE helpers SET langs = ?1, offers = ?2, contact = ?3, weekly = ?4, alert = ?5, alert_ok = ?6, lang = ?7 WHERE id = ?8',
+        'UPDATE helpers SET langs = ?1, offers = ?2, contact = ?3, weekly = ?4, alert = ?5, alert_ok = ?6, lang = ?7, town = ?8, region = ?9 WHERE id = ?10',
       )
-      .bind(langs, offers.join(','), to, weekly, alert, fresh ? 0 : r.alert_ok, tongue(x.lang), r.id)
+      .bind(langs, offers.join(','), to, weekly, alert, fresh ? 0 : r.alert_ok, tongue(x.lang), town, region, r.id)
       .run();
     if (alert && (fresh || !r.alert_ok))
       later(askFirst(db, env, set.salt, 'helpers', r.id, alert, tongue(x.lang), req));
@@ -365,7 +407,7 @@ const DO = {
       .run();
     later(askFirst(db, env, set.salt, 'notes', id, alert, lang, req));
     if (to.alert && to.alert_ok)
-      later(link(db, 'helpers', to.id, 'mine').then(l => send(env, db, to.alert, 'note', to.lang, l)));
+      later(link(db, 'helpers', to.id, 'mine').then(l => send(env, db, to.alert, 'note', to.lang, l, originOf(req))));
     return { id, key };
   },
   async check(db, x) {
@@ -469,7 +511,7 @@ const REVIEW = {
       const was = await db.prepare('SELECT * FROM helpers WHERE id = ?1').bind(id).first();
       await db.prepare('UPDATE helpers SET status = ?1 WHERE id = ?2').bind(x.to, id).run();
       if (x.to === 'ok' && was?.status === 'pending' && was.alert && was.alert_ok)
-        later(link(db, 'helpers', id, 'mine').then(l => send(env, db, was.alert, 'live', was.lang, l)));
+        later(link(db, 'helpers', id, 'mine').then(l => send(env, db, was.alert, 'live', was.lang, l, originOf(req))));
     } else throw new No('gone');
     return REVIEW.queue(db, x, req, set);
   },

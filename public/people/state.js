@@ -3,6 +3,7 @@
 import { t } from '../format.js';
 import { PEOPLE_WORDS } from './words.js';
 import { refresh } from '../router.js';
+import { app } from '../state.js';
 
 export const PEOPLE_STORE = 'people1';
 
@@ -194,6 +195,7 @@ export const people = {
   formError: '',
   message: '',
   search: '',
+  area: app.site?.region || 'all',
   confirmDelete: 0,
   reporting: '',
   reviewOpen: false,

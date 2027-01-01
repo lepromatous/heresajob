@@ -1,9 +1,11 @@
-// The Sort and Filters controls. Search results and the jobs that fit a resume both use them, each with its own choices.
+// The Sort and Filters controls, plus the Front Range location bar and compact corridor map.
 import { kindNames } from '../cards.js';
+import { REGIONS, REGION_BY_ID, SITES, regionLabel, regionOfTown } from '../community/sites.js';
+import { corridorMap, regionCounts } from '../corridor-map.js';
 import { inUse } from '../filters.js';
-import { esc, number, t } from '../format.js';
-import { TOWNS as PLACES } from '../places.js';
-import { app } from '../state.js';
+import { esc, langIndex, number, t } from '../format.js';
+import { TOWNS as PLACES, remote } from '../places.js';
+import { app, defaultRadius } from '../state.js';
 
 // "Best match" means nothing without a search or a resume, so then employers take turns.
 const hasBest = filters => filters === app.fitFilters || !!filters.q;
@@ -21,9 +23,10 @@ const postedName = v => (+v === 1 ? t('f_p1') : t('f_pN', { n: v }));
 const shiftName = v => t(v === 'eve' ? 'f_eve' : 'sh_' + v);
 const choiceName = (name, v, filters) =>
   ({
+    region: () => regionLabel(v, langIndex()) || v,
     kind: () => t('k_' + v),
     emp: () => v,
-    dist: () => t('f_of', { x: t('f_mi', { n: v }), y: filters.town }),
+    dist: () => t('f_of', { x: t('f_mi', { n: v }), y: filters.town || app.site.city }),
     pay: () => t('f_payMin', { n: v }),
     hours: () => t('h_' + v),
     shift: () => shiftName(v),
@@ -55,6 +58,103 @@ const townMenu = (town, label, any) => {
     </select></label
   >`;
 };
+
+/** Compact location anchor bar, Craigslist-style "Include nearby areas" toggle, corridor SVG map & region chips. */
+export function locationStrip(filters, jobs) {
+  if (SITES.length < 2 || !REGIONS.length) return '';
+  const anchorTown = filters.town || app.site.city;
+  const anchorRegion = regionOfTown(anchorTown) || app.site.region;
+  const activeRegion = filters.region || '';
+  const dist = String(filters.dist || '');
+  const baseDist = defaultRadius();
+  const nearbyOn = !activeRegion && (!dist || +dist > +baseDist);
+  const counts = regionCounts(jobs);
+  const remoteCount = jobs.filter(remote).length;
+  const i = langIndex();
+
+  const statusText = activeRegion
+    ? regionLabel(activeRegion, i)
+    : dist
+      ? t('loc_around', { n: dist, p: anchorTown })
+      : t('loc_all');
+
+  const radii = [
+    ['10', t('loc_mi', { n: 10 })],
+    ['25', t('loc_mi', { n: 25 })],
+    ['50', t('loc_mi', { n: 50 })],
+    ['', t('loc_all')],
+  ];
+
+  return /* HTML */ `<div class="locbar" aria-label="${esc(t('loc_corridor'))}">
+    <div class="locbar-top">
+      <span class="loc-anchor"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 22s-7-7-7-12a7 7 0 1 1 14 0c0 5-7 12-7 12z" />
+          <circle cx="12" cy="10" r="2.5" /></svg
+        ><b>${esc(statusText)}</b></span
+      >
+      <button
+        class="chip nearby-btn"
+        data-a="nearby"
+        aria-pressed="${nearbyOn}"
+      >
+        ${esc(t('loc_nearby'))}
+      </button>
+      <div class="radii" role="group" aria-label="${esc(t('f_dist'))}">
+        ${radii
+          .map(
+            ([val, label]) =>
+              /* HTML */ `<button
+                class="rad"
+                data-a="radius"
+                data-k="${val}"
+                aria-pressed="${!activeRegion && dist === val}"
+              >
+                ${esc(label)}
+              </button>`,
+          )
+          .join('')}
+      </div>
+      <button
+        class="chip map-toggle"
+        data-a="maptoggle"
+        aria-expanded="${!!app.mapOpen}"
+        aria-controls="corridor-map"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2V6zm6-2v14m6-12v14" /></svg
+        >${esc(t(app.mapOpen ? 'loc_mapHide' : 'loc_map'))}
+      </button>
+    </div>
+    ${corridorMap({
+      jobs,
+      activeRegion,
+      anchorRegion,
+      dist,
+      expanded: app.mapOpen,
+    })}
+    <div class="regchips" role="group" aria-label="${esc(t('f_region'))}">
+      ${REGIONS.map(
+        r =>
+          /* HTML */ `<button
+            class="chip reg"
+            data-a="region"
+            data-k="${r.id}"
+            aria-pressed="${activeRegion === r.id}"
+          >
+            ${esc(i ? r.es : r.en)} <i>${number(counts[r.id] ?? 0)}</i>
+          </button>`,
+      ).join('')}<button
+        class="chip reg"
+        data-a="where"
+        data-k="${filters.where === 'home' ? 'all' : 'home'}"
+        aria-pressed="${filters.where === 'home'}"
+      >
+        ${esc(t('fw_home'))} <i>${number(remoteCount)}</i>
+      </button>
+    </div>
+  </div>`;
+}
 
 /** The box of filters. `results` comes from narrow(), and `shown` is how many jobs are left. */
 export const filterBox = (filters, results, shown) => {
@@ -102,6 +202,21 @@ export const filterBox = (filters, results, shown) => {
           .slice(0, 100)
           .map(([name, n]) => [name, name, n]),
       )}
+      ${
+        REGIONS.length
+          ? menu(
+              'region',
+              filters.region,
+              t('f_region'),
+              counted(
+                'region',
+                REGIONS.map(r => r.id),
+                id => regionLabel(id, langIndex()),
+              ),
+              'loc_all',
+            )
+          : ''
+      }
       ${filters.sort === 'near' && !filters.town ? '' : townMenu(filters.town, t('f_town'), t('f_any'))}
       ${
         filters.town
@@ -109,8 +224,8 @@ export const filterBox = (filters, results, shown) => {
               'dist',
               filters.dist,
               t('f_dist'),
-              counted('dist', [5, 10, 20], n => t('f_mi', { n })),
-              'f_any',
+              counted('dist', [10, 25, 50], n => t('f_mi', { n })),
+              'loc_all',
             )
           : ''
       }
@@ -162,3 +277,5 @@ export const toolRow = filters => {
         : ''
     }`;
 };
+
+export { REGION_BY_ID };

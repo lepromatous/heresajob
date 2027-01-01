@@ -21,6 +21,9 @@ export const runPeople = async f => {
 };
 
 export const peopleActions = {
+  parea(d) {
+    people.area = d.k || 'all';
+  },
   pquiet(d) {
     const x = people.keys.sent.find(y => y.id === d.id);
     runPeople(async () => {

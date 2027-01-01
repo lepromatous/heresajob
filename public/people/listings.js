@@ -1,5 +1,6 @@
 // How volunteers appear: in the list, on a job page and in a search.
-import { esc, plainName, slug, t } from '../format.js';
+import { REGIONS, regionLabel } from '../community/sites.js';
+import { esc, langIndex, plainName, slug, t } from '../format.js';
 import { people, peopleOpen } from './state.js';
 import { matchedEmployers } from '../screens/home.js';
 
@@ -13,11 +14,22 @@ export const helpersAt = e => {
   });
 };
 
-export const helperTags = p =>
-  [
+export const helperArea = p => {
+  if (!REGIONS.length) return '';
+  if (p.town) return p.town;
+  if (p.region === 'all') return t('pp_allAreas');
+  if (p.region) return regionLabel(p.region, langIndex());
+  return t('pp_legacyArea');
+};
+
+export const helperTags = p => {
+  const area = helperArea(p);
+  return [
+    area ? /* HTML */ `<span>${esc(area)}</span>` : '',
     /^(english|inglés)$/i.test(p.langs.trim()) ? '' : /* HTML */ `<span>${esc(t('pp_speaks', { x: p.langs }))}</span>`,
     ...p.offers.map(o => /* HTML */ `<span class="yes">${esc(t('o_' + o))}</span>`),
   ].join('');
+};
 
 export const writeButton = (p, job, big) =>
   p.full
@@ -84,18 +96,31 @@ export const helperTag = j => {
   return k ? /* HTML */ `<span class="yes">${esc(k === 1 ? t('pp_tag1') : t('pp_tag', { n: k }))}</span>` : '';
 };
 
+const matchesArea = (p, area) => {
+  if (!area || area === 'all') return true;
+  if (p.region === 'all') return true;
+  if (p.region) return p.region === area;
+  return area === 'metro'; // existing pre-expansion helpers belong to Denver Metro
+};
+
 export const helperList = () => {
   const x = plainName(people.search);
   const mineEmps = new Set(matchedEmployers().map(plainName));
-  const l = (people.list ?? [])
-    .filter(p => !x || plainName(`${p.emp} ${p.role} ${p.langs}`).includes(x))
-    .sort((a, b) => mineEmps.has(plainName(b.emp)) - mineEmps.has(plainName(a.emp)) || a.full - b.full);
-  return l.length
-    ? /* HTML */ `<ul class="ppl">
-        ${l
-          .slice(0, 100)
-          .map(p => helperCard(p))
-          .join('')}
-      </ul>`
-    : /* HTML */ `<p class="note">${esc(t(people.list?.length ? 'pp_none' : 'pp_0'))}</p>`;
+  const all = (people.list ?? []).filter(p => !x || plainName(`${p.emp} ${p.role} ${p.langs} ${p.town}`).includes(x));
+  const area = REGIONS.length ? people.area || 'all' : 'all';
+  const local = area === 'all' ? all : all.filter(p => matchesArea(p, area));
+  const fellBack = area !== 'all' && !local.length && all.length > 0;
+  const shown = (fellBack ? all : local).sort(
+    (a, b) => mineEmps.has(plainName(b.emp)) - mineEmps.has(plainName(a.emp)) || a.full - b.full,
+  );
+  if (!shown.length) return /* HTML */ `<p class="note">${esc(t(people.list?.length ? 'pp_none' : 'pp_0'))}</p>`;
+  const note = fellBack
+    ? /* HTML */ `<p class="note">${esc(t('pp_fallback', { a: regionLabel(area, langIndex()) }))}</p>`
+    : '';
+  return /* HTML */ `${note}<ul class="ppl">
+    ${shown
+      .slice(0, 100)
+      .map(p => helperCard(p))
+      .join('')}
+  </ul>`;
 };

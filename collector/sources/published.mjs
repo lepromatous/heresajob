@@ -18,7 +18,13 @@ const OUR_TOWN_PAGE = new RegExp(
   `/location/(${Object.keys(TOWNS).map(slug).join('|')})-(${settings.states.map(s => slug(s.name)).join('|')})-`,
 );
 const path = url => decodeURIComponent(new URL(url).pathname);
-const isJob = url => /\/jobs?\/.*\d|JobDetail/i.test(path(url));
+const isJob = (url, employer) => {
+  const p = path(url);
+  if (/\/jobs?\/.*\d|JobDetail/i.test(p)) return true;
+  if (employer?.all && /^\/jobs?\/[^/]+\/?$/i.test(p))
+    return !/^\/jobs?\/(?:search|locations?|categories|departments?|pages?|all)\/?$/i.test(p);
+  return false;
+};
 
 /** The addresses in a sitemap, following a sitemap of sitemaps one step down. */
 export async function addresses(list, ask, most = 12) {
@@ -185,7 +191,7 @@ export async function published(
   const all = (employer.list ? await addresses(employer.list, ask) : [...towns.keys()]).filter(may);
 
   const here = new Set(
-    all.filter(url => isJob(url) && (employer.all || employer.search || OUR_TOWNS.test(slug(path(url))))),
+    all.filter(url => isJob(url, employer) && (employer.all || employer.search || OUR_TOWNS.test(slug(path(url))))),
   );
   // Some sites also keep a page for each town, which lists the jobs open in several places.
   for (const url of all.filter(url => OUR_TOWN_PAGE.test(path(url))).slice(0, 12)) {
@@ -194,7 +200,7 @@ export async function published(
     const page = await ask(url).catch(() => '');
     for (const [, link] of page.matchAll(/href="([^"#?]+)"/g)) {
       const job = URL.parse(decode(link), origin)?.href;
-      if (job && isJob(job) && may(job)) here.add(job);
+      if (job && isJob(job, employer) && may(job)) here.add(job);
     }
   }
 
