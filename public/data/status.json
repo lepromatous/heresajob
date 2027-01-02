@@ -1,6 +1,6 @@
 {
  "day": "2027-01-01",
- "jobs": 13115,
+ "jobs": 13112,
  "sources": [
   {
    "src": "wp-accentcare",
@@ -44,7 +44,7 @@
    "name": "Allied Universal",
    "jobs": 70,
    "day": "2027-01-01",
-   "left": 8915
+   "left": 8765
   },
   {
    "src": "gh-altaresourcetechnologiesinc",
@@ -173,7 +173,7 @@
   {
    "src": "banner",
    "name": "Banner Health",
-   "jobs": 26,
+   "jobs": 25,
    "day": "2027-01-01"
   },
   {
@@ -250,7 +250,7 @@
   {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
-   "jobs": 100,
+   "jobs": 99,
    "day": "2027-01-01"
   },
   {
@@ -311,14 +311,8 @@
   {
    "src": "aurora",
    "name": "City of Aurora",
-   "jobs": 42,
-   "day": "2027-01-01",
-   "backup": "Stapply",
-   "confirmed": 41,
-   "screened": 42,
-   "careers": [
-    "https://auroragov.wd1.myworkdayjobs.com/Careers"
-   ]
+   "jobs": 41,
+   "day": "2027-01-01"
   },
   {
    "src": "bouldercity",

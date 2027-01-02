@@ -1,116 +1,166 @@
-Fri Jan  1 21:26:29 UTC 2027
- back to the right jobs
+Sat Jan  2 03:35:50 UTC 2027
+ - a featured listing confirms only a matching local employer link
+  ---
+  duration_ms: 2.091453
+  type: 'test'
+  ...
+# Subtest: a board rate limit stops further requests without discarding the earlier page
+ok 8 - a board rate limit stops further requests without discarding the earlier page
+  ---
+  duration_ms: 2.703071
+  type: 'test'
+  ...
+# Workday: listed 0 of 1 employers and read 0 postings in 1 requests; 0 left for later; turned away 1 times
+# TJX via careers: 1 confirmed, 0 retained
+# 1 jobs from 1 sources; 0 closed since the last run
+# Subtest: a Workday employer recovers on-demand in the same run when a previously direct host challenges
+ok 9 - a Workday employer recovers on-demand in the same run when a previously direct host challenges
+  ---
+  duration_ms: 159.100628
+  type: 'test'
+  ...
+# Subtest: every job gets its own steady number
+ok 10 - every job gets its own steady number
+  ---
+  duration_ms: 1.301095
+  type: 'test'
+  ...
+# Subtest: the list holds the jobs, the rules and only what the person said
+ok 11 - the list holds the jobs, the rules and only what the person said
+  ---
+  duration_ms: 0.767073
+  type: 'test'
+  ...
+# Subtest: looking at hospitals’ own sites is asked for only when the person ticks it
+ok 12 - looking at hospitals’ own sites is asked for only when the person ticks it
+  ---
+  duration_ms: 0.264037
+  type: 'test'
+  ...
+# Subtest: unanswered questions are never guessed
+ok 13 - unanswered questions are never guessed
+  ---
+  duration_ms: 0.144948
+  type: 'test'
+  ...
+# Subtest: groups of ten, closing soonest first
+ok 14 - groups of ten, closing soonest first
+  ---
+  duration_ms: 13.55721
+  type: 'test'
+  ...
+# Subtest: results come back to the right jobs
 ok 15 - results come back to the right jobs
   ---
-  duration_ms: 1.010137
+  duration_ms: 0.73144
   type: 'test'
   ...
 # Subtest: warnings are plain facts
 ok 16 - warnings are plain facts
   ---
-  duration_ms: 0.613275
+  duration_ms: 0.406751
   type: 'test'
   ...
 # Subtest: Word files: written, read back, and accents kept
 ok 17 - Word files: written, read back, and accents kept
   ---
-  duration_ms: 4.187601
+  duration_ms: 2.886367
   type: 'test'
   ...
 # Subtest: CU Boulder follows offsets, reads deadlines, and keeps jobs across occupations
 ok 18 - CU Boulder follows offsets, reads deadlines, and keeps jobs across occupations
   ---
-  duration_ms: 53.852898
+  duration_ms: 50.052496
   type: 'test'
   ...
 # Subtest: Google keeps long IDs intact, follows pages, and rejects a truncated search
 ok 19 - Google keeps long IDs intact, follows pages, and rejects a truncated search
   ---
-  duration_ms: 21.800896
+  duration_ms: 20.079536
   type: 'test'
   ...
 # Subtest: Workday searches Boulder independently of the Denver and state result limits
 ok 20 - Workday searches Boulder independently of the Denver and state result limits
   ---
-  duration_ms: 364.515657
+  duration_ms: 24.398951
   type: 'test'
   ...
 # Subtest: city shortcuts and typed searches match the same jobs in both languages
 ok 21 - city shortcuts and typed searches match the same jobs in both languages
   ---
-  duration_ms: 295.216085
+  duration_ms: 322.85685
   type: 'test'
   ...
 # Subtest: outlying towns match locally without pulling in other states
 ok 22 - outlying towns match locally without pulling in other states
   ---
-  duration_ms: 6.887293
+  duration_ms: 3.535542
   type: 'test'
   ...
 # Subtest: custodian: pay, no diploma, evening shift, bus pass, last day
 ok 23 - custodian: pay, no diploma, evening shift, bus pass, last day
   ---
-  duration_ms: 14.679276
+  duration_ms: 22.109
   type: 'test'
   ...
 # Subtest: nurse: license, night shift, associate degree
 ok 24 - nurse: license, night shift, associate degree
   ---
-  duration_ms: 8.048571
+  duration_ms: 13.076308
   type: 'test'
   ...
 # Subtest: heating technician: recruiter number kept, disability desk skipped
 ok 25 - heating technician: recruiter number kept, disability desk skipped
   ---
-  duration_ms: 3.878334
+  duration_ms: 6.233907
   type: 'test'
   ...
 # Subtest: library utility worker: nothing required but a license
 ok 26 - library utility worker: nothing required but a license
   ---
-  duration_ms: 3.593471
+  duration_ms: 5.6971
   type: 'test'
   ...
 # Subtest: body mechanic: commercial license and the safer deadline
 ok 27 - body mechanic: commercial license and the safer deadline
   ---
-  duration_ms: 1.399685
+  duration_ms: 2.311753
   type: 'test'
   ...
 # Subtest: government feed: pay, deadline, lowest schooling; other states and far towns dropped
 ok 28 - government feed: pay, deadline, lowest schooling; other states and far towns dropped
   ---
-  duration_ms: 5.747865
+  duration_ms: 9.052051
   type: 'test'
   ...
 # Subtest: pay reader ignores bonuses and money that is not a wage
 ok 29 - pay reader ignores bonuses and money that is not a wage
   ---
-  duration_ms: 0.81927
+  duration_ms: 2.267047
   type: 'test'
   ...
 # Subtest: sorting real titles seen today
 ok 30 - sorting real titles seen today
   ---
-  duration_ms: 8.459819
+  duration_ms: 17.53003
   type: 'test'
   ...
 # Subtest: shift words
 ok 31 - shift words
   ---
-  duration_ms: 0.491488
+  duration_ms: 0.594593
   type: 'test'
   ...
 # Subtest: places
 ok 32 - places
   ---
-  duration_ms: 0.65334
+  duration_ms: 1.006472
   type: 'test'
   ...
 # Subtest: robots rules as published
 ok 33 - robots rules as published
   ---
-  duration_ms: 0.651597
+  duration_ms: 0.93853
   type: 'test'
   ...
 # Federal jobs, nearby: 0 of 0 on page 1, 1 kept
@@ -118,249 +168,249 @@ ok 33 - robots rules as published
 # Subtest: whole morning for one employer, then a second day that reuses what it has
 ok 34 - whole morning for one employer, then a second day that reuses what it has
   ---
-  duration_ms: 315.907449
+  duration_ms: 38.02218
   type: 'test'
   ...
 # Subtest: repeats, expired jobs, reposts and closings
 ok 35 - repeats, expired jobs, reposts and closings
   ---
-  duration_ms: 1.279219
+  duration_ms: 1.100073
   type: 'test'
   ...
 # Subtest: federal feed
 ok 36 - federal feed
   ---
-  duration_ms: 1.958017
+  duration_ms: 1.658131
   type: 'test'
   ...
 # Subtest: federal jobs: the email goes alone, remote ones count, closed ones and other states do not
 ok 37 - federal jobs: the email goes alone, remote ones count, closed ones and other states do not
   ---
-  duration_ms: 46.032222
+  duration_ms: 29.785344
   type: 'test'
   ...
 # Subtest: federal: standing notices and posts for serving officers are left out, and job numbers name the work
 ok 38 - federal: standing notices and posts for serving officers are left out, and job numbers name the work
   ---
-  duration_ms: 5.261917
+  duration_ms: 7.928974
   type: 'test'
   ...
 # Subtest: employers in many states: only metro Denver gets through
 ok 39 - employers in many states: only metro Denver gets through
   ---
-  duration_ms: 4.361025
+  duration_ms: 4.563958
   type: 'test'
   ...
 # Subtest: biotech plant, arena kitchen, clinic, school district
 ok 40 - biotech plant, arena kitchen, clinic, school district
   ---
-  duration_ms: 3.808583
+  duration_ms: 2.796742
   type: 'test'
   ...
 # Subtest: company job boards
 ok 41 - company job boards
   ---
-  duration_ms: 4.600252
+  duration_ms: 4.300672
   type: 'test'
   ...
 # Subtest: a clinic whose name gives no town is looked up once, then remembered
 ok 42 - a clinic whose name gives no town is looked up once, then remembered
   ---
-  duration_ms: 17.645906
+  duration_ms: 12.913363
   type: 'test'
   ...
 # Subtest: everything comes back in an empty browser
 ok 43 - everything comes back in an empty browser
   ---
-  duration_ms: 3.525415
+  duration_ms: 4.001742
   type: 'test'
   ...
 # Subtest: the reviewer’s key never goes in the file
 ok 44 - the reviewer’s key never goes in the file
   ---
-  duration_ms: 0.355464
+  duration_ms: 0.373652
   type: 'test'
   ...
 # Subtest: loading adds to what’s here and loses no job or step
 ok 45 - loading adds to what’s here and loses no job or step
   ---
-  duration_ms: 0.638372
+  duration_ms: 0.562815
   type: 'test'
   ...
 # Subtest: an old copy still opens, and other files are refused
 ok 46 - an old copy still opens, and other files are refused
   ---
-  duration_ms: 0.667326
+  duration_ms: 0.594764
   type: 'test'
   ...
 # Subtest: a change is noticed, moving around the resume builder isn’t
 ok 47 - a change is noticed, moving around the resume builder isn’t
   ---
-  duration_ms: 0.520432
+  duration_ms: 0.513822
   type: 'test'
   ...
 # Subtest: download is visible before restore, even on a first visit, in both languages
 ok 48 - download is visible before restore, even on a first visit, in both languages
   ---
-  duration_ms: 1.554293
+  duration_ms: 1.298982
   type: 'test'
   ...
 # Subtest: recruiting links and state-prefixed alternate locations require the configured employer
 ok 49 - recruiting links and state-prefixed alternate locations require the configured employer
   ---
-  duration_ms: 26.664399
+  duration_ms: 23.382293
   type: 'test'
   ...
 # Subtest: store searches retain the state and only link to local public postings on that board
 ok 50 - store searches retain the state and only link to local public postings on that board
   ---
-  duration_ms: 18.753395
+  duration_ms: 14.084673
   type: 'test'
   ...
 # Subtest: state career pages match a requisition and read structured job details
 ok 51 - state career pages match a requisition and read structured job details
   ---
-  duration_ms: 11.819408
+  duration_ms: 9.849019
   type: 'test'
   ...
 # Subtest: IQVIA requires a matching public listing and a nearby location
 ok 52 - IQVIA requires a matching public listing and a nearby location
   ---
-  duration_ms: 1.540236
+  duration_ms: 1.378561
   type: 'test'
   ...
 # Subtest: archive links are scoped to the configured board and cannot refresh stale or closed jobs as live
 ok 53 - archive links are scoped to the configured board and cannot refresh stale or closed jobs as live
   ---
-  duration_ms: 4.565216
+  duration_ms: 4.174602
   type: 'test'
   ...
 # Subtest: store addresses cannot leak from adjacent Ace application links
 ok 54 - store addresses cannot leak from adjacent Ace application links
   ---
-  duration_ms: 1.267187
+  duration_ms: 1.271601
   type: 'test'
   ...
 # Subtest: the contractor directory only looks up nearby roles and reuses known requisitions
 ok 55 - the contractor directory only looks up nearby roles and reuses known requisitions
   ---
-  duration_ms: 2.787783
+  duration_ms: 1.962409
   type: 'test'
   ...
 # Subtest: each filter keeps the right jobs, and leaves out jobs that don’t say
 ok 56 - each filter keeps the right jobs, and leaves out jobs that don’t say
   ---
-  duration_ms: 3.522148
+  duration_ms: 2.678995
   type: 'test'
   ...
 # Subtest: the number beside a choice is the number you get when you choose it
 ok 57 - the number beside a choice is the number you get when you choose it
   ---
-  duration_ms: 18.420663
+  duration_ms: 9.687842
   type: 'test'
   ...
 # Subtest: sorting: jobs that don’t say come last
 ok 58 - sorting: jobs that don’t say come last
   ---
-  duration_ms: 3.234631
+  duration_ms: 0.46574
   type: 'test'
   ...
 # Subtest: filters in use
 ok 59 - filters in use
   ---
-  duration_ms: 1.188239
+  duration_ms: 0.820022
   type: 'test'
   ...
 # Subtest: equally good results take turns by employer, dated or not
 ok 60 - equally good results take turns by employer, dated or not
   ---
-  duration_ms: 1.149457
+  duration_ms: 0.757478
   type: 'test'
   ...
 # Subtest: a shared word like "manufacturing" doesn’t make a lawyer’s or a salesperson’s job fit a warehouse worker
 ok 61 - a shared word like "manufacturing" doesn’t make a lawyer’s or a salesperson’s job fit a warehouse worker
   ---
-  duration_ms: 42.552843
+  duration_ms: 37.930012
   type: 'test'
   ...
 # Subtest: reads job titles, not schools or employers
 ok 62 - reads job titles, not schools or employers
   ---
-  duration_ms: 32.572463
+  duration_ms: 19.414772
   type: 'test'
   ...
 # Subtest: nothing known, nothing shown
 ok 63 - nothing known, nothing shown
   ---
-  duration_ms: 6.67726
+  duration_ms: 4.015303
   type: 'test'
   ...
 # Subtest: matches the work and says why
 ok 64 - matches the work and says why
   ---
-  duration_ms: 5.372274
+  duration_ms: 3.368151
   type: 'test'
   ...
 # Subtest: never offers a job that needs a license the person hasn’t shown
 ok 65 - never offers a job that needs a license the person hasn’t shown
   ---
-  duration_ms: 6.419198
+  duration_ms: 5.987566
   type: 'test'
   ...
 # Subtest: kinds alone are enough
 ok 66 - kinds alone are enough
   ---
-  duration_ms: 1.341786
+  duration_ms: 0.896177
   type: 'test'
   ...
 # Subtest: a nursing assistant isn’t offered registered nurse jobs
 ok 67 - a nursing assistant isn’t offered registered nurse jobs
   ---
-  duration_ms: 2.330182
+  duration_ms: 3.007159
   type: 'test'
   ...
 # Subtest: company names aren’t taken for jobs
 ok 68 - company names aren’t taken for jobs
   ---
-  duration_ms: 12.990972
+  duration_ms: 8.5826
   type: 'test'
   ...
 # Subtest: people can correct what was read
 ok 69 - people can correct what was read
   ---
-  duration_ms: 3.01961
+  duration_ms: 1.675888
   type: 'test'
   ...
 # Subtest: no clear job titles: falls back to what the resume talks about
 ok 70 - no clear job titles: falls back to what the resume talks about
   ---
-  duration_ms: 1.154486
+  duration_ms: 0.816147
   type: 'test'
   ...
 # Subtest: “transmission” and “admissions” aren’t missions, and a flight attendant isn’t in aerospace engineering
 ok 71 - “transmission” and “admissions” aren’t missions, and a flight attendant isn’t in aerospace engineering
   ---
-  duration_ms: 17.223276
+  duration_ms: 11.526319
   type: 'test'
   ...
-# (node:2470) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:2539) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: sites.js resolves all 5 Front Range subdomains, local overrides, and corridor regions
 ok 72 - sites.js resolves all 5 Front Range subdomains, local overrides, and corridor regions
   ---
-  duration_ms: 3.107148
+  duration_ms: 2.05668
   type: 'test'
   ...
 # Subtest: worker.js rewrites per-city SEO tags, sitemaps, robots.txt, and redirects cleanly
 ok 73 - worker.js rewrites per-city SEO tags, sitemaps, robots.txt, and redirects cleanly
   ---
-  duration_ms: 47.208538
+  duration_ms: 46.948293
   type: 'test'
   ...
 # Subtest: pageup.mjs parses RSS descriptions, pay, closing dates, and multi-campus locations
 ok 74 - pageup.mjs parses RSS descriptions, pay, closing dates, and multi-campus locations
   ---
-  duration_ms: 57.432593
+  duration_ms: 57.312866
   type: 'test'
   ...
 # Federal jobs, nearby: 4 of 4 on page 1, 3 kept
@@ -368,73 +418,73 @@ ok 74 - pageup.mjs parses RSS descriptions, pay, closing dates, and multi-campus
 # Subtest: published.mjs accepts slug-only /jobs/<slug> URLs when employer.all is true (DU fix)
 ok 75 - published.mjs accepts slug-only /jobs/<slug> URLs when employer.all is true (DU fix)
   ---
-  duration_ms: 14.816877
+  duration_ms: 11.634561
   type: 'test'
   ...
 # Subtest: usajobs.mjs statewide mode captures Front Range military & federal hubs while excluding Western Slope
 ok 76 - usajobs.mjs statewide mode captures Front Range military & federal hubs while excluding Western Slope
   ---
-  duration_ms: 22.336767
+  duration_ms: 25.010019
   type: 'test'
   ...
 # Subtest: find.js searches multi-city queries and filters.js supports region filtering & distance-aware mix
 ok 77 - find.js searches multi-city queries and filters.js supports region filtering & distance-aware mix
   ---
-  duration_ms: 20.084711
+  duration_ms: 17.464621
   type: 'test'
   ...
 # Subtest: People D1 migration upgrades older 15-column helpers table without losing existing rows
 ok 78 - People D1 migration upgrades older 15-column helpers table without losing existing rows
   ---
-  duration_ms: 164.821452
+  duration_ms: 34.547661
   type: 'test'
   ...
 # Subtest: spaced out; a busy employer rests while the others go on, and is dropped for the day after a few tries
 ok 79 - spaced out; a busy employer rests while the others go on, and is dropped for the day after a few tries
   ---
-  duration_ms: 33.266449
+  duration_ms: 40.033163
   type: 'test'
   ...
 # Subtest: a Denver posting whose page has not been read yet is still listed, from its address
 ok 80 - a Denver posting whose page has not been read yet is still listed, from its address
   ---
-  duration_ms: 52.669398
+  duration_ms: 47.540973
   type: 'test'
   ...
 # Subtest: a site that asks for a person is tried once and left alone for the rest of the run
 ok 81 - a site that asks for a person is tried once and left alone for the rest of the run
   ---
-  duration_ms: 0.811055
+  duration_ms: 0.722266
   type: 'test'
   ...
 # Subtest: UCHealth paginates by town and recovers overlapping postings with different page boundaries
 ok 82 - UCHealth paginates by town and recovers overlapping postings with different page boundaries
   ---
-  duration_ms: 47.215862
+  duration_ms: 46.345086
   type: 'test'
   ...
 # Subtest: HCA Healthcare and HealthONE find the same jobs across facilities and job categories
 ok 83 - HCA Healthcare and HealthONE find the same jobs across facilities and job categories
   ---
-  duration_ms: 13.511114
+  duration_ms: 17.047445
   type: 'test'
   ...
 # Subtest: wrong employer, town, state and untrusted links never reach the site
 ok 84 - wrong employer, town, state and untrusted links never reach the site
   ---
-  duration_ms: 2.396155
+  duration_ms: 4.485485
   type: 'test'
   ...
 # Subtest: Boulder is in range for both employers, including a five-mile search
 ok 85 - Boulder is in range for both employers, including a five-mile search
   ---
-  duration_ms: 2.293864
+  duration_ms: 3.163022
   type: 'test'
   ...
 # Subtest: a broken page, empty system or unexpected link cannot wipe the prior import
 ok 86 - a broken page, empty system or unexpected link cannot wipe the prior import
   ---
-  duration_ms: 1.757572
+  duration_ms: 2.445344
   type: 'test'
   ...
 # 2 jobs from 2 sources; 0 closed since the last run
@@ -445,25 +495,25 @@ ok 86 - a broken page, empty system or unexpected link cannot wipe the prior imp
 # Subtest: a failed hospital refresh leaves yesterday’s jobs in place and waits until the next local day
 ok 87 - a failed hospital refresh leaves yesterday’s jobs in place and waits until the next local day
   ---
-  duration_ms: 120.053828
+  duration_ms: 151.442476
   type: 'test'
   ...
 # Subtest: named hospital searches keep their employer, role and town even without a local result
 ok 88 - named hospital searches keep their employer, role and town even without a local result
   ---
-  duration_ms: 62.885939
+  duration_ms: 78.214792
   type: 'test'
   ...
 # Subtest: statewide Waypoint systems validate host, optional path prefix, safe job_id, and local metro towns
 ok 89 - statewide Waypoint systems validate host, optional path prefix, safe job_id, and local metro towns
   ---
-  duration_ms: 1.353107
+  duration_ms: 1.666434
   type: 'test'
   ...
 # Subtest: federal courts: only nearby jobs, with pay and dates
 ok 90 - federal courts: only nearby jobs, with pay and dates
   ---
-  duration_ms: 21.478865
+  duration_ms: 27.853311
   type: 'test'
   ...
 # Federal courts: 4 listed in the country, 2 nearby
@@ -471,97 +521,97 @@ ok 90 - federal courts: only nearby jobs, with pay and dates
 # Subtest: federal courts: reads page after page and stops at the end
 ok 91 - federal courts: reads page after page and stops at the end
   ---
-  duration_ms: 9.089256
+  duration_ms: 16.984249
   type: 'test'
   ...
 # Subtest: BambooHR: nearby jobs only, internal ones left out
 ok 92 - BambooHR: nearby jobs only, internal ones left out
   ---
-  duration_ms: 3.59253
+  duration_ms: 4.806232
   type: 'test'
   ...
 # Subtest: legal work is sorted as legal
 ok 93 - legal work is sorted as legal
   ---
-  duration_ms: 12.016963
+  duration_ms: 18.314638
   type: 'test'
   ...
 # Subtest: hospital links carry the person’s words and town
 ok 94 - hospital links carry the person’s words and town
   ---
-  duration_ms: 1.061803
+  duration_ms: 2.144482
   type: 'test'
   ...
 # Subtest: Search and saved jobs work without an assistant in either language
 ok 95 - Search and saved jobs work without an assistant in either language
   ---
-  duration_ms: 168.072988
+  duration_ms: 157.185925
   type: 'test'
   ...
 # Subtest: the scam page says the same in both languages
 ok 96 - the scam page says the same in both languages
   ---
-  duration_ms: 0.692894
+  duration_ms: 0.754323
   type: 'test'
   ...
 # Subtest: two mornings, one with sources down
 ok 97 - two mornings, one with sources down
   ---
-  duration_ms: 3831.999116
+  duration_ms: 3851.937667
   type: 'test'
   ...
 # Subtest: what people saved survives the trip from the old address, accents and size included
 ok 98 - what people saved survives the trip from the old address, accents and size included
   ---
-  duration_ms: 54.172414
+  duration_ms: 80.014837
   type: 'test'
   ...
 # Subtest: nothing already on the new site is lost
 ok 99 - nothing already on the new site is lost
   ---
-  duration_ms: 0.495626
+  duration_ms: 0.63189
   type: 'test'
   ...
 # Subtest: a job posted under San Francisco and also open in Denver is found, once, and the look-up is remembered
 ok 100 - a job posted under San Francisco and also open in Denver is found, once, and the look-up is remembered
   ---
-  duration_ms: 95.721723
+  duration_ms: 87.887816
   type: 'test'
   ...
 # Subtest: addresses run together, and "remote except Colorado", read correctly
 ok 101 - addresses run together, and "remote except Colorado", read correctly
   ---
-  duration_ms: 0.618545
+  duration_ms: 0.675976
   type: 'test'
   ...
 # Subtest: a different company goes first each day and none is lost
 ok 102 - a different company goes first each day and none is lost
   ---
-  duration_ms: 0.333062
+  duration_ms: 0.34593
   type: 'test'
   ...
 # Subtest: the employer’s own search finds Denver jobs its site map leaves out, and jobs open in several cities
 ok 103 - the employer’s own search finds Denver jobs its site map leaves out, and jobs open in several cities
   ---
-  duration_ms: 2.308632
+  duration_ms: 2.513847
   type: 'test'
   ...
 # Subtest: duties become plain lines in both tenses
 ok 104 - duties become plain lines in both tenses
   ---
-  duration_ms: 4.348902
+  duration_ms: 4.341363
   type: 'test'
   ...
 # Subtest: lines that could come out wrong are left out
 ok 105 - lines that could come out wrong are left out
   ---
-  duration_ms: 0.648411
+  duration_ms: 0.767172
   type: 'test'
   ...
 # Subtest: every title leads to a job with duties
 ok 106 - every title leads to a job with duties
   ---
-  duration_ms: 38.850838
+  duration_ms: 42.572948
   type: 'test'
   ...
 # Denver Public Schools: 1 listed, 1 nearby, 1 read
@@ -573,244 +623,244 @@ ok 106 - every title leads to a job with duties
 # Subtest: titles read like titles
 ok 107 - titles read like titles
   ---
-  duration_ms: 2.819616
+  duration_ms: 3.47394
   type: 'test'
   ...
 # Subtest: a posting becomes a job with pay, place, hours and an honest last day
 ok 108 - a posting becomes a job with pay, place, hours and an honest last day
   ---
-  duration_ms: 21.424232
+  duration_ms: 21.472854
   type: 'test'
   ...
 # Subtest: details are read once, other states and filled jobs are left out
 ok 109 - details are read once, other states and filled jobs are left out
   ---
-  duration_ms: 4.674219
+  duration_ms: 4.320932
   type: 'test'
   ...
 # Subtest: when a site says slow down, jobs are still listed
 ok 110 - when a site says slow down, jobs are still listed
   ---
-  duration_ms: 0.86739
+  duration_ms: 0.8649
   type: 'test'
   ...
 # Subtest: school jobs land under the right kind of work
 ok 111 - school jobs land under the right kind of work
   ---
-  duration_ms: 7.807612
+  duration_ms: 7.264746
   type: 'test'
   ...
 # Subtest: lastDay
 ok 112 - lastDay
   ---
-  duration_ms: 0.183994
+  duration_ms: 0.135974
   type: 'test'
   ...
 # Subtest: a run that is out of time never wipes what we had
 ok 113 - a run that is out of time never wipes what we had
   ---
-  duration_ms: 29.322414
+  duration_ms: 18.183412
   type: 'test'
   ...
 # Subtest: grades and team names read naturally
 ok 114 - grades and team names read naturally
   ---
-  duration_ms: 0.229859
+  duration_ms: 0.187001
   type: 'test'
   ...
-# (node:2575) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:2649) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: a listing waits for approval, and contact details show only after a yes
 ok 115 - a listing waits for approval, and contact details show only after a yes
   ---
-  duration_ms: 62.703938
+  duration_ms: 83.000077
   type: 'test'
   ...
 # Subtest: a no shares nothing, and private keys are needed for everything
 ok 116 - a no shares nothing, and private keys are needed for everything
   ---
-  duration_ms: 19.014126
+  duration_ms: 26.686603
   type: 'test'
   ...
 # Subtest: limits, reports, pausing and leaving
 ok 117 - limits, reports, pausing and leaving
   ---
-  duration_ms: 60.502999
+  duration_ms: 65.710995
   type: 'test'
   ...
 # Subtest: a held note and old ones go away
 ok 118 - a held note and old ones go away
   ---
-  duration_ms: 13.826538
+  duration_ms: 11.609504
   type: 'test'
   ...
 # Subtest: missing answers, scams, links and private numbers are turned away
 ok 119 - missing answers, scams, links and private numbers are turned away
   ---
-  duration_ms: 5.522514
+  duration_ms: 11.489223
   type: 'test'
   ...
 # Subtest: a volunteer can change their own listing, needs a contact before a yes, and needs only their own link
 ok 120 - a volunteer can change their own listing, needs a contact before a yes, and needs only their own link
   ---
-  duration_ms: 8.260187
+  duration_ms: 9.626615
   type: 'test'
   ...
 # daily email limit reached
 # Subtest: emails: confirmed first, never carry what someone typed, open the right thing, and stop at the daily limit
 ok 121 - emails: confirmed first, never carry what someone typed, open the right thing, and stop at the daily limit
   ---
-  duration_ms: 18.950246
+  duration_ms: 25.358262
   type: 'test'
   ...
 # Subtest: open to everyone: no code needed to read, join or write, and still none for the review page
 ok 122 - open to everyone: no code needed to read, join or write, and still none for the review page
   ---
-  duration_ms: 4.346562
+  duration_ms: 6.084903
   type: 'test'
   ...
 # Subtest: nobody can use the site to flood inboxes
 ok 123 - nobody can use the site to flood inboxes
   ---
-  duration_ms: 47.812778
+  duration_ms: 64.745524
   type: 'test'
   ...
 # Subtest: one long address and its neighbors count as one connection
 ok 124 - one long address and its neighbors count as one connection
   ---
-  duration_ms: 0.891682
+  duration_ms: 0.85864
   type: 'test'
   ...
 # Subtest: a library full of people can each write a note, but one person can’t write to everyone
 ok 125 - a library full of people can each write a note, but one person can’t write to everyone
   ---
-  duration_ms: 28.585897
+  duration_ms: 34.740856
   type: 'test'
   ...
 # Subtest: problem reports reach only the reviewer, by email link too, at most six emails a day
 ok 126 - problem reports reach only the reviewer, by email link too, at most six emails a day
   ---
-  duration_ms: 15.481976
+  duration_ms: 14.7951
   type: 'test'
   ...
 # Subtest: twenty sent notes are checked with a handful of database calls
 ok 127 - twenty sent notes are checked with a handful of database calls
   ---
-  duration_ms: 11.18527
+  duration_ms: 9.060344
   type: 'test'
   ...
 # Subtest: a brand-new database sets itself up, and People opens once there is a reviewer
 ok 128 - a brand-new database sets itself up, and People opens once there is a reviewer
   ---
-  duration_ms: 3.54039
+  duration_ms: 3.361441
   type: 'test'
   ...
 # Subtest: reads the facts an employer publishes for search engines
 ok 129 - reads the facts an employer publishes for search engines
   ---
-  duration_ms: 28.457799
+  duration_ms: 39.402764
   type: 'test'
   ...
 # Subtest: reads the older way of marking facts, and nested markup in the description
 ok 130 - reads the older way of marking facts, and nested markup in the description
   ---
-  duration_ms: 4.251385
+  duration_ms: 5.443229
   type: 'test'
   ...
 # Subtest: finds pay given as its own fact, in a label, or in words
 ok 131 - finds pay given as its own fact, in a label, or in words
   ---
-  duration_ms: 3.990459
+  duration_ms: 4.906502
   type: 'test'
   ...
 # Subtest: a town of ours in another state doesn’t count, and that page isn’t opened twice
 ok 132 - a town of ours in another state doesn’t count, and that page isn’t opened twice
   ---
-  duration_ms: 13.247946
+  duration_ms: 16.476547
   type: 'test'
   ...
 # Subtest: finds jobs open in several places through the page for our town
 ok 133 - finds jobs open in several places through the page for our town
   ---
-  duration_ms: 3.707712
+  duration_ms: 4.781144
   type: 'test'
   ...
 # Subtest: stays out when robots.txt says so, and says how many pages are left
 ok 134 - stays out when robots.txt says so, and says how many pages are left
   ---
-  duration_ms: 4.671609
+  duration_ms: 4.651419
   type: 'test'
   ...
 # Subtest: an employer with only a search page: reads to the end, skipping jobs offered everywhere
 ok 135 - an employer with only a search page: reads to the end, skipping jobs offered everywhere
   ---
-  duration_ms: 6.009543
+  duration_ms: 6.652836
   type: 'test'
   ...
 # Subtest: follows a list of lists
 ok 136 - follows a list of lists
   ---
-  duration_ms: 0.387713
+  duration_ms: 0.361283
   type: 'test'
   ...
 # Subtest: phenom search reads non-Workday employer boards and links to employer job pages
 ok 137 - phenom search reads non-Workday employer boards and links to employer job pages
   ---
-  duration_ms: 1.879053
+  duration_ms: 1.814276
   type: 'test'
   ...
 # Subtest: remote in some states only
 ok 138 - remote in some states only
   ---
-  duration_ms: 4.572424
+  duration_ms: 4.496717
   type: 'test'
   ...
 # Subtest: Himalayas: its own link, its own name, honest dates
 ok 139 - Himalayas: its own link, its own name, honest dates
   ---
-  duration_ms: 27.502718
+  duration_ms: 27.917037
   type: 'test'
   ...
 # Subtest: Jobicy
 ok 140 - Jobicy
   ---
-  duration_ms: 1.171794
+  duration_ms: 1.247474
   type: 'test'
   ...
 # Subtest: one of each, ten to an employer, and the employer’s own posting wins
 ok 141 - one of each, ten to an employer, and the employer’s own posting wins
   ---
-  duration_ms: 0.946875
+  duration_ms: 0.806733
   type: 'test'
   ...
 # Subtest: what counts as remote
 ok 142 - what counts as remote
   ---
-  duration_ms: 0.747002
+  duration_ms: 0.752701
   type: 'test'
   ...
 # Subtest: the helper is told what a job board link is
 ok 143 - the helper is told what a job board link is
   ---
-  duration_ms: 0.566406
+  duration_ms: 0.580492
   type: 'test'
   ...
 # Subtest: a title that names another place
 ok 144 - a title that names another place
   ---
-  duration_ms: 0.329674
+  duration_ms: 0.348664
   type: 'test'
   ...
 # Subtest: when space runs out, first jobs stay and director roles go
 ok 145 - when space runs out, first jobs stay and director roles go
   ---
-  duration_ms: 0.208148
+  duration_ms: 0.186931
   type: 'test'
   ...
 # Subtest: "entry level" that asks for years isn’t "no experience"
 ok 146 - "entry level" that asks for years isn’t "no experience"
   ---
-  duration_ms: 7.983672
+  duration_ms: 6.752846
   type: 'test'
   ...
 # Himalayas: 63 searches, 2 checks, 2 jobs
@@ -818,13 +868,13 @@ ok 146 - "entry level" that asks for years isn’t "no experience"
 # Subtest: a whole visit: closed jobs come off, open ones stay, and a job that stops qualifying isn’t kept
 ok 147 - a whole visit: closed jobs come off, open ones stay, and a job that stops qualifying isn’t kept
   ---
-  duration_ms: 176.626191
+  duration_ms: 178.591638
   type: 'test'
   ...
 # Subtest: postings shaped like a common scam are left out
 ok 148 - postings shaped like a common scam are left out
   ---
-  duration_ms: 0.579781
+  duration_ms: 0.589175
   type: 'test'
   ...
 # Warning: Cannot load "@napi-rs/canvas" package: "Error: Cannot find module '@napi-rs/canvas'
@@ -841,259 +891,259 @@ ok 148 - postings shaped like a common scam are left out
 # Subtest: every job in the library is complete, in both languages
 ok 149 - every job in the library is complete, in both languages
   ---
-  duration_ms: 1.941048
+  duration_ms: 1.836119
   type: 'test'
   ...
 # Subtest: verbs change to the past correctly
 ok 150 - verbs change to the past correctly
   ---
-  duration_ms: 0.395668
+  duration_ms: 0.268964
   type: 'test'
   ...
 # Subtest: everyday titles find the right job
 ok 151 - everyday titles find the right job
   ---
-  duration_ms: 6.299423
+  duration_ms: 5.381326
   type: 'test'
   ...
 # Subtest: a line keeps its numbers when its tense changes, and reads well without them
 ok 152 - a line keeps its numbers when its tense changes, and reads well without them
   ---
-  duration_ms: 7.885159
+  duration_ms: 7.596985
   type: 'test'
   ...
 # Subtest: the plain Word file and PDF both read back with nothing lost
 ok 153 - the plain Word file and PDF both read back with nothing lost
   ---
-  duration_ms: 238.56901
+  duration_ms: 209.346434
   type: 'test'
   ...
 # Subtest: the classic Word file and PDF both read back with nothing lost
 ok 154 - the classic Word file and PDF both read back with nothing lost
   ---
-  duration_ms: 17.057748
+  duration_ms: 16.970719
   type: 'test'
   ...
 # Subtest: the modern Word file and PDF both read back with nothing lost
 ok 155 - the modern Word file and PDF both read back with nothing lost
   ---
-  duration_ms: 10.178844
+  duration_ms: 9.439283
   type: 'test'
   ...
 # Subtest: a line with an empty number is left out or reworded, never sent with a blank
 ok 156 - a line with an empty number is left out or reworded, never sent with a blank
   ---
-  duration_ms: 2.903282
+  duration_ms: 2.800247
   type: 'test'
   ...
 # Subtest: letters the PDF can’t show are noticed
 ok 157 - letters the PDF can’t show are noticed
   ---
-  duration_ms: 0.71903
+  duration_ms: 0.697548
   type: 'test'
   ...
 # Subtest: resumes laid out in different ways are read into the right parts
 ok 158 - resumes laid out in different ways are read into the right parts
   ---
-  duration_ms: 2.449085
+  duration_ms: 2.403361
   type: 'test'
   ...
 # Subtest: a street address, birth date or Social Security number is never carried along quietly
 ok 159 - a street address, birth date or Social Security number is never carried along quietly
   ---
-  duration_ms: 0.961262
+  duration_ms: 0.980323
   type: 'test'
   ...
 # Subtest: the summary uses only what the person said
 ok 160 - the summary uses only what the person said
   ---
-  duration_ms: 0.920436
+  duration_ms: 0.903097
   type: 'test'
   ...
 # Subtest: comparing with a posting finds real skills and doesn’t claim missing ones
 ok 161 - comparing with a posting finds real skills and doesn’t claim missing ones
   ---
-  duration_ms: 5.870163
+  duration_ms: 4.210607
   type: 'test'
   ...
 # Subtest: a resume saved before the builder changed keeps everything
 ok 162 - a resume saved before the builder changed keeps everything
   ---
-  duration_ms: 1.582631
+  duration_ms: 1.07793
   type: 'test'
   ...
 # Subtest: spoken words are tidied for the box they go in
 ok 163 - spoken words are tidied for the box they go in
   ---
-  duration_ms: 9.737121
+  duration_ms: 7.070384
   type: 'test'
   ...
 # Subtest: a two-column resume: the name is found, and nothing is dropped without saying so
 ok 164 - a two-column resume: the name is found, and nothing is dropped without saying so
   ---
-  duration_ms: 1.725025
+  duration_ms: 1.172241
   type: 'test'
   ...
 # Subtest: what came of the work is joined on, and told apart from a duty
 ok 165 - what came of the work is joined on, and told apart from a duty
   ---
-  duration_ms: 0.924312
+  duration_ms: 0.701454
   type: 'test'
   ...
 # Subtest: a result with an empty blank never reaches the resume
 ok 166 - a result with an empty blank never reaches the resume
   ---
-  duration_ms: 0.314887
+  duration_ms: 0.22007
   type: 'test'
   ...
 # Subtest: people are asked for results, and more so in senior jobs
 ok 167 - people are asked for results, and more so in senior jobs
   ---
-  duration_ms: 0.909506
+  duration_ms: 0.692961
   type: 'test'
   ...
 # Subtest: titles outside our own library are found in the national list
 ok 168 - titles outside our own library are found in the national list
   ---
-  duration_ms: 56.343356
+  duration_ms: 44.79704
   type: 'test'
   ...
 # Subtest: honest signals
 ok 169 - honest signals
   ---
-  duration_ms: 1.457036
+  duration_ms: 1.470118
   type: 'test'
   ...
 # Subtest: rewritten resume: new numbers, names and skills are caught
 ok 170 - rewritten resume: new numbers, names and skills are caught
   ---
-  duration_ms: 3.967106
+  duration_ms: 4.084387
   type: 'test'
   ...
 # Subtest: distance and hourly pay
 ok 171 - distance and hourly pay
   ---
-  duration_ms: 0.25198
+  duration_ms: 0.215814
   type: 'test'
   ...
 # Subtest: "artificial intelligence" and "AI" mean the same thing, and "AI" inside other words does not count
 ok 172 - "artificial intelligence" and "AI" mean the same thing, and "AI" inside other words does not count
   ---
-  duration_ms: 10.268683
+  duration_ms: 11.530966
   type: 'test'
   ...
 # Subtest: plain words reach the titles employers use
 ok 173 - plain words reach the titles employers use
   ---
-  duration_ms: 13.710418
+  duration_ms: 11.614732
   type: 'test'
   ...
 # Subtest: words combine, and shifts, hours and home work are understood
 ok 174 - words combine, and shifts, hours and home work are understood
   ---
-  duration_ms: 5.113082
+  duration_ms: 4.147201
   type: 'test'
   ...
 # Subtest: typos are fixed and said out loud
 ok 175 - typos are fixed and said out loud
   ---
-  duration_ms: 12.103703
+  duration_ms: 11.448201
   type: 'test'
   ...
 # Subtest: no such job: the nearest kind of work, not a bare zero; a posting that mentions it comes last
 ok 176 - no such job: the nearest kind of work, not a bare zero; a posting that mentions it comes last
   ---
-  duration_ms: 4.856062
+  duration_ms: 3.323714
   type: 'test'
   ...
 # Subtest: small print about how applications are sorted is not a skill
 ok 177 - small print about how applications are sorted is not a skill
   ---
-  duration_ms: 2.62844
+  duration_ms: 2.061588
   type: 'test'
   ...
 # Subtest: every kind named in the word lists exists
 ok 178 - every kind named in the word lists exists
   ---
-  duration_ms: 0.336578
+  duration_ms: 0.335464
   type: 'test'
   ...
 # Subtest: match employer and requisition, select local secondary city and keep original local check day
 ok 179 - match employer and requisition, select local secondary city and keep original local check day
   ---
-  duration_ms: 66.354143
+  duration_ms: 37.951204
   type: 'test'
   ...
 # Subtest: reject stale, future and unverified postings, unapproved sites and incorrect job links
 ok 180 - reject stale, future and unverified postings, unapproved sites and incorrect job links
   ---
-  duration_ms: 1.683889
+  duration_ms: 1.119482
   type: 'test'
   ...
 # Subtest: district assignments use exact campus names, with a county fallback for changing sites
 ok 181 - district assignments use exact campus names, with a county fallback for changing sites
   ---
-  duration_ms: 11.09918
+  duration_ms: 10.138865
   type: 'test'
   ...
 # Subtest: keep details, retire expired roles and leave missing listings on their own 14 day clocks
 ok 182 - keep details, retire expired roles and leave missing listings on their own 14 day clocks
   ---
-  duration_ms: 1.839929
+  duration_ms: 1.866184
   type: 'test'
   ...
 # Subtest: limit reads to the same snapshot, rejecting whole-file responses and truncated data
 ok 183 - limit reads to the same snapshot, rejecting whole-file responses and truncated data
   ---
-  duration_ms: 27.014999
+  duration_ms: 26.45479
   type: 'test'
   ...
 # Subtest: past employers and schools are found in a resume, and titles, towns and diplomas are not
 ok 184 - past employers and schools are found in a resume, and titles, towns and diplomas are not
   ---
-  duration_ms: 8.077868
+  duration_ms: 5.322738
   type: 'test'
   ...
 # Subtest: names of two words or more are searched as one name
 ok 185 - names of two words or more are searched as one name
   ---
-  duration_ms: 0.44547
+  duration_ms: 0.336596
   type: 'test'
   ...
 # Subtest: every AI app has its price, links and steps in both languages
 ok 186 - every AI app has its price, links and steps in both languages
   ---
-  duration_ms: 0.66015
+  duration_ms: 0.455615
   type: 'test'
   ...
 # Subtest: add-employer knows each hiring system by its address
 ok 187 - add-employer knows each hiring system by its address
   ---
-  duration_ms: 4.456276
+  duration_ms: 3.122071
   type: 'test'
   ...
 # Subtest: a new community from nothing: setup writes files that pass the check, on both sides of a state line
 ok 188 - a new community from nothing: setup writes files that pass the check, on both sides of a state line
   ---
-  duration_ms: 332.72369
+  duration_ms: 339.195534
   type: 'test'
   ...
 # Subtest: a copy of the live site becomes a clean start: no Denver jobs, addresses or timers left on
 ok 189 - a copy of the live site becomes a clean start: no Denver jobs, addresses or timers left on
   ---
-  duration_ms: 126.908692
+  duration_ms: 132.123482
   type: 'test'
   ...
 # Subtest: other addresses go to the city’s own, and nothing else does
 ok 190 - other addresses go to the city’s own, and nothing else does
   ---
-  duration_ms: 1.438051
+  duration_ms: 1.235626
   type: 'test'
   ...
 # Subtest: People is answered here once the email key is, and by the first home until then
 ok 191 - People is answered here once the email key is, and by the first home until then
   ---
-  duration_ms: 36.197466
+  duration_ms: 34.454049
   type: 'test'
   ...
 1..191
@@ -1104,57 +1154,31 @@ ok 191 - People is answered here once the email key is, and by the first home un
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5306.791753
+# duration_ms 4947.777115
 
 > collect
 > node collector/run.mjs
 
+  City of Aurora: 41 listed, 0 from its search, 41 nearby
 Denver Public Schools: 440 listed, 437 nearby, 0 read
 Aurora Public Schools: 115 listed, 114 nearby, 0 read
 City of Greeley: 51 listed, 51 nearby, 0 read
-Brookdale Senior Living: 102 listed, 100 nearby, 1 read
+Brookdale Senior Living: 101 listed, 99 nearby, 0 read
   Colorado State University: 100 listed, 0 from its search, 100 nearby
-  Colorado State University Pueblo: 32 listed, 0 from its search, 32 nearby
 Mortenson: 56 listed, 37 nearby, 0 read
+  Colorado State University Pueblo: 32 listed, 0 from its search, 32 nearby
   Sunrise Senior Living: 150 listed, 59 from its search, 59 nearby
-  PACS Group: 236 listed, 137 from its search, 21 nearby
-  Banner Health: 235 listed, 154 from its search, 26 nearby
   AdventHealth: 278 listed, 200 from its search, 219 nearby
+  PACS Group: 236 listed, 137 from its search, 21 nearby
+  Banner Health: 235 listed, 154 from its search, 25 nearby
   Intermountain Health: 269 listed, 209 from its search, 160 nearby
   CCS Facility Services: 313 listed, 240 from its search, 254 nearby
   Salesforce: 163 listed, 40 from its search, 38 nearby
-Workday: listed 9 of 37 employers and read 2 postings in 155 requests; 0 left for later; turned away 27 times
-City of Boulder via Stapply: 11 local, 0 retained, 12 screened
-City and County of Denver via Stapply: 72 local, 2 retained, 79 screened
-Jefferson County via Stapply: 14 local, 1 retained, 21 screened
-Regional Transportation District via Stapply: 1 local, 1 retained, 2 screened
-City of Aurora via Stapply: 41 local, 1 retained, 42 screened
-Douglas County School District via Stapply: 212 local, 4 retained, 216 screened
-KBI Biopharma via Stapply: 20 local, 0 retained, 84 screened
-Medtronic via Stapply: 18 local, 0 retained, 611 screened
-Bio-Techne via Stapply: 2 local, 0 retained, 84 screened
-Pfizer via Stapply: 0 local, 0 retained, 516 screened
-Sierra Nevada and Sierra Space via Stapply: 147 local, 3 retained, 346 screened
-Gordon Food Service via Stapply: 10 local, 1 retained, 622 screened
-SRS Distribution via Stapply: 12 local, 0 retained, 362 screened
-Old Dominion Freight Line via Stapply: 9 local, 0 retained, 160 screened
-Tyson Foods via Stapply: 0 local, 0 retained, 700 screened
-Signet Jewelers (Kay, Zales, Jared) via Stapply: 57 local, 0 retained, 3190 screened
-American Tire Distributors via Stapply: 2 local, 0 retained, 206 screened
-U-Haul via Stapply: 37 local, 2 retained, 2828 screened
-Stonebridge hotels via Stapply: 77 local, 4 retained, 419 screened
-Prologis via Stapply: 24 local, 0 retained, 87 screened
-Plante Moran via Stapply: 55 local, 2 retained, 142 screened
-Workday via Stapply: 23 local, 2 retained, 332 screened
-Agilent via Stapply: 22 local, 2 retained, 343 screened
-Wells Fargo via Stapply: 11 local, 4 retained, 1159 screened
-KeyBank via Stapply: 32 local, 1 retained, 543 screened
-Travelers via Stapply: 10 local, 0 retained, 351 screened
-Elevance Health (Anthem) via Stapply: 14 local, 1 retained, 226 screened
-Guidehouse via Stapply: 16 local, 2 retained, 850 screened
+Workday: listed 10 of 37 employers and read 1 postings in 173 requests; 4 left for later; turned away 27 times
+Alternate feed Elevance Health (Anthem) Waypoint no local hospital jobs found
 Federal jobs, nearby: 250 of 815 on page 1, 67 kept
 Federal jobs, nearby: 250 of 815 on page 2, 157 kept
 Federal jobs, nearby: 250 of 815 on page 3, 214 kept
 Federal jobs, nearby: 65 of 815 on page 4, 57 kept
 Federal jobs, remote: 24 of 24 on page 1, 24 kept
-13115 jobs from 213 sources; 1 closed since the last run
+13112 jobs from 213 sources; 5 closed since the last run

@@ -120,7 +120,7 @@
   "text": "Sitemap: https://travelers.wd5.myworkdayjobs.com/External/siteMap.xml\n\nUser-agent: *\nAllow: /External/\nAllow: /SimplyBusinesssExternal/\nDisallow: /refreshFacet/"
  },
  "https://auroragov.wd1.myworkdayjobs.com/robots.txt": {
-  "day": "2026-12-24",
+  "day": "2027-01-01",
   "text": "Sitemap: https://auroragov.wd1.myworkdayjobs.com/Careers/siteMap.xml\n\nUser-agent: *\nAllow: /Careers/\nDisallow: /refreshFacet/"
  },
  "https://uhaul.wd1.myworkdayjobs.com/robots.txt": {
