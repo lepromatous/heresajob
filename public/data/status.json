@@ -1,20 +1,20 @@
 {
- "day": "2027-01-01",
- "jobs": 13112,
+ "day": "2027-01-02",
+ "jobs": 13057,
  "sources": [
   {
    "src": "wp-accentcare",
    "name": "AccentCare",
    "jobs": 39,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ace",
    "name": "Ace Hardware",
    "jobs": 61,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
-   "confirmed": 61,
+   "confirmed": 60,
    "careers": [
     "https://acehardware.wd1.myworkdayjobs.com/External",
     "https://acehardware.wd1.myworkdayjobs.com/Westlake_External",
@@ -25,7 +25,7 @@
    "src": "advent",
    "name": "AdventHealth",
    "jobs": 219,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "agilent",
@@ -42,33 +42,33 @@
   {
    "src": "pl-allied",
    "name": "Allied Universal",
-   "jobs": 70,
-   "day": "2027-01-01",
-   "left": 8765
+   "jobs": 72,
+   "day": "2027-01-02",
+   "left": 8615
   },
   {
    "src": "gh-altaresourcetechnologiesinc",
    "name": "Alta Resource Technologies",
    "jobs": 11,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-amentum",
    "name": "Amentum",
-   "jobs": 6,
-   "day": "2027-01-01"
+   "jobs": 9,
+   "day": "2027-01-02"
   },
   {
    "src": "wp-afc",
    "name": "American Family Care",
    "jobs": 68,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-americansupercritical",
    "name": "American Supercritical",
    "jobs": 4,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "atd",
@@ -86,7 +86,7 @@
    "src": "amgen",
    "name": "Amgen",
    "jobs": 5,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 5,
    "careers": [
@@ -97,31 +97,31 @@
    "src": "gh-andurilindustries",
    "name": "Anduril",
    "jobs": 133,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-anthropic",
    "name": "Anthropic",
    "jobs": 16,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-arapahoeco",
    "name": "Arapahoe County",
-   "jobs": 24,
-   "day": "2027-01-01"
+   "jobs": 23,
+   "day": "2027-01-02"
   },
   {
    "src": "lv-arcteryx.com",
    "name": "Arc’teryx",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "arrow",
    "name": "Arrow Electronics",
    "jobs": 37,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 37,
    "careers": [
@@ -132,49 +132,49 @@
    "src": "ab-ashby",
    "name": "Ashby",
    "jobs": 9,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-atomcomputing",
    "name": "Atom Computing",
    "jobs": 52,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-atomos",
    "name": "Atomos Systems",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "or-aps",
    "name": "Aurora Public Schools",
-   "jobs": 114,
-   "day": "2027-01-01"
+   "jobs": 113,
+   "day": "2027-01-02"
   },
   {
    "src": "wp-aveanna",
    "name": "Aveanna Healthcare",
    "jobs": 56,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-baesystems",
    "name": "BAE Systems",
-   "jobs": 240,
-   "day": "2027-01-01"
+   "jobs": 232,
+   "day": "2027-01-02"
   },
   {
    "src": "pl-ball",
    "name": "Ball",
    "jobs": 14,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "banner",
    "name": "Banner Health",
    "jobs": 25,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "biotechne",
@@ -192,27 +192,27 @@
    "src": "ab-blissway",
    "name": "Blissway",
    "jobs": 9,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-bluestaq",
    "name": "Bluestaq",
    "jobs": 15,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-boeing",
    "name": "Boeing",
-   "jobs": 27,
-   "day": "2027-01-01"
+   "jobs": 30,
+   "day": "2027-01-02"
   },
   {
    "src": "booz",
    "name": "Booz Allen Hamilton",
    "jobs": 46,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
-   "confirmed": 45,
+   "confirmed": 44,
    "careers": [
     "https://bah.wd1.myworkdayjobs.com/BAH_Jobs"
    ]
@@ -221,87 +221,87 @@
    "src": "wp-bch",
    "name": "Boulder Community Health",
    "jobs": 141,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-boulder",
    "name": "Boulder County",
    "jobs": 12,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-branchlab",
    "name": "BranchLab",
    "jobs": 6,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-braze",
    "name": "Braze",
    "jobs": 5,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-brightspring",
    "name": "BrightSpring Health Services",
    "jobs": 66,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "or-brookdale",
    "name": "Brookdale Senior Living",
    "jobs": 99,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-carta",
    "name": "Carta",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ccs",
    "name": "CCS Facility Services",
    "jobs": 254,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-schwab",
    "name": "Charles Schwab",
    "jobs": 28,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-checkr",
    "name": "Checkr",
    "jobs": 16,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-childrens",
    "name": "Children’s Hospital Colorado",
-   "jobs": 299,
-   "day": "2027-01-01"
+   "jobs": 297,
+   "day": "2027-01-02"
   },
   {
    "src": "pl-chipotle",
    "name": "Chipotle",
-   "jobs": 127,
-   "day": "2027-01-01"
+   "jobs": 87,
+   "day": "2027-01-02"
   },
   {
    "src": "gov-broomfield",
    "name": "City and County of Broomfield",
    "jobs": 7,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "denver",
    "name": "City and County of Denver",
-   "jobs": 74,
+   "jobs": 71,
    "day": "2027-01-01",
    "backup": "Stapply",
-   "confirmed": 72,
+   "confirmed": 71,
    "screened": 79,
    "careers": [
     "https://denver.wd1.myworkdayjobs.com/CCD-denver-denvergov-CSC_Jobs-Civil_service_jobs-Police_Jobs-Fire_Jobs",
@@ -312,7 +312,11 @@
    "src": "aurora",
    "name": "City of Aurora",
    "jobs": 41,
-   "day": "2027-01-01"
+   "day": "2027-01-01",
+   "problem": "asks for a person",
+   "careers": [
+    "https://auroragov.wd1.myworkdayjobs.com/Careers"
+   ]
   },
   {
    "src": "bouldercity",
@@ -330,123 +334,123 @@
    "src": "gov-brightonco",
    "name": "City of Brighton",
    "jobs": 10,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-centennial",
    "name": "City of Centennial",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-cosprings",
    "name": "City of Colorado Springs",
    "jobs": 28,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "or-greeley",
    "name": "City of Greeley",
    "jobs": 51,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-northglenn",
    "name": "City of Northglenn",
    "jobs": 5,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-pueblo",
    "name": "City of Pueblo",
    "jobs": 5,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-thornton",
    "name": "City of Thornton",
    "jobs": 13,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-westminsterco",
    "name": "City of Westminster, CO",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-cogentbiosciences",
    "name": "Cogent Biosciences",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pu-coloradocollege",
    "name": "Colorado College",
    "jobs": 15,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pu-cccs",
    "name": "Colorado Community College System",
    "jobs": 272,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "bb-coloradolegalservices",
    "name": "Colorado Legal Services",
    "jobs": 14,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "csufortcollins",
    "name": "Colorado State University",
    "jobs": 100,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "csupueblo",
    "name": "Colorado State University Pueblo",
    "jobs": 32,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-comcast",
    "name": "Comcast",
    "jobs": 33,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-commonspirit",
    "name": "CommonSpirit Health",
    "jobs": 568,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-concentra",
    "name": "Concentra",
    "jobs": 49,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-Crusoe",
    "name": "Crusoe",
    "jobs": 71,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-cscgeneration-2",
    "name": "CSC Generation (Sur La Table, Backcountry)",
    "jobs": 19,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "cvs",
    "name": "CVS Health",
    "jobs": 190,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers + Waypoint",
-   "confirmed": 165,
+   "confirmed": 164,
    "careers": [
     "https://cvshealth.wd1.myworkdayjobs.com/CVS_Health_Careers"
    ]
@@ -455,25 +459,25 @@
    "src": "pl-danaher",
    "name": "Danaher",
    "jobs": 32,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-databricks",
    "name": "Databricks",
    "jobs": 12,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-datadog",
    "name": "Datadog",
    "jobs": 30,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "davita",
    "name": "DaVita",
    "jobs": 121,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers + Waypoint",
    "confirmed": 103,
    "careers": [
@@ -484,13 +488,13 @@
    "src": "pl-deloitte",
    "name": "Deloitte",
    "jobs": 5,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "dhealth",
    "name": "Denver Health",
    "jobs": 381,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "Waypoint",
    "confirmed": 350,
    "careers": [
@@ -502,13 +506,13 @@
    "src": "or-dps",
    "name": "Denver Public Schools",
    "jobs": 437,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-doordashusa",
    "name": "DoorDash",
    "jobs": 41,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "dcsd",
@@ -526,24 +530,24 @@
    "src": "gh-edgewisetherapeutics",
    "name": "Edgewise Therapeutics",
    "jobs": 12,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-elpasocountyco",
    "name": "El Paso County",
-   "jobs": 4,
-   "day": "2027-01-01"
+   "jobs": 6,
+   "day": "2027-01-02"
   },
   {
    "src": "gh-electrasteel",
    "name": "Electra",
    "jobs": 4,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "elevance",
    "name": "Elevance Health (Anthem)",
-   "jobs": 15,
+   "jobs": 14,
    "day": "2027-01-01",
    "backup": "Stapply",
    "confirmed": 14,
@@ -556,19 +560,19 @@
    "src": "gh-elevationscreditunion",
    "name": "Elevations Credit Union",
    "jobs": 20,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-enhabit",
    "name": "Enhabit Home Health",
    "jobs": 76,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ensign",
    "name": "Ensign nursing and rehabilitation centers",
    "jobs": 24,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "Waypoint",
    "confirmed": 23,
    "careers": [
@@ -585,67 +589,67 @@
    "src": "lv-enveda",
    "name": "Enveda",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-equip",
    "name": "Equip",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-ernest",
    "name": "Ernest Health",
    "jobs": 68,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "courts",
    "name": "Federal courts",
    "jobs": 7,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "usajobs",
    "name": "Federal jobs, from USAJOBS",
-   "jobs": 518,
-   "day": "2027-01-01"
+   "jobs": 516,
+   "day": "2027-01-02"
   },
   {
    "src": "gh-fervoenergy",
    "name": "Fervo Energy",
    "jobs": 11,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-fetchpackage",
    "name": "Fetch Package",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-fivetran",
    "name": "Fivetran",
    "jobs": 35,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-flexport",
    "name": "Flexport",
    "jobs": 5,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-gates",
    "name": "Gates",
    "jobs": 29,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-google",
    "name": "Google",
    "jobs": 103,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gordon",
@@ -675,79 +679,79 @@
    "src": "gh-guidepostmontessori",
    "name": "Guidepost Montessori",
    "jobs": 0,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-guild",
    "name": "Guild",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-gusto",
    "name": "Gusto",
    "jobs": 63,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-halter",
    "name": "Halter",
    "jobs": 12,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-hca",
    "name": "HCA Healthcare (HealthONE)",
    "jobs": 865,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-hpe",
    "name": "Hewlett Packard Enterprise",
-   "jobs": 85,
-   "day": "2027-01-01"
+   "jobs": 80,
+   "day": "2027-01-02"
   },
   {
    "src": "rb-himalayas",
    "name": "Himalayas (remote jobs)",
    "jobs": 700,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-ibotta",
    "name": "Ibotta",
    "jobs": 29,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-industrious",
    "name": "Industrious",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-innovage",
    "name": "InnovAge",
    "jobs": 47,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "imh",
    "name": "Intermountain Health",
-   "jobs": 161,
-   "day": "2027-01-01"
+   "jobs": 158,
+   "day": "2027-01-02"
   },
   {
    "src": "gh-ionq",
    "name": "IonQ",
    "jobs": 27,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "iqvia",
    "name": "IQVIA",
    "jobs": 11,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 11,
    "careers": [
@@ -757,7 +761,7 @@
   {
    "src": "jeffco",
    "name": "Jefferson County",
-   "jobs": 15,
+   "jobs": 14,
    "day": "2027-01-01",
    "backup": "Stapply",
    "confirmed": 14,
@@ -770,19 +774,19 @@
    "src": "rb-jobicy",
    "name": "Jobicy (remote jobs)",
    "jobs": 400,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-jumpcloud",
    "name": "JumpCloud",
    "jobs": 0,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-kaiser",
    "name": "Kaiser Permanente",
-   "jobs": 102,
-   "day": "2027-01-01"
+   "jobs": 101,
+   "day": "2027-01-02"
   },
   {
    "src": "kbi",
@@ -799,7 +803,7 @@
   {
    "src": "keybank",
    "name": "KeyBank",
-   "jobs": 33,
+   "jobs": 32,
    "day": "2027-01-01",
    "backup": "Stapply",
    "confirmed": 32,
@@ -811,26 +815,26 @@
   {
    "src": "pl-kiewit",
    "name": "Kiewit",
-   "jobs": 17,
-   "day": "2027-01-01"
+   "jobs": 16,
+   "day": "2027-01-02"
   },
   {
    "src": "pl-l3harris",
    "name": "L3Harris",
    "jobs": 29,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gov-colarimerco",
    "name": "Larimer County",
    "jobs": 24,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "legends",
    "name": "Legends Global (Ball Arena, Convention Center)",
    "jobs": 29,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 1,
    "careers": [
@@ -841,19 +845,19 @@
    "src": "wp-lifecare",
    "name": "Life Care Centers of America",
    "jobs": 176,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-lifeforce",
    "name": "Lifeforce",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lifestance",
    "name": "LifeStance Health",
    "jobs": 3,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "Waypoint",
    "confirmed": 2,
    "careers": [
@@ -864,33 +868,33 @@
    "src": "gh-lucidmotors",
    "name": "Lucid Motors",
    "jobs": 4,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-lush",
    "name": "Lush Handmade Cosmetics",
    "jobs": 0,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-matillion",
    "name": "Matillion",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-mckesson",
    "name": "McKesson",
    "jobs": 9,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "medtronic",
    "name": "Medtronic",
-   "jobs": 18,
+   "jobs": 15,
    "day": "2027-01-01",
    "backup": "Stapply",
-   "confirmed": 18,
+   "confirmed": 15,
    "screened": 611,
    "careers": [
     "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers"
@@ -900,31 +904,31 @@
    "src": "gh-mongodb",
    "name": "MongoDB",
    "jobs": 11,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "or-mortenson",
    "name": "Mortenson",
    "jobs": 37,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-muonspace",
    "name": "Muon Space",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-nabihealth",
    "name": "Nabi",
    "jobs": 22,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "namaste",
    "name": "Namaste Home Health and Hospice",
    "jobs": 19,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "Waypoint",
    "confirmed": 16,
    "careers": [
@@ -935,25 +939,25 @@
    "src": "wp-nationaljewish",
    "name": "National Jewish Health",
    "jobs": 81,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-navflex",
    "name": "Navflex",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-newmont",
    "name": "Newmont",
    "jobs": 0,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "nordstrom",
    "name": "Nordstrom",
    "jobs": 21,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 15,
    "careers": [
@@ -964,7 +968,7 @@
    "src": "northrop",
    "name": "Northrop Grumman",
    "jobs": 192,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 190,
    "careers": [
@@ -975,7 +979,7 @@
    "src": "nvidia",
    "name": "NVIDIA",
    "jobs": 19,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 11,
    "careers": [
@@ -998,37 +1002,37 @@
    "src": "gh-onemedical",
    "name": "One Medical",
    "jobs": 5,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-oraurpt",
    "name": "ORAU",
    "jobs": 7,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-outsideanalytics",
    "name": "Outside Analytics",
    "jobs": 10,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pacs",
    "name": "PACS Group",
    "jobs": 21,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-palantir",
    "name": "Palantir",
    "jobs": 9,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wp-pamhealth",
    "name": "PAM Health",
    "jobs": 98,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pfizer",
@@ -1046,12 +1050,12 @@
    "src": "gh-pingidentity",
    "name": "Ping Identity",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "plante",
    "name": "Plante Moran",
-   "jobs": 57,
+   "jobs": 56,
    "day": "2027-01-01",
    "backup": "Stapply",
    "confirmed": 55,
@@ -1076,13 +1080,13 @@
    "src": "gov-pueblohealth",
    "name": "Pueblo Department of Public Health & Environment",
    "jobs": 0,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pwc",
    "name": "PwC",
    "jobs": 1,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 1,
    "careers": [
@@ -1094,13 +1098,13 @@
    "src": "pl-quest",
    "name": "Quest Diagnostics",
    "jobs": 34,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-ramp",
    "name": "Ramp",
    "jobs": 5,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "rtd",
@@ -1118,9 +1122,9 @@
    "src": "republic",
    "name": "Republic Services",
    "jobs": 18,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
-   "confirmed": 17,
+   "confirmed": 12,
    "careers": [
     "https://republic.wd5.myworkdayjobs.com/Republic"
    ]
@@ -1129,55 +1133,55 @@
    "src": "gh-revolutionmedicines",
    "name": "Revolution Medicines",
    "jobs": 131,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-Ridwell",
    "name": "Ridwell",
    "jobs": 0,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-robinhood",
    "name": "Robinhood",
-   "jobs": 27,
-   "day": "2027-01-01"
+   "jobs": 29,
+   "day": "2027-01-02"
   },
   {
    "src": "gh-rocketlab",
    "name": "Rocket Lab",
    "jobs": 32,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "salesforce",
    "name": "Salesforce",
    "jobs": 39,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-samsara",
    "name": "Samsara",
    "jobs": 8,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-sandstonecare",
    "name": "Sandstone Care",
    "jobs": 7,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-scaleai",
    "name": "Scale AI",
    "jobs": 7,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "shakeshack",
    "name": "Shake Shack",
    "jobs": 18,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 17,
    "careers": [
@@ -1215,31 +1219,31 @@
    "src": "ab-snowflake",
    "name": "Snowflake",
    "jobs": 15,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-solidpower",
    "name": "Solid Power",
    "jobs": 9,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "lv-solidcore",
    "name": "Solidcore",
    "jobs": 7,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-sondermind",
    "name": "SonderMind",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "sonesta",
    "name": "Sonesta Hotels",
    "jobs": 5,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 4,
    "careers": [
@@ -1250,9 +1254,9 @@
    "src": "swa",
    "name": "Southwest Airlines",
    "jobs": 3,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
-   "confirmed": 3,
+   "confirmed": 2,
    "careers": [
     "https://swa.wd1.myworkdayjobs.com/external"
    ]
@@ -1261,19 +1265,19 @@
    "src": "gh-sovrn",
    "name": "Sovrn",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-spectrum",
    "name": "Spectrum",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-spyretherapeutics",
    "name": "Spyre Therapeutics",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "srs",
@@ -1293,8 +1297,8 @@
   {
    "src": "gov-colorado",
    "name": "State of Colorado",
-   "jobs": 257,
-   "day": "2027-01-01"
+   "jobs": 254,
+   "day": "2027-01-02"
   },
   {
    "src": "stonebridge",
@@ -1312,45 +1316,45 @@
    "src": "gh-stripe",
    "name": "Stripe",
    "jobs": 67,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-strivehealth",
    "name": "Strive Health",
    "jobs": 10,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "sunrise",
    "name": "Sunrise Senior Living",
    "jobs": 59,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-sweetgreen",
    "name": "Sweetgreen",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-sysco",
    "name": "Sysco",
    "jobs": 29,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-talkiatry",
    "name": "Talkiatry",
    "jobs": 4,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "target",
    "name": "Target",
-   "jobs": 226,
-   "day": "2027-01-01",
+   "jobs": 225,
+   "day": "2027-01-02",
    "backup": "careers",
-   "confirmed": 225,
+   "confirmed": 224,
    "careers": [
     "https://target.wd5.myworkdayjobs.com/targetcareers"
    ]
@@ -1359,25 +1363,25 @@
    "src": "pl-terumo",
    "name": "Terumo Blood and Cell Technologies",
    "jobs": 13,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-cigna",
    "name": "The Cigna Group",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-thinkorbital",
    "name": "ThinkOrbital",
    "jobs": 6,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "tjx",
    "name": "TJX (T.J. Maxx, Marshalls, HomeGoods)",
-   "jobs": 84,
-   "day": "2027-01-01",
+   "jobs": 86,
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 71,
    "careers": [
@@ -1388,13 +1392,13 @@
    "src": "gh-toast",
    "name": "Toast",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-trane",
    "name": "Trane Technologies",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "travelers",
@@ -1412,25 +1416,25 @@
    "src": "lv-travertine",
    "name": "Travertine",
    "jobs": 4,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-tpcengineeringholdingsllc",
    "name": "Trexon",
    "jobs": 11,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-trueanomalyinc",
    "name": "True Anomaly",
    "jobs": 148,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-twilio",
    "name": "Twilio",
    "jobs": 50,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "tyson",
@@ -1460,7 +1464,7 @@
    "src": "usbank",
    "name": "U.S. Bank",
    "jobs": 65,
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 48,
    "careers": [
@@ -1470,55 +1474,55 @@
   {
    "src": "wp-uchealth",
    "name": "UCHealth",
-   "jobs": 1338,
-   "day": "2027-01-01"
+   "jobs": 1342,
+   "day": "2027-01-02"
   },
   {
    "src": "gh-umojabiopharma",
    "name": "Umoja Biopharma",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-united",
    "name": "United Airlines",
    "jobs": 8,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-uhg",
    "name": "UnitedHealth Group and Optum",
    "jobs": 69,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-cuboulder",
    "name": "University of Colorado Boulder",
    "jobs": 88,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-du",
    "name": "University of Denver",
-   "jobs": 8,
-   "day": "2027-01-01"
+   "jobs": 12,
+   "day": "2027-01-02"
   },
   {
    "src": "gh-verkada",
    "name": "Verkada",
    "jobs": 2,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-watershed",
    "name": "Watershed",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wells",
    "name": "Wells Fargo",
-   "jobs": 15,
+   "jobs": 14,
    "day": "2027-01-01",
    "backup": "Stapply",
    "confirmed": 11,
@@ -1531,19 +1535,19 @@
    "src": "gh-wellthy-care-network",
    "name": "Wellthy Care Network",
    "jobs": 0,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "gh-westernveterinarypartnersllc",
    "name": "Western Veterinary Partners",
    "jobs": 17,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "wholefoods",
    "name": "Whole Foods Market",
-   "jobs": 65,
-   "day": "2027-01-01",
+   "jobs": 68,
+   "day": "2027-01-02",
    "backup": "careers",
    "confirmed": 47,
    "careers": [
@@ -1567,19 +1571,19 @@
    "src": "ab-writer",
    "name": "Writer",
    "jobs": 3,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "pl-xcel",
    "name": "Xcel Energy",
    "jobs": 50,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   },
   {
    "src": "ab-xero",
    "name": "Xero",
    "jobs": 1,
-   "day": "2027-01-01"
+   "day": "2027-01-02"
   }
  ],
  "boardDay": "2027-01-01",

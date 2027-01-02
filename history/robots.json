@@ -164,7 +164,7 @@
   "text": "Sitemap: https://biotechne.wd5.myworkdayjobs.com/Biotechne/siteMap.xml\n\nUser-agent: *\nAllow: /Biotechne/\nDisallow: /refreshFacet/"
  },
  "https://gfs.wd5.myworkdayjobs.com/robots.txt": {
-  "day": "2026-12-24",
+  "day": "2027-01-02",
   "text": "Sitemap: https://gfs.wd5.myworkdayjobs.com/usjobs-gen-gfs/siteMap.xml\n\nUser-agent: *\nAllow: /usjobs-gen-gfs/\nAllow: /freshstartfoods/\nAllow: /intercitypackers/\nAllow: /jgrive-sud/\nAllow: /halperns/\nAllow: /usjobs-french/\nAllow: /NuProduce/\nAllow: /unitedtrimen/\nAllow: /salescareers/\nDisallow: /usprivate-gfs/\nDisallow: /private-halperns/\nDisallow: /hbcu-internship-program/\nDisallow: /refreshFacet/"
  },
  "https://reitmr.wd5.myworkdayjobs.com/robots.txt": {
