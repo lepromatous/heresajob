@@ -1,7 +1,7 @@
 // Cloudflare runs this only for the addresses under "run_worker_first" in wrangler.jsonc. Every other page is a plain file.
 import settings from '../public/community/settings.js';
 import { SITES, SITE_BY_HOST, siteFor, siteOrigin } from '../public/community/sites.js';
-import { people, tidy } from './people.js';
+import { people, placeOf, tidy } from './people.js';
 import { readSettings } from './tables.js';
 
 const HOME = new URL(settings.address).hostname;
@@ -121,6 +121,90 @@ export const sitemapXml = site => {
   });
 };
 
+// Routes that send email through Resend when alert/reviewer email is set.
+// When RESEND_KEY lives only on FIRST_HOME, delegate only these routes while keeping D1 town/region synced here.
+const MAIL_ROUTES = new Set(['join', 'edit', 'answer', 'send', 'tell', 'report', 'review/set', 'review/mail']);
+
+const jsonLike = (res, data) => {
+  const headers = new Headers(res.headers);
+  headers.delete('content-length');
+  return new Response(JSON.stringify(data), { status: res.status, headers });
+};
+
+async function readPlace(db, id) {
+  const row = await db.prepare('SELECT town, region FROM helpers WHERE id = ?1').bind(id).first();
+  return { town: row?.town ?? '', region: row?.region ?? '' };
+}
+
+async function viaFirstHome(request, env, what) {
+  if (
+    what === 'send' ||
+    what === 'tell' ||
+    what === 'report' ||
+    request.method !== 'POST' ||
+    +request.headers.get('content-length') > 12000
+  )
+    return env.FIRST_HOME.fetch(request);
+
+  if (what === 'join' || what === 'edit') {
+    const raw = await request.text();
+    let x = null;
+    try {
+      x = JSON.parse(raw);
+    } catch {
+      /* let FIRST_HOME return its standard 400 response */
+    }
+    await readSettings(env.PEOPLE);
+    const forwarded = new Request(request.url, { method: request.method, headers: request.headers, body: raw });
+    const res = await env.FIRST_HOME.fetch(forwarded);
+    if (!res.ok) return res;
+    let data;
+    try {
+      data = await res.clone().json();
+    } catch {
+      return res;
+    }
+    if (what === 'join' && data?.id && x && typeof x === 'object' && !x.trap) {
+      const { town, region } = placeOf(x);
+      await env.PEOPLE.prepare('UPDATE helpers SET town = ?1, region = ?2 WHERE id = ?3')
+        .bind(town, region, data.id)
+        .run();
+      return jsonLike(res, data);
+    }
+    if (what === 'edit' && data?.me?.id) {
+      if (x && typeof x === 'object' && (x.town !== undefined || x.region !== undefined)) {
+        const { town, region } = placeOf(x);
+        await env.PEOPLE.prepare('UPDATE helpers SET town = ?1, region = ?2 WHERE id = ?3')
+          .bind(town, region, data.me.id)
+          .run();
+        data.me = { ...data.me, town, region };
+      } else {
+        data.me = { ...data.me, ...(await readPlace(env.PEOPLE, data.me.id)) };
+      }
+      return jsonLike(res, data);
+    }
+    return jsonLike(res, data);
+  }
+
+  const res = await env.FIRST_HOME.fetch(request);
+  if (!res.ok) return res;
+  let data;
+  try {
+    data = await res.clone().json();
+  } catch {
+    return res;
+  }
+  await readSettings(env.PEOPLE);
+  if (what === 'answer' && data?.me?.id) {
+    data.me = { ...data.me, ...(await readPlace(env.PEOPLE, data.me.id)) };
+  } else if ((what === 'review/set' || what === 'review/mail') && Array.isArray(data?.all) && data.all.length) {
+    const { results } = await env.PEOPLE.prepare('SELECT id, town, region FROM helpers').all();
+    const places = new Map(results.map(r => [r.id, { town: r.town ?? '', region: r.region ?? '' }]));
+    data.all = data.all.map(h => ({ ...h, ...(places.get(h.id) ?? { town: '', region: '' }) }));
+  }
+  return jsonLike(res, data);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -141,8 +225,12 @@ export default {
       const response = await env.ASSETS.fetch(request);
       return url.pathname === '/' || url.pathname === '/index.html' ? rewritePage(response, site) : response;
     }
-    // The site's first home still has the key that sends email. It answers until RESEND_KEY is added here.
-    if (env.FIRST_HOME && !env.RESEND_KEY) return env.FIRST_HOME.fetch(request);
+    // The site's first home holds RESEND_KEY. Delegate only mail-sending routes there while serving D1 location fields here.
+    if (env.FIRST_HOME && !env.RESEND_KEY) {
+      if (!env.PEOPLE) return env.FIRST_HOME.fetch(request);
+      const what = url.pathname.split('/api/')[1] ?? '';
+      return MAIL_ROUTES.has(what) ? viaFirstHome(request, env, what) : people(request, env, ctx);
+    }
     return people(request, env, ctx);
   },
   // Once a day: delete notes and reports older than 30 days.

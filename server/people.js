@@ -77,7 +77,7 @@ const safe = (...all) => {
     if (w) throw new No(w);
   }
 };
-const placeOf = x => {
+export const placeOf = x => {
   const rawTown = line(x?.town, 50);
   const town = Object.hasOwn(TOWNS, rawTown) ? rawTown : '';
   const rawRegion = line(x?.region, 20).toLowerCase();
@@ -588,7 +588,7 @@ export async function people(req, env, ctx) {
         ? REVIEW[what.slice(7)]
         : null;
     if (!act) throw new No('gone', 404);
-    return say({ ...(await act(db, x, req, set, env, later)), mails: mailOn(env) });
+    return say({ ...(await act(db, x, req, set, env, later)), mails: mailOn(env) || !!(env.FIRST_HOME && settings.mailFrom) });
   } catch (e) {
     if (e instanceof No) return say({ no: e.message }, e.status);
     console.error(e);
